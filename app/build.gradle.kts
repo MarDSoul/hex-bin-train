@@ -46,5 +46,6 @@ dependencies {
     debugImplementation(libs.bundles.tooling.debug)
     debugImplementation(libs.mockk)
     implementation(libs.hilt)
+    implementation(libs.hilt.lifecycle)
     ksp(libs.bundles.hilt.compiler)
 }
