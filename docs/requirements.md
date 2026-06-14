@@ -14,7 +14,8 @@
   0-9).
     - Because it make sense to create there own type of keyboard for own task.
     - Another approach with clicking on place of number is not universal. It is ideally for BIN
-      entering but with another counting it would be the worst because the user have to click sixteen
+      entering but with another counting it would be the worst because the user have to click
+      sixteen
       times (for example in HEX). So for specifying the same input workflow there will be keyboards
       with different buttons.
 - REQ-F-03: Each variant of keyboard have to be the same height and have to change dependence of the
