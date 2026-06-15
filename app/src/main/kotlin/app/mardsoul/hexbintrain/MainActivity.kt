@@ -8,7 +8,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Scaffold
 import androidx.compose.ui.Modifier
-import app.mardsoul.hexbintrain.presentation.TaskScreen
+import app.mardsoul.hexbintrain.presentation.screens.level.LevelScreen
 import app.mardsoul.hexbintrain.presentation.theme.AppTheme
 import dagger.hilt.android.AndroidEntryPoint
 
@@ -20,7 +20,7 @@ class MainActivity : ComponentActivity() {
         setContent {
             AppTheme {
                 Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
-                    TaskScreen(
+                    LevelScreen(
                         modifier = Modifier.padding(innerPadding)
                     )
                 }

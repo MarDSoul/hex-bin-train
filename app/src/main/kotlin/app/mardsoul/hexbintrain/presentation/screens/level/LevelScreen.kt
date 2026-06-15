@@ -1,4 +1,4 @@
-package app.mardsoul.hexbintrain.presentation
+package app.mardsoul.hexbintrain.presentation.screens.level
 
 import androidx.compose.foundation.layout.Box
 import androidx.compose.material3.Text
@@ -9,15 +9,15 @@ import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 
 @Composable
-fun TaskScreen(
+fun LevelScreen(
     modifier: Modifier = Modifier,
-    viewModel: TaskViewModel = hiltViewModel()
+    viewModel: LevelViewModel = hiltViewModel()
 ) {
-    val uiState by viewModel.taskUiState.collectAsStateWithLifecycle()
+    val uiState by viewModel.levelUiState.collectAsStateWithLifecycle()
 
     Box(
         modifier = modifier
     ) {
-        Text(text = uiState.task.originalValue.toString())
+        Text(text = uiState.taskNumber)
     }
 }
