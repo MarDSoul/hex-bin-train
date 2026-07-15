@@ -5,10 +5,9 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.Scaffold
+import androidx.compose.foundation.layout.systemBarsPadding
 import androidx.compose.ui.Modifier
-import app.mardsoul.hexbintrain.presentation.screens.level.LevelScreen
+import app.mardsoul.hexbintrain.navigation.AppNavHost
 import app.mardsoul.hexbintrain.presentation.theme.AppTheme
 import dagger.hilt.android.AndroidEntryPoint
 
@@ -19,12 +18,17 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         setContent {
             AppTheme {
-                Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
-                    LevelScreen(
-                        modifier = Modifier.padding(innerPadding)
-                    )
-                }
+                AppNavHost(
+                    closeApp = { closeApp() },
+                    modifier = Modifier
+                        .systemBarsPadding()
+                        .fillMaxSize()
+                )
             }
         }
+    }
+
+    private fun closeApp() {
+        this.finish()
     }
 }

@@ -44,11 +44,12 @@ dependencies {
     implementation(libs.androidx.activity.compose)
     implementation(platform(libs.androidx.compose.bom))
     implementation(libs.bundles.compose.ui)
-    debugImplementation(libs.bundles.tooling.debug)
-    debugImplementation(libs.mockk)
     implementation(libs.hilt)
     implementation(libs.hilt.lifecycle)
     ksp(libs.bundles.hilt.compiler)
     implementation(libs.bundles.nav3)
     implementation(libs.kotlin.serialization)
+    //for preview
+    debugImplementation(libs.bundles.tooling.debug)
+    debugImplementation(libs.mockk)
 }
