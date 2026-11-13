@@ -1,11 +1,11 @@
 [versions]
 #build
-agp = "9.0.1"
+agp = "9.3.3"
 
 #Kotlin
-kotlin = "2.3.21"
+kotlin = "2.4.21"
 ksp = "2.3.9"
-kotlin-serialization = "2.4.0"
+kotlin-serialization = "2.4.21"
 kotlin-serializationCore = "1.11.0"
 
 #AndroidX
@@ -16,8 +16,8 @@ androidx-composeBom = "2026.05.01"
 androidx-nav3Core = "1.1.2"
 
 #DI
-hilt-android = "1.3.0"
-hilt-dagger = "2.59.2"
+hilt-android = "1.4.0"
+hilt-dagger = "2.60.1"
 
 #Test
 mockk = "1.14.11"
