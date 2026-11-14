@@ -1,3 +1,5 @@
 <resources>
     <string name="app_name">HexBinTrain</string>
+    <string name="btnSubmit">Submit</string>
+    <string name="btnCancel">Cancel</string>
 </resources>
