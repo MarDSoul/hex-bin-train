@@ -2,44 +2,30 @@
 
 ## Core concept
 
-The application needs for training intuitive recognising patterns of bitwise operations. It's for
+The application needs for training intuitive recognizing patterns of bitwise operations. It's for
 mobile workflow for training in free time.
 
 ## Levels system
 
-1. HEX/BIN/DEC
-    1. 1 nibble
-        1. HEX/BIN
-        2. HEX/DEC
-        3. BIN/DEC
-    2. 2 nibbles
-        1. HEX/BIN
-        2. HEX/DEC
-        3. BIN/DEC
-    3. HEX/BIN/DEC (randomly)
+1. HEX/BIN
+   1. 1 nibble HEX/BIN
+   2. 2 nibbles HEX/BIN
+   3. ASCII (optional)
 2. Logical operations
-    1. 1 nibble BIN
-        1. AND
-        2. OR
-        3. XOR
-        4. NAND
-        5. NOR (?)
-        6. XNOR (?)
-    2. 2 nibbles BIN
-        1. AND
-        2. OR
-        3. XOR
-        4. NAND
-        5. NOR (?)
-        6. XNOR (?)
-    3. 2 nibbles HEX
-        1. AND
-        2. OR
-        3. XOR
-        4. NAND
-        5. NOR (?)
-        6. XNOR (?)
-    4. 2 nibbles BIN/HEX for all operations (randomly)
+   1. 1 nibble BIN
+      1. AND
+      2. OR
+      3. XOR
+   2. 2 nibbles BIN
+      1. AND
+      2. OR
+      3. XOR
+   3. 2 nibbles HEX
+      1. NOT
+      2. AND
+      3. OR
+      4. XOR
+   4. 2 nibbles BIN/HEX for all operations (randomly)
 3. Shifts
     1. BIN LSH/RSH
     2. HEX LSH/RSH
