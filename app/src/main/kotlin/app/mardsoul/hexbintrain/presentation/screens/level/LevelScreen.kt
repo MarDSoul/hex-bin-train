@@ -1,23 +1,32 @@
 package app.mardsoul.hexbintrain.presentation.screens.level
 
-import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
-import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import app.mardsoul.hexbintrain.presentation.components.Keyboard
 
 @Composable
 fun LevelScreen(
     modifier: Modifier = Modifier,
     viewModel: LevelViewModel = hiltViewModel()
 ) {
-    val uiState by viewModel.levelUiState.collectAsStateWithLifecycle()
+    val taskUiState by viewModel.taskUiState
+    val userInputUiState by viewModel.userInputUiState
 
-    Box(
+    Column(
         modifier = modifier
     ) {
-        Text(text = uiState.taskNumber)
+        Text(text = stringResource(taskUiState.description))
+        Text(text = taskUiState.task)
+        Keyboard(
+            keyboardType = taskUiState.keyboardType,
+            pressKey = { viewModel.onCharEntered(it) },
+            submit = { viewModel.newTaskTestFun() },
+            cancel = {}
+        )
     }
 }

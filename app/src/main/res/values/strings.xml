@@ -1,5 +1,8 @@
 <resources>
     <string name="app_name">HexBinTrain</string>
-    <string name="btnSubmit">Submit</string>
-    <string name="btnCancel">Cancel</string>
+    <string name="btn_submit">Submit</string>
+    <string name="btn_cancel">Cancel</string>
+    <!--    Task description-->
+    <string name="td_bin_to_hex">Convert a value from binary to hexadecimal</string>
+    <string name="td_hex_to_bin">Convert a value from hexadecimal to binary</string>
 </resources>

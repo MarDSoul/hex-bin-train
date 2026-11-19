@@ -28,10 +28,10 @@ fun Keyboard(
         Column {
             Button(
                 onClick = submit
-            ) { Text(stringResource(R.string.btnSubmit)) }
+            ) { Text(stringResource(R.string.btn_submit)) }
             Button(
                 onClick = cancel
-            ) { Text(stringResource(R.string.btnCancel)) }
+            ) { Text(stringResource(R.string.btn_cancel)) }
         }
     }
 }
