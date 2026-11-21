@@ -1,4 +1,4 @@
-package app.mardsoul.hexbintrain.presentation.screens.level
+package app.mardsoul.hexbintrain.presentation.screens.game.warmup
 
 import androidx.compose.foundation.layout.Column
 import androidx.compose.material3.Text
@@ -10,9 +10,9 @@ import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import app.mardsoul.hexbintrain.presentation.components.Keyboard
 
 @Composable
-fun LevelScreen(
+fun WarmUpScreen(
     modifier: Modifier = Modifier,
-    viewModel: LevelViewModel = hiltViewModel()
+    viewModel: WarmUpViewModel = hiltViewModel()
 ) {
     val taskUiState by viewModel.taskUiState
     val userInputUiState by viewModel.userInputUiState

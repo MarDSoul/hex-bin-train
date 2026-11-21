@@ -1,10 +1,8 @@
 package app.mardsoul.hexbintrain.domain
 
-import kotlin.random.Random
-
 class Level1TaskGenerator : TaskGenerator() {
-    override val random: Random = Random.Default
 
+    // TODO("change with requirements from design.md")
     override fun generateTask(): Task {
         val value = random.nextBits(4)
         val bin = value.toString(radix = 2).padStart(4, '0')

@@ -25,6 +25,11 @@ fun EntireScreen(
     ) {
         Text("Entire Screen")
         Button(
+            onClick = { navigator.navigateToWarmUp() }
+        ) {
+            Text(text = "WarmUp")
+        }
+        Button(
             onClick = { navigator.navigateToLevel() }
         ) {
             Text(text = "Start")

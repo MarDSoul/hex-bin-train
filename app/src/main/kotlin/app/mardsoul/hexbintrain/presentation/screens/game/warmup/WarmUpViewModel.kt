@@ -1,20 +1,27 @@
-package app.mardsoul.hexbintrain.presentation.screens.level
+package app.mardsoul.hexbintrain.presentation.screens.game.warmup
 
 import androidx.compose.runtime.State
 import androidx.compose.runtime.mutableStateOf
 import androidx.lifecycle.ViewModel
-import app.mardsoul.hexbintrain.domain.*
+import app.mardsoul.hexbintrain.domain.AnswerChecker
+import app.mardsoul.hexbintrain.domain.Task
+import app.mardsoul.hexbintrain.domain.WarmUpTaskGenerator
+import app.mardsoul.hexbintrain.presentation.screens.game.TaskDescIdProvider
+import app.mardsoul.hexbintrain.presentation.screens.game.TaskUiState
+import app.mardsoul.hexbintrain.presentation.screens.game.UserInputUiState
 import dagger.hilt.android.lifecycle.HiltViewModel
 import javax.inject.Inject
 
 @HiltViewModel
-class LevelViewModel @Inject constructor(
+class WarmUpViewModel @Inject constructor(
     answerChecker: AnswerChecker,
-    taskGeneratorFactory: TaskGeneratorFactory,
+    val taskGenerator: WarmUpTaskGenerator,
     val taskDescIdProvider: TaskDescIdProvider
 ) : ViewModel() {
+    //TODO("consider extracting common logic from
+    // WarmUpViewModel and LevelViewModel
+    // after implementing subscription to global Level state")
 
-    private var taskGenerator: TaskGenerator = taskGeneratorFactory.create(TrainLevel.LEVEL_1)
     private var task: Task = taskGenerator.generateTask()
 
     val taskUiState: State<TaskUiState>

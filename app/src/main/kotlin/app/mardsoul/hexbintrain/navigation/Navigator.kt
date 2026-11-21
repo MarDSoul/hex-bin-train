@@ -6,6 +6,10 @@ import androidx.navigation3.runtime.NavKey
 class Navigator(
     private val backStack: NavBackStack<NavKey>
 ) {
+    fun navigateToWarmUp(){
+        navigateToRoute(WarmUpRoute)
+    }
+
     fun navigateToLevel() {
         navigateToRoute(LevelRoute)
     }

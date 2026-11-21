@@ -1,4 +1,4 @@
-package app.mardsoul.hexbintrain.presentation.screens.level
+package app.mardsoul.hexbintrain.presentation.screens.game
 
 import androidx.annotation.StringRes
 import androidx.compose.runtime.Stable
