@@ -1,10 +1,10 @@
 package app.mardsoul.hexbintrain.presentation.components
 
-import androidx.compose.foundation.layout.Row
-import androidx.compose.material3.Button
-import androidx.compose.material3.Text
+import androidx.compose.foundation.layout.*
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import app.mardsoul.hexbintrain.presentation.theme.appDimensions
+import app.mardsoul.hexbintrain.presentation.theme.appShapes
 
 private val binArray = charArrayOf('0', '1')
 
@@ -13,13 +13,26 @@ fun BinKeyboard(
     pressKey: (Char) -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    Row(
+    Column(
         modifier = modifier
+            .fillMaxSize()
     ) {
-        binArray.forEach {
-            Button(
-                onClick = { pressKey(it) }
-            ) { Text(it.toString()) }
+        Spacer(modifier = Modifier.weight(1f))
+        Row(
+            modifier = Modifier
+                .weight(2f),
+            horizontalArrangement = Arrangement.spacedBy(appDimensions.dp_4)
+        ) {
+            binArray.forEach {
+                KeyButton(
+                    text = it.toString(),
+                    onClick = { pressKey(it) },
+                    modifier = Modifier
+                        .weight(1f),
+                    keyShape = appShapes.binKey
+                )
+            }
         }
+        Spacer(modifier = Modifier.weight(1f))
     }
 }

@@ -2,6 +2,8 @@
     <string name="app_name">HexBinTrain</string>
     <string name="btn_submit">Submit</string>
     <string name="btn_cancel">Cancel</string>
+    <string name="msg_correct_answer">Grats! It\'s correct</string>
+    <string name="msg_incorrect_answer">Answer is incorrect :(</string>
     <!--    Task description-->
     <string name="td_bin_to_hex">Convert a value from binary to hexadecimal</string>
     <string name="td_hex_to_bin">Convert a value from hexadecimal to binary</string>

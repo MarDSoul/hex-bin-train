@@ -2,19 +2,16 @@ package app.mardsoul.hexbintrain
 
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.tooling.preview.Preview
-import app.mardsoul.hexbintrain.domain.ValueType
-import app.mardsoul.hexbintrain.presentation.components.Keyboard
+import app.mardsoul.hexbintrain.presentation.components.BinKeyboard
+import app.mardsoul.hexbintrain.presentation.components.HexKeyboard
 import app.mardsoul.hexbintrain.presentation.theme.AppTheme
 
 @Preview
 @Composable
 fun BinKeyboardPreview() {
     AppTheme {
-        Keyboard(
-            keyboardType = ValueType.BIN,
+        BinKeyboard(
             pressKey = {},
-            submit = {},
-            cancel = {}
         )
     }
 }
@@ -23,11 +20,8 @@ fun BinKeyboardPreview() {
 @Composable
 fun HexKeyboardPreview() {
     AppTheme {
-        Keyboard(
-            keyboardType = ValueType.HEX,
+        HexKeyboard(
             pressKey = {},
-            submit = {},
-            cancel = {}
         )
     }
 }
