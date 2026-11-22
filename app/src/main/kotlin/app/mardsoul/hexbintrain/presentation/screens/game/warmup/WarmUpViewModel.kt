@@ -37,23 +37,21 @@ class WarmUpViewModel @Inject constructor(
 
     private var task: Task = taskGenerator.generateTask()
 
-    private val _taskUiState =
-        mutableStateOf(
+    val taskUiState: State<TaskUiState>
+        field = mutableStateOf(
             TaskUiState(
                 description = taskDescIdProvider.getTaskDescription(task.taskType),
                 task = task.expression,
                 task.answerType
             )
         )
-    val taskUiState: State<TaskUiState> = _taskUiState
 
-    private val _userInputUiState =
-        mutableStateOf(
+    val userInputUiState: State<UserInputUiState>
+        field = mutableStateOf(
             UserInputUiState(
                 characters = CharArray(task.answer.length),
             )
         )
-    val userInputUiState: State<UserInputUiState> = _userInputUiState
 
     fun onCharEntered(char: Char) {
         val state = userInputUiState.value
@@ -61,7 +59,7 @@ class WarmUpViewModel @Inject constructor(
         val characters = state.characters.copyOf()
         characters[state.currentPosition] = char
         val newPosition = if (curPosition < characters.lastIndex) curPosition + 1 else 0
-        _userInputUiState.value = state.copy(
+        userInputUiState.value = state.copy(
             characters = characters,
             currentPosition = newPosition
         )
@@ -69,7 +67,7 @@ class WarmUpViewModel @Inject constructor(
 
     fun onPositionSelected(position: Int) {
         val state = userInputUiState.value
-        _userInputUiState.value = state.copy(
+        userInputUiState.value = state.copy(
             currentPosition = position
         )
     }
@@ -86,12 +84,12 @@ class WarmUpViewModel @Inject constructor(
 
     fun newTask() {
         task = taskGenerator.generateTask()
-        _taskUiState.value = taskUiState.value.copy(
+        taskUiState.value = taskUiState.value.copy(
             description = taskDescIdProvider.getTaskDescription(task.taskType),
             task = task.expression,
             keyboardType = task.answerType
         )
-        _userInputUiState.value = UserInputUiState(
+        userInputUiState.value = UserInputUiState(
             characters = CharArray(task.answer.length)
         )
     }

@@ -86,6 +86,7 @@ fun WarmUpScreen(
         Keyboard(
             keyboardType = taskUiState.keyboardType,
             pressKey = { viewModel.onCharEntered(it) },
+            isSubmitEnabled = userInputUiState.isSubmitEnabled,
             submit = { viewModel.submitAnswer() },
             cancel = { viewModel.newTask() },
             modifier = Modifier

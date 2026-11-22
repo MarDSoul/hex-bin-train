@@ -15,6 +15,7 @@ import app.mardsoul.hexbintrain.presentation.theme.appDimensions
 fun Keyboard(
     keyboardType: ValueType,
     pressKey: (Char) -> Unit,
+    isSubmitEnabled: Boolean,
     submit: () -> Unit,
     cancel: () -> Unit,
     modifier: Modifier = Modifier,
@@ -36,7 +37,8 @@ fun Keyboard(
         ) {
             Button(
                 onClick = submit,
-                modifier = Modifier.weight(2f)
+                modifier = Modifier.weight(2f),
+                enabled = isSubmitEnabled
             ) { Text(stringResource(R.string.btn_submit)) }
             OutlinedButton(
                 onClick = cancel,
