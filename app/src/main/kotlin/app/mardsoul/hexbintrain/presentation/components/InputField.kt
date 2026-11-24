@@ -2,7 +2,7 @@ package app.mardsoul.hexbintrain.presentation.components
 
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.size
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
@@ -10,6 +10,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.unit.Dp
 import app.mardsoul.hexbintrain.presentation.theme.appDimensions
 import app.mardsoul.hexbintrain.presentation.theme.appShapes
 import app.mardsoul.hexbintrain.presentation.theme.appTypography
@@ -20,6 +21,8 @@ fun InputField(
     isSelected: Boolean,
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
+    width: Dp = appDimensions.dp_44,
+    height: Dp = appDimensions.dp_52
 ) {
     val borderColor =
         if (isSelected) {
@@ -30,12 +33,12 @@ fun InputField(
     Surface(
         onClick = onClick,
         modifier = modifier
-            .size(width = appDimensions.dp_44, height = appDimensions.dp_52),
+            .size(width = width, height = height),
         border = BorderStroke(appDimensions.dp_1, borderColor),
         shape = appShapes.inputValue
     ) {
         Box(
-            modifier = Modifier.fillMaxWidth(),
+            modifier = Modifier.fillMaxSize(),
             contentAlignment = Alignment.Center
         ) {
             Text(

@@ -3,22 +3,35 @@ package app.mardsoul.hexbintrain.presentation.screens.game.level
 import androidx.compose.runtime.State
 import androidx.compose.runtime.mutableStateOf
 import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
 import app.mardsoul.hexbintrain.domain.*
 import app.mardsoul.hexbintrain.presentation.screens.game.TaskDescIdProvider
 import app.mardsoul.hexbintrain.presentation.screens.game.TaskUiState
+import app.mardsoul.hexbintrain.presentation.screens.game.UiEvent
 import app.mardsoul.hexbintrain.presentation.screens.game.UserInputUiState
 import dagger.hilt.android.lifecycle.HiltViewModel
+import kotlinx.coroutines.channels.Channel
+import kotlinx.coroutines.flow.receiveAsFlow
+import kotlinx.coroutines.launch
 import javax.inject.Inject
 
 @HiltViewModel
 class LevelViewModel @Inject constructor(
-    answerChecker: AnswerChecker,
+    val answerChecker: AnswerChecker,
     taskGeneratorFactory: TaskGeneratorFactory,
     val taskDescIdProvider: TaskDescIdProvider
 ) : ViewModel() {
     //TODO("consider extracting common logic from
     // WarmUpViewModel and LevelViewModel
     // after implementing subscription to global Level state")
+
+    private val _eventChannel = Channel<UiEvent>()
+    val eventChannel = _eventChannel.receiveAsFlow()
+    private fun sendEvent(uiEvent: UiEvent) {
+        viewModelScope.launch {
+            _eventChannel.send(uiEvent)
+        }
+    }
 
     private var taskGenerator: TaskGenerator = taskGeneratorFactory.create(TrainLevel.LEVEL_1)
     private var task: Task = taskGenerator.generateTask()
@@ -58,7 +71,17 @@ class LevelViewModel @Inject constructor(
         )
     }
 
-    fun newTaskTestFun() {
+    fun submitAnswer() {
+        val isAnswerCorrect = answerChecker.checkAnswer(task, userInputUiState.value.characters)
+        if (isAnswerCorrect) {
+            sendEvent(UiEvent.CORRECT_ANSWER)
+            newTask()
+        } else {
+            sendEvent(UiEvent.INCORRECT_ANSWER)
+        }
+    }
+
+    fun newTask() {
         task = taskGenerator.generateTask()
         taskUiState.value = taskUiState.value.copy(
             description = taskDescIdProvider.getTaskDescription(task.taskType),
