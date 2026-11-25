@@ -2,10 +2,12 @@ package app.mardsoul.hexbintrain.presentation.screens.game.warmup
 
 import android.widget.Toast
 import androidx.compose.foundation.layout.*
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
@@ -45,29 +47,33 @@ fun WarmUpScreen(
     Column(
         modifier = modifier
             .fillMaxSize()
-            .padding(appDimensions.dp_8),
-        verticalArrangement = Arrangement.SpaceBetween
     ) {
-        Text(
-            text = stringResource(taskUiState.description),
-            modifier = Modifier
-                .weight(1f)
-                .fillMaxWidth(),
-            textAlign = TextAlign.Center,
-            style = appTypography.taskDescription
-        )
         Column(
             modifier = Modifier
-                .weight(1f)
-                .fillMaxWidth()
+                .weight(6f)
+                .fillMaxWidth(),
+            verticalArrangement = Arrangement.SpaceEvenly
         ) {
+            Box(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = appDimensions.dp_12),
+                contentAlignment = Alignment.Center
+            ) {
+                Text(
+                    text = stringResource(taskUiState.description),
+                    textAlign = TextAlign.Center,
+                    color = MaterialTheme.colorScheme.onBackground,
+                    style = appTypography.taskDescription
+                )
+            }
             Text(
                 text = taskUiState.task,
                 modifier = Modifier.fillMaxWidth(),
                 textAlign = TextAlign.Center,
+                color = MaterialTheme.colorScheme.onBackground,
                 style = appTypography.taskExpression
             )
-            //TODO("think about dynamic measuring and placing items")
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.spacedBy(appDimensions.dp_4)
@@ -90,7 +96,7 @@ fun WarmUpScreen(
             submit = { viewModel.submitAnswer() },
             cancel = { viewModel.newTask() },
             modifier = Modifier
-                .weight(1f)
+                .weight(4f)
         )
     }
 }
