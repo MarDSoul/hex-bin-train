@@ -1,6 +1,13 @@
 <resources>
-    <string name="app_name">HexBinTrain</string>
+    <string name="app_name">Hex\/Bin Train</string>
+    <string name="title_game">Game mode</string>
+    <string name="title_level">Choose level</string>
+    <string name="title_unscored">Unscored mode</string>
+    <string name="title_stat">Statistic</string>
+    <!--    game session-->
     <string name="btn_ok">OK</string>
+    <string name="btn_cd_cancel">Cancel</string>
+    <string name="btn_cd_settings">Settings</string>
     <string name="msg_correct_answer">Grats! It\'s correct</string>
     <string name="msg_incorrect_answer">Answer is incorrect :(</string>
     <!--    Task description-->
