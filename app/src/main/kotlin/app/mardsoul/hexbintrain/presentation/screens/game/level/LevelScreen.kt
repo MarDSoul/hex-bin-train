@@ -1,7 +1,6 @@
 package app.mardsoul.hexbintrain.presentation.screens.game.level
 
 import android.widget.Toast
-import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -9,6 +8,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
@@ -52,23 +52,39 @@ fun LevelScreen(
             .fillMaxSize(),
         verticalArrangement = Arrangement.SpaceBetween
     ) {
-        Text(
-            text = stringResource(taskUiState.description),
+        Box(
             modifier = Modifier
-                .weight(3f)
-                .fillMaxWidth(),
-            textAlign = TextAlign.Center,
-            style = appTypography.taskDescription
-        )
+                .fillMaxWidth()
+                .weight(1.5f)
+        ) {
+            //TODO("mock space for level progress and timer")
+        }
+        Box(
+            modifier = Modifier
+                .weight(1f)
+                .fillMaxWidth()
+                .padding(horizontal = appDimensions.dp_12),
+            contentAlignment = Alignment.Center
+        ) {
+            Text(
+                text = stringResource(taskUiState.description),
+                textAlign = TextAlign.Center,
+                color = MaterialTheme.colorScheme.onBackground,
+                style = appTypography.taskDescription
+            )
+        }
         Column(
             modifier = Modifier
-                .weight(3f)
+                .weight(3.5f)
                 .fillMaxWidth()
+                .padding(vertical = appDimensions.dp_12),
+            verticalArrangement = Arrangement.SpaceEvenly
         ) {
             Text(
                 text = taskUiState.task,
                 modifier = Modifier.fillMaxWidth(),
                 textAlign = TextAlign.Center,
+                color = MaterialTheme.colorScheme.onBackground,
                 style = appTypography.taskExpression
             )
             val dimensions = appDimensions
