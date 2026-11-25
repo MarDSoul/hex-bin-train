@@ -4,8 +4,10 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.systemBarsPadding
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.ui.Modifier
 import app.mardsoul.hexbintrain.navigation.AppNavHost
 import app.mardsoul.hexbintrain.presentation.theme.AppTheme
@@ -21,8 +23,9 @@ class MainActivity : ComponentActivity() {
                 AppNavHost(
                     closeApp = { closeApp() },
                     modifier = Modifier
-                        .systemBarsPadding()
                         .fillMaxSize()
+                        .background(MaterialTheme.colorScheme.background)
+                        .systemBarsPadding()
                 )
             }
         }

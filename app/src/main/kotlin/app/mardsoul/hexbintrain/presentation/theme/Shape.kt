@@ -7,12 +7,16 @@ import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.unit.dp
 
 // Material 3
-val shapes = Shapes()
+val shapes = Shapes(
+    extraSmall = CutCornerShape(2.dp),
+    small = CutCornerShape(4.dp),
+    medium = CutCornerShape(8.dp),
+    large = CutCornerShape(12.dp),
+    extraLarge = CutCornerShape(16.dp)
+)
 
 // App specific
 @Immutable
 data class AppShapes(
-    val binKey: Shape = CutCornerShape(12.dp),
-    val hexKey: Shape = CutCornerShape(4.dp),
-    val inputValue: Shape = CutCornerShape(4.dp)
+    val keyboardShape: Shape = CutCornerShape(topStart = 12.dp, topEnd = 12.dp),
 )

@@ -1,15 +1,21 @@
 package app.mardsoul.hexbintrain.presentation.components
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
-import androidx.compose.material3.Button
-import androidx.compose.material3.OutlinedButton
-import androidx.compose.material3.Text
+import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.dropShadow
+import androidx.compose.ui.graphics.shadow.Shadow
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.res.vectorResource
+import androidx.compose.ui.unit.DpOffset
+import androidx.compose.ui.zIndex
 import app.mardsoul.hexbintrain.R
 import app.mardsoul.hexbintrain.domain.ValueType
 import app.mardsoul.hexbintrain.presentation.theme.appDimensions
+import app.mardsoul.hexbintrain.presentation.theme.appShapes
 
 @Composable
 fun Keyboard(
@@ -22,7 +28,21 @@ fun Keyboard(
 ) {
     Row(
         modifier = modifier
-            .fillMaxWidth(),
+            .fillMaxSize()
+            .dropShadow(
+                shape = appShapes.keyboardShape,
+                shadow = Shadow(
+                    radius = appDimensions.dp_8,
+                    color = MaterialTheme.colorScheme.primary,
+                    offset = DpOffset(appDimensions.dp_0, -appDimensions.dp_2),
+                    alpha = 0.2f
+                )
+            )
+            .background(
+                MaterialTheme.colorScheme.surfaceContainer,
+                shape = appShapes.keyboardShape
+            )
+            .padding(horizontal = appDimensions.dp_8, vertical = appDimensions.dp_12),
         horizontalArrangement = Arrangement.spacedBy(appDimensions.dp_12)
     ) {
         val keyboardModifier = Modifier
@@ -38,12 +58,27 @@ fun Keyboard(
             Button(
                 onClick = submit,
                 modifier = Modifier.weight(2f),
-                enabled = isSubmitEnabled
-            ) { Text(stringResource(R.string.btn_submit)) }
+                enabled = isSubmitEnabled,
+                shape = MaterialTheme.shapes.small
+            ) {
+                Column {
+                    Icon(
+                        imageVector = ImageVector.vectorResource(R.drawable.ic_ok_24),
+                        contentDescription = null
+                    )
+                    Text(stringResource(R.string.btn_ok))
+                }
+            }
             OutlinedButton(
                 onClick = cancel,
-                modifier = Modifier.weight(1f)
-            ) { Text(stringResource(R.string.btn_cancel)) }
+                modifier = Modifier.weight(1f),
+                shape = MaterialTheme.shapes.small
+            ) {
+                Icon(
+                    imageVector = ImageVector.vectorResource(R.drawable.ic_cancel_24),
+                    contentDescription = null
+                )
+            }
         }
     }
 }

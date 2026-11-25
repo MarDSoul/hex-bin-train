@@ -25,7 +25,8 @@ fun KeyButton(
         onClick = onClick,
         modifier = modifier
             .fillMaxSize(),
-        color = Color.Transparent,
+        color = MaterialTheme.colorScheme.surfaceContainerHigh,
+        shadowElevation = appDimensions.dp_1,
         border = BorderStroke(appDimensions.dp_1, MaterialTheme.colorScheme.outline),
         shape = keyShape
     ) {

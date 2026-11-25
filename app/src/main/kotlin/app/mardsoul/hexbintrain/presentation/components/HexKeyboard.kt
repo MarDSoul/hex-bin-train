@@ -3,6 +3,7 @@ package app.mardsoul.hexbintrain.presentation.components
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import app.mardsoul.hexbintrain.presentation.theme.appDimensions
@@ -37,7 +38,7 @@ fun HexKeyboard(
                         text = it.toString(),
                         modifier = Modifier
                             .weight(1f),
-                        keyShape = appShapes.hexKey
+                        keyShape = MaterialTheme.shapes.medium
                     )
                 }
             }

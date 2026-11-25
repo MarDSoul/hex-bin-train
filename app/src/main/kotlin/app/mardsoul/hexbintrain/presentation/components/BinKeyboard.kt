@@ -1,6 +1,7 @@
 package app.mardsoul.hexbintrain.presentation.components
 
 import androidx.compose.foundation.layout.*
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import app.mardsoul.hexbintrain.presentation.theme.appDimensions
@@ -17,10 +18,8 @@ fun BinKeyboard(
         modifier = modifier
             .fillMaxSize()
     ) {
-        Spacer(modifier = Modifier.weight(1f))
         Row(
-            modifier = Modifier
-                .weight(2f),
+            modifier = Modifier,
             horizontalArrangement = Arrangement.spacedBy(appDimensions.dp_4)
         ) {
             binArray.forEach {
@@ -29,10 +28,9 @@ fun BinKeyboard(
                     onClick = { pressKey(it) },
                     modifier = Modifier
                         .weight(1f),
-                    keyShape = appShapes.binKey
+                    keyShape = MaterialTheme.shapes.large
                 )
             }
         }
-        Spacer(modifier = Modifier.weight(1f))
     }
 }

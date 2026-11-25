@@ -1,7 +1,9 @@
 package app.mardsoul.hexbintrain.presentation.screens.game.level
 
 import android.widget.Toast
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -47,21 +49,20 @@ fun LevelScreen(
 
     Column(
         modifier = modifier
-            .fillMaxSize()
-            .padding(appDimensions.dp_8),
+            .fillMaxSize(),
         verticalArrangement = Arrangement.SpaceBetween
     ) {
         Text(
             text = stringResource(taskUiState.description),
             modifier = Modifier
-                .weight(1f)
+                .weight(3f)
                 .fillMaxWidth(),
             textAlign = TextAlign.Center,
             style = appTypography.taskDescription
         )
         Column(
             modifier = Modifier
-                .weight(1f)
+                .weight(3f)
                 .fillMaxWidth()
         ) {
             Text(
@@ -97,7 +98,8 @@ fun LevelScreen(
             submit = { viewModel.submitAnswer() },
             cancel = { viewModel.newTask() },
             modifier = Modifier
-                .weight(1f)
+                .weight(4f)
+                .fillMaxWidth()
         )
     }
 }

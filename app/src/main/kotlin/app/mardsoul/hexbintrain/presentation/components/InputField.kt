@@ -35,7 +35,7 @@ fun InputField(
         modifier = modifier
             .size(width = width, height = height),
         border = BorderStroke(appDimensions.dp_1, borderColor),
-        shape = appShapes.inputValue
+        shape = MaterialTheme.shapes.small
     ) {
         Box(
             modifier = Modifier.fillMaxSize(),
