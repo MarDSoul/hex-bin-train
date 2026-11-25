@@ -12,7 +12,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.Dp
 import app.mardsoul.hexbintrain.presentation.theme.appDimensions
-import app.mardsoul.hexbintrain.presentation.theme.appShapes
 import app.mardsoul.hexbintrain.presentation.theme.appTypography
 
 @Composable
@@ -24,18 +23,28 @@ fun InputField(
     width: Dp = appDimensions.dp_44,
     height: Dp = appDimensions.dp_52
 ) {
-    val borderColor =
+    val (borderColor, backgroundColor, contentColor) =
         if (isSelected) {
-            MaterialTheme.colorScheme.primary
+            Triple(
+                MaterialTheme.colorScheme.outline,
+                MaterialTheme.colorScheme.primaryContainer,
+                MaterialTheme.colorScheme.onPrimaryContainer
+            )
         } else {
-            MaterialTheme.colorScheme.inversePrimary
+            Triple(
+                MaterialTheme.colorScheme.outlineVariant,
+                MaterialTheme.colorScheme.surfaceContainerLow,
+                MaterialTheme.colorScheme.onSurface
+            )
         }
     Surface(
         onClick = onClick,
         modifier = modifier
             .size(width = width, height = height),
         border = BorderStroke(appDimensions.dp_1, borderColor),
-        shape = MaterialTheme.shapes.small
+        shape = MaterialTheme.shapes.small,
+        color = backgroundColor,
+        contentColor = contentColor
     ) {
         Box(
             modifier = Modifier.fillMaxSize(),
