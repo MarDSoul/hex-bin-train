@@ -10,12 +10,15 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.res.vectorResource
-import androidx.compose.ui.text.style.TextAlign
 import app.mardsoul.hexbintrain.R
 import app.mardsoul.hexbintrain.navigation.Navigator
 import app.mardsoul.hexbintrain.presentation.components.mockToast
-import app.mardsoul.hexbintrain.presentation.screens.entire.components.EntireCard
+import app.mardsoul.hexbintrain.presentation.screens.entire.components.GameEntireCard
+import app.mardsoul.hexbintrain.presentation.screens.entire.components.LevelEntireCard
+import app.mardsoul.hexbintrain.presentation.screens.entire.components.StatEntireCard
+import app.mardsoul.hexbintrain.presentation.screens.entire.components.UnscoredEntireCard
 import app.mardsoul.hexbintrain.presentation.theme.appDimensions
+import app.mardsoul.hexbintrain.presentation.theme.isLandscape
 
 @Composable
 fun EntireScreen(
@@ -61,101 +64,78 @@ fun EntireScreen(
             }
         }
 
-        EntireCard(
-            titleResId = R.string.title_game,
-            titleStyle = MaterialTheme.typography.titleLarge,
-            modifier = Modifier
-                .weight(3f)
-                .fillMaxWidth(),
-        ) {
-            Column(
-                modifier = Modifier
-                    .fillMaxSize(),
-                verticalArrangement = Arrangement.SpaceEvenly
+        if (isLandscape) {
+            Row(
+                modifier = Modifier.fillMaxSize(),
+                horizontalArrangement = Arrangement.spacedBy(appDimensions.dp_12)
             ) {
-                Text(
-                    text = stringResource(R.string.txt_cur_lvl, "Level 1"),
-                    modifier = Modifier.fillMaxWidth(),
-                    textAlign = TextAlign.Center,
-                    style = MaterialTheme.typography.bodyMedium
-                )
-                Row(
-                    modifier = Modifier.fillMaxWidth()
-                ) {
-                    Spacer(Modifier.weight(1f))
-                    Button(
-                        onClick = { navigator.navigateToLevel() },
-                        modifier = Modifier.weight(4f),
-                        shape = MaterialTheme.shapes.small
-                    ) { Text(stringResource(R.string.btn_start)) }
-                    Spacer(Modifier.weight(1f))
-                }
-            }
-        }
-
-        Row(
-            modifier = Modifier
-                .weight(3f)
-                .fillMaxWidth(),
-            horizontalArrangement = Arrangement.spacedBy(appDimensions.dp_12)
-        ) {
-            EntireCard(
-                titleResId = R.string.title_level,
-                titleStyle = MaterialTheme.typography.titleMedium,
-                modifier = Modifier
-                    .weight(1f)
-                    .fillMaxSize(),
-            ) {
-                Box(
+                GameEntireCard(
+                    navigator = navigator,
                     modifier = Modifier
-                        .fillMaxSize(),
-                    contentAlignment = Alignment.Center
+                        .weight(3f)
+                        .fillMaxHeight()
+                )
+
+                Column(
+                    modifier = Modifier
+                        .weight(3f)
+                        .fillMaxHeight(),
+                    verticalArrangement = Arrangement.spacedBy(appDimensions.dp_8)
                 ) {
-                    Text(
-                        text = "Not realized yet.\nPlanned in 0.3.0",
-                        textAlign = TextAlign.Center,
-                        style = MaterialTheme.typography.bodyMedium
+                    LevelEntireCard(
+                        modifier = Modifier
+                            .weight(1f)
+                            .fillMaxWidth()
+                    )
+                    UnscoredEntireCard(
+                        navigator = navigator,
+                        modifier = Modifier
+                            .weight(1f)
+                            .fillMaxWidth()
                     )
                 }
-            }
 
-            EntireCard(
-                titleResId = R.string.title_unscored,
-                titleStyle = MaterialTheme.typography.titleMedium,
-                modifier = Modifier
-                    .weight(1f)
-                    .fillMaxSize(),
-            ) {
-                Box(
+                StatEntireCard(
                     modifier = Modifier
-                        .fillMaxSize(),
-                    contentAlignment = Alignment.Center
-                ) {
-                    OutlinedButton(
-                        onClick = { navigator.navigateToWarmUp() },
-                        shape = MaterialTheme.shapes.small
-                    ) { Text(stringResource(R.string.btn_warmup)) }
-                }
+                        .weight(3f)
+                        .fillMaxHeight()
+                )
             }
-        }
-
-        EntireCard(
-            titleResId = R.string.title_stat,
-            titleStyle = MaterialTheme.typography.titleLarge,
-            modifier = Modifier
-                .weight(3f)
-                .fillMaxWidth(),
-        ) {
-            //TODO("place for statistic")
-            Box(
-                modifier = Modifier
-                    .fillMaxSize(),
-                contentAlignment = Alignment.Center
+        } else {
+            Column(
+                modifier = Modifier.fillMaxSize(),
+                verticalArrangement = Arrangement.spacedBy(appDimensions.dp_12)
             ) {
-                Text(
-                    text = "Not realized yet.\nPlanned in 0.2.0",
-                    textAlign = TextAlign.Center,
-                    style = MaterialTheme.typography.bodyLarge
+                GameEntireCard(
+                    navigator = navigator,
+                    modifier = Modifier
+                        .weight(3f)
+                        .fillMaxWidth()
+                )
+
+                Row(
+                    modifier = Modifier
+                        .weight(3f)
+                        .fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(appDimensions.dp_12)
+                ) {
+                    LevelEntireCard(
+                        modifier = Modifier
+                            .weight(1f)
+                            .fillMaxHeight()
+                    )
+                    UnscoredEntireCard(
+                        navigator = navigator,
+                        modifier = Modifier
+                            .weight(1f)
+                            .fillMaxHeight()
+                    )
+                }
+
+                StatEntireCard(
+                    modifier = Modifier
+                        .weight(3f)
+                        .fillMaxWidth()
                 )
             }
         }

@@ -10,7 +10,6 @@ import app.mardsoul.hexbintrain.presentation.screens.about.AboutScreen
 import app.mardsoul.hexbintrain.presentation.screens.entire.EntireScreen
 import app.mardsoul.hexbintrain.presentation.screens.game.level.LevelScreen
 import app.mardsoul.hexbintrain.presentation.screens.game.warmup.WarmUpScreen
-import app.mardsoul.hexbintrain.presentation.screens.stat.StatisticScreen
 
 @Composable
 fun AppNavHost(
@@ -25,7 +24,6 @@ fun AppNavHost(
             entry<EntireRoute> { EntireScreen(navigator) }
             entry<WarmUpRoute> { WarmUpScreen() }
             entry<LevelRoute> { LevelScreen() }
-            entry<StatisticRoute> { StatisticScreen() }
             entry<AboutRoute> { AboutScreen() }
         },
         onBack = { backStack.removeLastOrNull() },
