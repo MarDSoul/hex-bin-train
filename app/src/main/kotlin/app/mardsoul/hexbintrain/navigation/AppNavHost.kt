@@ -14,7 +14,6 @@ import app.mardsoul.hexbintrain.presentation.screens.stat.StatisticScreen
 
 @Composable
 fun AppNavHost(
-    closeApp: () -> Unit,
     modifier: Modifier = Modifier
 ) {
     val backStack = rememberNavBackStack(EntireRoute)
@@ -23,7 +22,7 @@ fun AppNavHost(
     NavDisplay(
         backStack = backStack,
         entryProvider = entryProvider {
-            entry<EntireRoute> { EntireScreen(navigator = navigator, closeApp = closeApp) }
+            entry<EntireRoute> { EntireScreen(navigator) }
             entry<WarmUpRoute> { WarmUpScreen() }
             entry<LevelRoute> { LevelScreen() }
             entry<StatisticRoute> { StatisticScreen() }

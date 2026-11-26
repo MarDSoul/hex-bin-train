@@ -21,7 +21,6 @@ class MainActivity : ComponentActivity() {
         setContent {
             AppTheme {
                 AppNavHost(
-                    closeApp = { closeApp() },
                     modifier = Modifier
                         .fillMaxSize()
                         .background(MaterialTheme.colorScheme.background)
@@ -29,9 +28,5 @@ class MainActivity : ComponentActivity() {
                 )
             }
         }
-    }
-
-    private fun closeApp() {
-        this.finish()
     }
 }

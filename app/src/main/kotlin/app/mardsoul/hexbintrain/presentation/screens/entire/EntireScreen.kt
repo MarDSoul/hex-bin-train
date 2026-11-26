@@ -1,6 +1,5 @@
 package app.mardsoul.hexbintrain.presentation.screens.entire
 
-import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
@@ -15,15 +14,16 @@ import androidx.compose.ui.text.style.TextAlign
 import app.mardsoul.hexbintrain.R
 import app.mardsoul.hexbintrain.navigation.Navigator
 import app.mardsoul.hexbintrain.presentation.components.mockToast
+import app.mardsoul.hexbintrain.presentation.screens.entire.components.EntireCard
 import app.mardsoul.hexbintrain.presentation.theme.appDimensions
 
 @Composable
 fun EntireScreen(
     navigator: Navigator,
-    closeApp: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     val context = LocalContext.current
+
     Column(
         modifier = modifier
             .fillMaxSize()
@@ -60,48 +60,57 @@ fun EntireScreen(
                 )
             }
         }
-        Surface(
+
+        EntireCard(
+            titleResId = R.string.title_game,
+            titleStyle = MaterialTheme.typography.titleLarge,
             modifier = Modifier
                 .weight(3f)
                 .fillMaxWidth(),
-            shape = MaterialTheme.shapes.extraLarge,
-            shadowElevation = appDimensions.dp_1,
-            border = BorderStroke(appDimensions.dp_1, MaterialTheme.colorScheme.outline)
         ) {
-            //TODO("place for start game session")
-            Text(
-                text = stringResource(R.string.title_game),
-                modifier = Modifier.fillMaxWidth(),
-                textAlign = TextAlign.Center,
-                style = MaterialTheme.typography.titleLarge
-            )
+            Column(
+                modifier = Modifier
+                    .fillMaxSize(),
+                verticalArrangement = Arrangement.SpaceEvenly
+            ) {
+                Text(
+                    text = stringResource(R.string.txt_cur_lvl, "Level 1"),
+                    modifier = Modifier.fillMaxWidth(),
+                    textAlign = TextAlign.Center,
+                    style = MaterialTheme.typography.bodyMedium
+                )
+                Row(
+                    modifier = Modifier.fillMaxWidth()
+                ) {
+                    Spacer(Modifier.weight(1f))
+                    Button(
+                        onClick = { navigator.navigateToLevel() },
+                        modifier = Modifier.weight(4f),
+                        shape = MaterialTheme.shapes.small
+                    ) { Text(stringResource(R.string.btn_start)) }
+                    Spacer(Modifier.weight(1f))
+                }
+            }
         }
+
         Row(
             modifier = Modifier
                 .weight(3f)
                 .fillMaxWidth(),
             horizontalArrangement = Arrangement.spacedBy(appDimensions.dp_12)
         ) {
-            Surface(
+            EntireCard(
+                titleResId = R.string.title_level,
+                titleStyle = MaterialTheme.typography.titleMedium,
                 modifier = Modifier
                     .weight(1f)
                     .fillMaxSize(),
-                shape = MaterialTheme.shapes.extraLarge,
-                shadowElevation = appDimensions.dp_1,
-                border = BorderStroke(appDimensions.dp_1, MaterialTheme.colorScheme.outline)
             ) {
-                //TODO("place for choosing level")
-                Column(
-                    modifier = Modifier.fillMaxSize(),
-                    verticalArrangement = Arrangement.SpaceAround,
-                    horizontalAlignment = Alignment.CenterHorizontally
+                Box(
+                    modifier = Modifier
+                        .fillMaxSize(),
+                    contentAlignment = Alignment.Center
                 ) {
-                    Text(
-                        text = stringResource(R.string.title_level),
-                        modifier = Modifier.fillMaxWidth(),
-                        textAlign = TextAlign.Center,
-                        style = MaterialTheme.typography.titleMedium
-                    )
                     Text(
                         text = "Not realized yet.\nPlanned in 0.3.0",
                         textAlign = TextAlign.Center,
@@ -109,45 +118,40 @@ fun EntireScreen(
                     )
                 }
             }
-            Surface(
+
+            EntireCard(
+                titleResId = R.string.title_unscored,
+                titleStyle = MaterialTheme.typography.titleMedium,
                 modifier = Modifier
                     .weight(1f)
                     .fillMaxSize(),
-                shape = MaterialTheme.shapes.extraLarge,
-                shadowElevation = appDimensions.dp_1,
-                border = BorderStroke(appDimensions.dp_1, MaterialTheme.colorScheme.outline)
             ) {
-                Column(
+                Box(
                     modifier = Modifier
+                        .fillMaxSize(),
+                    contentAlignment = Alignment.Center
                 ) {
-                    Text(
-                        text = stringResource(R.string.title_unscored),
-                        modifier = Modifier.fillMaxWidth(),
-                        textAlign = TextAlign.Center,
-                        style = MaterialTheme.typography.titleMedium
-                    )
+                    OutlinedButton(
+                        onClick = { navigator.navigateToWarmUp() },
+                        shape = MaterialTheme.shapes.small
+                    ) { Text(stringResource(R.string.btn_warmup)) }
                 }
             }
         }
-        Surface(
+
+        EntireCard(
+            titleResId = R.string.title_stat,
+            titleStyle = MaterialTheme.typography.titleLarge,
             modifier = Modifier
                 .weight(3f)
                 .fillMaxWidth(),
-            shape = MaterialTheme.shapes.extraLarge,
-            shadowElevation = appDimensions.dp_1,
-            border = BorderStroke(appDimensions.dp_1, MaterialTheme.colorScheme.outline)
         ) {
             //TODO("place for statistic")
-            Column(
-                modifier = Modifier.fillMaxSize(),
-                verticalArrangement = Arrangement.SpaceAround,
-                horizontalAlignment = Alignment.CenterHorizontally
+            Box(
+                modifier = Modifier
+                    .fillMaxSize(),
+                contentAlignment = Alignment.Center
             ) {
-                Text(
-                    text = stringResource(R.string.title_stat),
-                    textAlign = TextAlign.Center,
-                    style = MaterialTheme.typography.titleLarge
-                )
                 Text(
                     text = "Not realized yet.\nPlanned in 0.2.0",
                     textAlign = TextAlign.Center,

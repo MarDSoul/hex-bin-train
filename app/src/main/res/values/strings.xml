@@ -4,6 +4,9 @@
     <string name="title_level">Choose level</string>
     <string name="title_unscored">Unscored mode</string>
     <string name="title_stat">Statistic</string>
+    <string name="txt_cur_lvl">Current level: %s</string>
+    <string name="btn_start">Start</string>
+    <string name="btn_warmup">WarmUp</string>
     <!--    game session-->
     <string name="btn_ok">OK</string>
     <string name="btn_cd_cancel">Cancel</string>
