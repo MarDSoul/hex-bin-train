@@ -1,4 +1,4 @@
-package app.mardsoul.hexbintrain.presentation.components
+package app.mardsoul.hexbintrain.presentation.screens.game.components
 
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Box
@@ -9,7 +9,6 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shape
 import app.mardsoul.hexbintrain.presentation.theme.appDimensions
 import app.mardsoul.hexbintrain.presentation.theme.appTypography

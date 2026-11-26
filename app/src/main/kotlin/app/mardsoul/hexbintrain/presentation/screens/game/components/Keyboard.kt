@@ -1,4 +1,4 @@
-package app.mardsoul.hexbintrain.presentation.components
+package app.mardsoul.hexbintrain.presentation.screens.game.components
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
@@ -11,7 +11,6 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.res.vectorResource
 import androidx.compose.ui.unit.DpOffset
-import androidx.compose.ui.zIndex
 import app.mardsoul.hexbintrain.R
 import app.mardsoul.hexbintrain.domain.ValueType
 import app.mardsoul.hexbintrain.presentation.theme.appDimensions

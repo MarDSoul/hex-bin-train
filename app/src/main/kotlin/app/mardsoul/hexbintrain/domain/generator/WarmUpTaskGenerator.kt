@@ -1,5 +1,8 @@
-package app.mardsoul.hexbintrain.domain
+package app.mardsoul.hexbintrain.domain.generator
 
+import app.mardsoul.hexbintrain.domain.Task
+import app.mardsoul.hexbintrain.domain.TaskType
+import app.mardsoul.hexbintrain.domain.ValueType
 import dagger.hilt.android.scopes.ViewModelScoped
 import javax.inject.Inject
 

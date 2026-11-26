@@ -1,5 +1,6 @@
-package app.mardsoul.hexbintrain.domain
+package app.mardsoul.hexbintrain.domain.generator
 
+import app.mardsoul.hexbintrain.domain.Task
 import kotlin.random.Random
 
 abstract class TaskGenerator {

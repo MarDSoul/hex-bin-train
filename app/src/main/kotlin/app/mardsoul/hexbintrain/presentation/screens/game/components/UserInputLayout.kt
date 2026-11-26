@@ -1,4 +1,4 @@
-package app.mardsoul.hexbintrain.presentation.components
+package app.mardsoul.hexbintrain.presentation.screens.game.components
 
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier

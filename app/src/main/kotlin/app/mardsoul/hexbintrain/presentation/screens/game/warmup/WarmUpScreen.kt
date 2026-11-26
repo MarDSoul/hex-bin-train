@@ -14,8 +14,8 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import app.mardsoul.hexbintrain.R
-import app.mardsoul.hexbintrain.presentation.components.InputField
-import app.mardsoul.hexbintrain.presentation.components.Keyboard
+import app.mardsoul.hexbintrain.presentation.screens.game.components.InputField
+import app.mardsoul.hexbintrain.presentation.screens.game.components.Keyboard
 import app.mardsoul.hexbintrain.presentation.screens.game.UiEvent
 import app.mardsoul.hexbintrain.presentation.theme.appDimensions
 import app.mardsoul.hexbintrain.presentation.theme.appTypography

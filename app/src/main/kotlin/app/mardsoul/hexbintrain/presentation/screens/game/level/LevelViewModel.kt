@@ -5,6 +5,9 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import app.mardsoul.hexbintrain.domain.*
+import app.mardsoul.hexbintrain.domain.checker.AnswerChecker
+import app.mardsoul.hexbintrain.domain.generator.TaskGenerator
+import app.mardsoul.hexbintrain.domain.generator.TaskGeneratorFactory
 import app.mardsoul.hexbintrain.presentation.screens.game.TaskDescIdProvider
 import app.mardsoul.hexbintrain.presentation.screens.game.TaskUiState
 import app.mardsoul.hexbintrain.presentation.screens.game.UiEvent
