@@ -9,15 +9,18 @@ plugins {
 android {
     namespace = "app.mardsoul.hexbintrain"
     compileSdk {
-        version = release(37)
+        version = release(37) {
+            minorApiLevel = 2
+        }
     }
 
     defaultConfig {
         applicationId = "app.mardsoul.hexbintrain"
         minSdk = 29
+        //noinspection OldTargetApi
         targetSdk = 36
         versionCode = 1
-        versionName = "1.0"
+        versionName = "0.1.0"
     }
 
     buildTypes {
@@ -51,5 +54,4 @@ dependencies {
     implementation(libs.kotlin.serialization)
     //for preview
     debugImplementation(libs.bundles.tooling.debug)
-    debugImplementation(libs.mockk)
 }
