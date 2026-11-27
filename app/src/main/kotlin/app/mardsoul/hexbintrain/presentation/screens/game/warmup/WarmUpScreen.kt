@@ -14,11 +14,15 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import app.mardsoul.hexbintrain.R
-import app.mardsoul.hexbintrain.presentation.screens.game.components.InputField
-import app.mardsoul.hexbintrain.presentation.screens.game.components.Keyboard
+import app.mardsoul.hexbintrain.presentation.screens.game.TaskUiState
 import app.mardsoul.hexbintrain.presentation.screens.game.UiEvent
+import app.mardsoul.hexbintrain.presentation.screens.game.UserInputUiState
+import app.mardsoul.hexbintrain.presentation.screens.game.components.InputField
+import app.mardsoul.hexbintrain.presentation.screens.game.components.LandscapeKeyboard
+import app.mardsoul.hexbintrain.presentation.screens.game.components.PortraitKeyboard
 import app.mardsoul.hexbintrain.presentation.theme.appDimensions
 import app.mardsoul.hexbintrain.presentation.theme.appTypography
+import app.mardsoul.hexbintrain.presentation.theme.isLandscape
 
 @Composable
 fun WarmUpScreen(
@@ -44,59 +48,106 @@ fun WarmUpScreen(
     val taskUiState by viewModel.taskUiState
     val userInputUiState by viewModel.userInputUiState
 
-    Column(
-        modifier = modifier
-            .fillMaxSize()
-    ) {
-        Column(
-            modifier = Modifier
-                .weight(6f)
-                .fillMaxWidth(),
-            verticalArrangement = Arrangement.SpaceEvenly
+    if (isLandscape) {
+        Row(
+            modifier = modifier
+                .fillMaxSize()
         ) {
-            Box(
+            TaskContent(
+                taskUiState = taskUiState,
+                userInputUiState = userInputUiState,
+                onClickField = { viewModel.onPositionSelected(it) },
                 modifier = Modifier
+                    .weight(6f)
+                    .fillMaxHeight()
+            )
+
+            LandscapeKeyboard(
+                keyboardType = taskUiState.keyboardType,
+                pressKey = { viewModel.onCharEntered(it) },
+                isSubmitEnabled = userInputUiState.isSubmitEnabled,
+                submit = { viewModel.submitAnswer() },
+                cancel = { viewModel.newTask() },
+                modifier = Modifier
+                    .weight(4f)
+                    .fillMaxHeight()
+            )
+        }
+    } else {
+        Column(
+            modifier = modifier
+                .fillMaxSize()
+        ) {
+            TaskContent(
+                taskUiState = taskUiState,
+                userInputUiState = userInputUiState,
+                onClickField = { viewModel.onPositionSelected(it) },
+                modifier = Modifier
+                    .weight(6f)
                     .fillMaxWidth()
-                    .padding(horizontal = appDimensions.dp_12),
-                contentAlignment = Alignment.Center
-            ) {
-                Text(
-                    text = stringResource(taskUiState.description),
-                    textAlign = TextAlign.Center,
-                    color = MaterialTheme.colorScheme.onBackground,
-                    style = appTypography.taskDescription
-                )
-            }
+            )
+
+            PortraitKeyboard(
+                keyboardType = taskUiState.keyboardType,
+                pressKey = { viewModel.onCharEntered(it) },
+                isSubmitEnabled = userInputUiState.isSubmitEnabled,
+                submit = { viewModel.submitAnswer() },
+                cancel = { viewModel.newTask() },
+                modifier = Modifier
+                    .weight(4f)
+                    .fillMaxWidth()
+            )
+        }
+    }
+}
+
+@Composable
+private fun TaskContent(
+    taskUiState: TaskUiState,
+    userInputUiState: UserInputUiState,
+    onClickField: (Int) -> Unit,
+    modifier: Modifier = Modifier
+) {
+    Column(
+        modifier = modifier,
+        verticalArrangement = Arrangement.SpaceEvenly
+    ) {
+        Box(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(horizontal = appDimensions.dp_12),
+            contentAlignment = Alignment.Center
+        ) {
             Text(
-                text = taskUiState.task,
-                modifier = Modifier.fillMaxWidth(),
+                text = stringResource(taskUiState.description),
                 textAlign = TextAlign.Center,
                 color = MaterialTheme.colorScheme.onBackground,
-                style = appTypography.taskExpression
+                style = appTypography.taskDescription
             )
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(appDimensions.dp_4)
-            ) {
-                Spacer(Modifier.weight(1f))
-                userInputUiState.characters.forEachIndexed { index, ch ->
-                    InputField(
-                        text = ch.toString(),
-                        isSelected = index == userInputUiState.currentPosition,
-                        onClick = { viewModel.onPositionSelected(index) }
-                    )
-                }
-                Spacer(Modifier.weight(1f))
+        }
+
+        Text(
+            text = taskUiState.task,
+            modifier = Modifier.fillMaxWidth(),
+            textAlign = TextAlign.Center,
+            color = MaterialTheme.colorScheme.onBackground,
+            style = appTypography.taskExpression
+        )
+
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.spacedBy(
+                appDimensions.dp_4,
+                Alignment.CenterHorizontally
+            )
+        ) {
+            userInputUiState.characters.forEachIndexed { index, ch ->
+                InputField(
+                    text = ch.toString(),
+                    isSelected = index == userInputUiState.currentPosition,
+                    onClick = { onClickField(index) }
+                )
             }
         }
-        Keyboard(
-            keyboardType = taskUiState.keyboardType,
-            pressKey = { viewModel.onCharEntered(it) },
-            isSubmitEnabled = userInputUiState.isSubmitEnabled,
-            submit = { viewModel.submitAnswer() },
-            cancel = { viewModel.newTask() },
-            modifier = Modifier
-                .weight(4f)
-        )
     }
 }

@@ -18,5 +18,6 @@ val shapes = Shapes(
 // App specific
 @Immutable
 data class AppShapes(
-    val keyboardShape: Shape = CutCornerShape(topStart = 12.dp, topEnd = 12.dp),
+    val keyboardShapePortrait: Shape = CutCornerShape(topStart = 12.dp, topEnd = 12.dp),
+    val keyboardShapeLandscape: Shape = CutCornerShape(topStart = 12.dp, bottomStart = 12.dp),
 )

@@ -15,13 +15,11 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import app.mardsoul.hexbintrain.R
-import app.mardsoul.hexbintrain.presentation.screens.game.components.InputField
-import app.mardsoul.hexbintrain.presentation.screens.game.components.Keyboard
-import app.mardsoul.hexbintrain.presentation.screens.game.components.LayoutSpec
-import app.mardsoul.hexbintrain.presentation.screens.game.components.UserInputLayout
 import app.mardsoul.hexbintrain.presentation.screens.game.UiEvent
+import app.mardsoul.hexbintrain.presentation.screens.game.components.*
 import app.mardsoul.hexbintrain.presentation.theme.appDimensions
 import app.mardsoul.hexbintrain.presentation.theme.appTypography
+import app.mardsoul.hexbintrain.presentation.theme.isLandscape
 
 @Composable
 fun LevelScreen(
@@ -47,75 +45,89 @@ fun LevelScreen(
     val taskUiState by viewModel.taskUiState
     val userInputUiState by viewModel.userInputUiState
 
-    Column(
-        modifier = modifier
-            .fillMaxSize(),
-        verticalArrangement = Arrangement.SpaceBetween
-    ) {
-        Box(
-            modifier = Modifier
-                .fillMaxWidth()
-                .weight(1.5f)
+    if (isLandscape) {
+        Row(
+            modifier = modifier
+                .fillMaxSize(),
         ) {
-            //TODO("mock space for level progress and timer")
-        }
-        Box(
-            modifier = Modifier
-                .weight(1f)
-                .fillMaxWidth()
-                .padding(horizontal = appDimensions.dp_12),
-            contentAlignment = Alignment.Center
-        ) {
-            Text(
-                text = stringResource(taskUiState.description),
-                textAlign = TextAlign.Center,
-                color = MaterialTheme.colorScheme.onBackground,
-                style = appTypography.taskDescription
-            )
-        }
-        Column(
-            modifier = Modifier
-                .weight(3.5f)
-                .fillMaxWidth()
-                .padding(vertical = appDimensions.dp_12),
-            verticalArrangement = Arrangement.SpaceEvenly
-        ) {
-            Text(
-                text = taskUiState.task,
-                modifier = Modifier.fillMaxWidth(),
-                textAlign = TextAlign.Center,
-                color = MaterialTheme.colorScheme.onBackground,
-                style = appTypography.taskExpression
-            )
-            val dimensions = appDimensions
-            val layoutSpec = remember(userInputUiState.characters.size) {
-                LayoutSpec.getLayoutSpec(userInputUiState.characters.size, dimensions)
+
+            Box(
+                modifier = Modifier
+                    .weight(1f)
+                    .fillMaxHeight()
+            ){
+                //TODO("mock space for level progress (vertical)")
             }
-            UserInputLayout(
-                answerType = taskUiState.keyboardType,
-                layoutSpec = layoutSpec,
-                modifier = Modifier.fillMaxWidth(),
+
+            Column(
+                modifier = Modifier
+                    .weight(5f)
+                    .fillMaxHeight()
             ) {
-                userInputUiState.characters.forEachIndexed { index, ch ->
-                    InputField(
-                        text = ch.toString(),
-                        isSelected = index == userInputUiState.currentPosition,
-                        onClick = { viewModel.onPositionSelected(index) },
-                        width = layoutSpec.widthItem,
-                        height = layoutSpec.heightItem
-                    )
+                Box(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .height(appDimensions.dp_52) //mock dimension
+                ) {
+                    //TODO("mock space for timer")
                 }
+                TaskLayout(
+                    taskUiState = taskUiState,
+                    userInputUiState = userInputUiState,
+                    onClickField = { viewModel.onPositionSelected(it) },
+                    modifier = Modifier.fillMaxWidth()
+                )
             }
+
+            LandscapeKeyboard(
+                keyboardType = taskUiState.keyboardType,
+                pressKey = { viewModel.onCharEntered(it) },
+                isSubmitEnabled = userInputUiState.isSubmitEnabled,
+                submit = { viewModel.submitAnswer() },
+                cancel = { viewModel.newTask() },
+                modifier = Modifier
+                    .weight(4f)
+                    .fillMaxHeight()
+            )
         }
-        Keyboard(
-            keyboardType = taskUiState.keyboardType,
-            pressKey = { viewModel.onCharEntered(it) },
-            isSubmitEnabled = userInputUiState.isSubmitEnabled,
-            submit = { viewModel.submitAnswer() },
-            cancel = { viewModel.newTask() },
-            modifier = Modifier
-                .weight(4f)
-                .fillMaxWidth()
-        )
+    } else {
+        Column(
+            modifier = modifier
+                .fillMaxSize(),
+        ) {
+
+            Box(
+                modifier = Modifier
+                    .weight(1f)
+                    .fillMaxWidth()
+            ) {
+                //TODO("mock space for level progress (horizontal)")
+            }
+            Box(
+                modifier = Modifier
+                    .weight(0.5f)
+                    .fillMaxWidth()
+            ) {
+                //TODO("mock space for timer")
+            }
+            TaskLayout(
+                taskUiState = taskUiState,
+                userInputUiState = userInputUiState,
+                onClickField = { viewModel.onPositionSelected(it) },
+                modifier = Modifier
+                    .weight(3.5f)
+                    .fillMaxWidth()
+            )
+            PortraitKeyboard(
+                keyboardType = taskUiState.keyboardType,
+                pressKey = { viewModel.onCharEntered(it) },
+                isSubmitEnabled = userInputUiState.isSubmitEnabled,
+                submit = { viewModel.submitAnswer() },
+                cancel = { viewModel.newTask() },
+                modifier = Modifier
+                    .weight(4f)
+                    .fillMaxWidth()
+            )
+        }
     }
 }
