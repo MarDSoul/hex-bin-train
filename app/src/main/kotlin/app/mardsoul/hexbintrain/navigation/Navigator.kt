@@ -6,7 +6,7 @@ import androidx.navigation3.runtime.NavKey
 class Navigator(
     private val backStack: NavBackStack<NavKey>
 ) {
-    fun navigateToWarmUp(){
+    fun navigateToWarmUp() {
         navigateToRoute(WarmUpRoute)
     }
 
@@ -14,15 +14,11 @@ class Navigator(
         navigateToRoute(LevelRoute)
     }
 
-    fun navigateToStatistic() {
-        navigateToRoute(StatisticRoute)
-    }
-
     fun navigateToAbout() {
         navigateToRoute(AboutRoute)
     }
 
-    private fun navigateToRoute(navKey: NavKey){
-       if (backStack.last() != navKey) backStack.add(navKey)
+    private fun navigateToRoute(navKey: NavKey) {
+        if (backStack.last() != navKey) backStack.add(navKey)
     }
 }

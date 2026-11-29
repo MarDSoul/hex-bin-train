@@ -4,7 +4,8 @@ import androidx.compose.runtime.State
 import androidx.compose.runtime.mutableStateOf
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import app.mardsoul.hexbintrain.domain.*
+import app.mardsoul.hexbintrain.domain.Task
+import app.mardsoul.hexbintrain.domain.TrainLevel
 import app.mardsoul.hexbintrain.domain.checker.AnswerChecker
 import app.mardsoul.hexbintrain.domain.generator.TaskGenerator
 import app.mardsoul.hexbintrain.domain.generator.TaskGeneratorFactory

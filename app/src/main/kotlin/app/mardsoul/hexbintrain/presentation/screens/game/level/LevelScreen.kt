@@ -2,23 +2,17 @@ package app.mardsoul.hexbintrain.presentation.screens.game.level
 
 import android.widget.Toast
 import androidx.compose.foundation.layout.*
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.remember
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.style.TextAlign
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import app.mardsoul.hexbintrain.R
 import app.mardsoul.hexbintrain.presentation.screens.game.UiEvent
-import app.mardsoul.hexbintrain.presentation.screens.game.components.*
+import app.mardsoul.hexbintrain.presentation.screens.game.components.LandscapeKeyboard
+import app.mardsoul.hexbintrain.presentation.screens.game.components.PortraitKeyboard
 import app.mardsoul.hexbintrain.presentation.theme.appDimensions
-import app.mardsoul.hexbintrain.presentation.theme.appTypography
 import app.mardsoul.hexbintrain.presentation.theme.isLandscape
 
 @Composable
@@ -55,7 +49,7 @@ fun LevelScreen(
                 modifier = Modifier
                     .weight(1f)
                     .fillMaxHeight()
-            ){
+            ) {
                 //TODO("mock space for level progress (vertical)")
             }
 
