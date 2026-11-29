@@ -52,6 +52,7 @@ dependencies {
     ksp(libs.bundles.hilt.compiler)
     implementation(libs.bundles.nav3)
     implementation(libs.kotlin.serialization)
+    implementation(libs.androidx.datastore)
     //for preview
     debugImplementation(libs.bundles.tooling.debug)
 }

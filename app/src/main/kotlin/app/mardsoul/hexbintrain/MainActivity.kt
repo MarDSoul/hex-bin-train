@@ -8,24 +8,40 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.systemBarsPadding
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import app.mardsoul.hexbintrain.domain.settings.ThemeRepository
 import app.mardsoul.hexbintrain.navigation.AppNavHost
 import app.mardsoul.hexbintrain.presentation.theme.AppTheme
 import dagger.hilt.android.AndroidEntryPoint
+import javax.inject.Inject
 
 @AndroidEntryPoint
 class MainActivity : ComponentActivity() {
+
+    @Inject
+    lateinit var themeRepository: ThemeRepository
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+
         enableEdgeToEdge()
         setContent {
-            AppTheme {
-                AppNavHost(
-                    modifier = Modifier
-                        .fillMaxSize()
-                        .background(MaterialTheme.colorScheme.background)
-                        .systemBarsPadding()
-                )
+            val isDarkTheme by themeRepository.isDarkTheme.collectAsStateWithLifecycle(null)
+
+            isDarkTheme?.let {
+                AppTheme(
+                    darkTheme = it
+                ) {
+                    AppNavHost(
+                        modifier = Modifier
+                            .fillMaxSize()
+                            .background(MaterialTheme.colorScheme.background)
+                            .systemBarsPadding(),
+                        themeRepository = themeRepository
+                    )
+                }
             }
         }
     }

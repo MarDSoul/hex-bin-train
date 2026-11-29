@@ -1,31 +1,35 @@
 package app.mardsoul.hexbintrain.presentation.screens.entire
 
 import androidx.compose.foundation.layout.*
-import androidx.compose.material3.*
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.vector.ImageVector
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.res.vectorResource
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import app.mardsoul.hexbintrain.R
+import app.mardsoul.hexbintrain.domain.settings.ThemeRepository
 import app.mardsoul.hexbintrain.navigation.Navigator
-import app.mardsoul.hexbintrain.presentation.components.mockToast
 import app.mardsoul.hexbintrain.presentation.screens.entire.components.GameEntireCard
 import app.mardsoul.hexbintrain.presentation.screens.entire.components.LevelEntireCard
 import app.mardsoul.hexbintrain.presentation.screens.entire.components.StatEntireCard
 import app.mardsoul.hexbintrain.presentation.screens.entire.components.UnscoredEntireCard
 import app.mardsoul.hexbintrain.presentation.theme.appDimensions
 import app.mardsoul.hexbintrain.presentation.theme.isLandscape
+import kotlinx.coroutines.launch
 
 @Composable
 fun EntireScreen(
     navigator: Navigator,
+    themeRepository: ThemeRepository,
     modifier: Modifier = Modifier,
 ) {
-    val context = LocalContext.current
+    //TODO("replace mock with EntireViewModel when level functionality is implemented")
+    val isDarkTheme by themeRepository.isDarkTheme.collectAsStateWithLifecycle(false)
+    val scope = rememberCoroutineScope()
 
     Column(
         modifier = modifier
@@ -48,20 +52,15 @@ fun EntireScreen(
                 color = MaterialTheme.colorScheme.onBackground,
                 style = MaterialTheme.typography.headlineLarge
             )
-            IconButton(
-                onClick = { context.mockToast() },
-                colors = IconButtonColors(
-                    containerColor = MaterialTheme.colorScheme.surface,
-                    contentColor = MaterialTheme.colorScheme.onSurface,
-                    disabledContainerColor = Color.Unspecified,
-                    disabledContentColor = Color.Unspecified
-                )
-            ) {
-                Icon(
-                    imageVector = ImageVector.vectorResource(R.drawable.ic_settings_24),
-                    contentDescription = stringResource(R.string.btn_cd_settings)
-                )
-            }
+            SettingsMenu(
+                navigateToAbout = { navigator.navigateToAbout() },
+                isDarkTheme = isDarkTheme,
+                switchTheme = {
+                    scope.launch {
+                        themeRepository.switchTheme()
+                    }
+                }
+            )
         }
 
         if (isLandscape) {

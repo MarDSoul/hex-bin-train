@@ -7,6 +7,8 @@
     <string name="txt_cur_lvl">Current level: %s</string>
     <string name="btn_start">Start</string>
     <string name="btn_warmup">WarmUp</string>
+    <string name="menu_dark_theme">Dark theme</string>
+    <string name="menu_about">About</string>
     <!--    game session-->
     <string name="btn_ok">OK</string>
     <string name="btn_cd_cancel">Cancel</string>
