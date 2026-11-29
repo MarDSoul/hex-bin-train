@@ -17,13 +17,15 @@ import androidx.compose.ui.res.vectorResource
 import app.mardsoul.hexbintrain.R
 import app.mardsoul.hexbintrain.presentation.theme.appDimensions
 
+private const val KOFI_URL = "https://ko-fi.com/mardsoul"
+
 @Composable
 fun SupportButton(
     uriHandler: UriHandler,
     modifier: Modifier = Modifier
 ) {
     Button(
-        onClick = { uriHandler.openUri("https://ko-fi.com/mardsoul") },
+        onClick = { uriHandler.openUri(KOFI_URL) },
         modifier = modifier,
         shape = MaterialTheme.shapes.small
     ) {

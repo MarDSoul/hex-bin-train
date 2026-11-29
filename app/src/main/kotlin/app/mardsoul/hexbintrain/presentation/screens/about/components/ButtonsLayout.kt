@@ -16,6 +16,9 @@ import app.mardsoul.hexbintrain.R
 import app.mardsoul.hexbintrain.presentation.theme.appDimensions
 import app.mardsoul.hexbintrain.presentation.theme.isDarkTheme
 
+private const val REPOSITORY_URL = "https://github.com/MarDSoul/hex-bin-train"
+private const val LICENSE_URL = "https://github.com/MarDSoul/hex-bin-train/blob/master/LICENSE"
+
 @Composable
 fun ButtonsLayout(
     uriHandler: UriHandler,
@@ -25,7 +28,7 @@ fun ButtonsLayout(
         modifier = modifier
     ) {
         TextButton(
-            onClick = { uriHandler.openUri("https://www.google.com/") }, //mock url
+            onClick = { uriHandler.openUri(REPOSITORY_URL) },
             modifier = Modifier.fillMaxWidth(),
             shape = MaterialTheme.shapes.small
         ) {
@@ -44,7 +47,7 @@ fun ButtonsLayout(
         }
 
         TextButton(
-            onClick = { uriHandler.openUri("https://www.google.com/") }, //mock url
+            onClick = { uriHandler.openUri(LICENSE_URL) },
             modifier = Modifier.fillMaxWidth(),
             shape = MaterialTheme.shapes.small
         ) {
