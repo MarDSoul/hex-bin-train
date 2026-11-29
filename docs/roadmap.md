@@ -6,7 +6,7 @@ Version system `<major>.<minor>.<fix>`:
 - `<minor>` - add features based on this Roadmap
 - `<fix>` - up during bug-fixing
 
-- [ ] MVP with HEX/BIN level *v. 0.1.0*
+- [x] MVP with HEX/BIN level *v. 0.1.0*
     - Includes: base functionality with design of UI
     - Reasons: check the base workflow and usability of the app
 - [ ] apply score system for HEX/BIN *v. 0.2.0*

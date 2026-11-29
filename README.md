@@ -19,11 +19,11 @@ A lightweight, open-source app for training your intuition with binary and hexad
 - Build: Android SDK 37.2, JDK 25
 
 ## Documentation
-- Design
-- Requirements
-- Architecture
-- Roadmap
+- [Design](https://github.com/MarDSoul/hex-bin-train/blob/master/docs/design.md)
+- [Requirements](https://github.com/MarDSoul/hex-bin-train/blob/master/docs/requirements.md)
+- [Architecture](https://github.com/MarDSoul/hex-bin-train/blob/master/docs/architecture.md)
+- [Roadmap](https://github.com/MarDSoul/hex-bin-train/blob/master/docs/roadmap.md)
 
 ## License
 
-Apache License 2.0
+[Apache License 2.0](https://github.com/MarDSoul/hex-bin-train/blob/master/LICENSE)
