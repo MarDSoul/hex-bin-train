@@ -1,0 +1,140 @@
+package app.mardsoul.hexbintrain.presentation.screens.entire
+
+import androidx.compose.foundation.layout.*
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
+import app.mardsoul.hexbintrain.R
+import app.mardsoul.hexbintrain.domain.settings.ThemeRepository
+import app.mardsoul.hexbintrain.navigation.Navigator
+import app.mardsoul.hexbintrain.presentation.screens.entire.components.GameEntireCard
+import app.mardsoul.hexbintrain.presentation.screens.entire.components.LevelEntireCard
+import app.mardsoul.hexbintrain.presentation.screens.entire.components.StatEntireCard
+import app.mardsoul.hexbintrain.presentation.screens.entire.components.UnscoredEntireCard
+import app.mardsoul.hexbintrain.presentation.theme.appDimensions
+import app.mardsoul.hexbintrain.presentation.theme.isDarkTheme
+import app.mardsoul.hexbintrain.presentation.theme.isLandscape
+import kotlinx.coroutines.launch
+
+@Composable
+fun EntireScreen(
+    navigator: Navigator,
+    themeRepository: ThemeRepository,
+    modifier: Modifier = Modifier,
+) {
+    //TODO("replace mock with EntireViewModel when level functionality is implemented")
+    val scope = rememberCoroutineScope()
+
+    Column(
+        modifier = modifier
+            .fillMaxSize()
+            .padding(
+                start = appDimensions.dp_12,
+                end = appDimensions.dp_12,
+                bottom = appDimensions.dp_12
+            ),
+        verticalArrangement = Arrangement.spacedBy(appDimensions.dp_12),
+        horizontalAlignment = Alignment.CenterHorizontally
+    ) {
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.SpaceBetween,
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Text(
+                text = stringResource(R.string.app_name),
+                color = MaterialTheme.colorScheme.onBackground,
+                style = MaterialTheme.typography.headlineLarge
+            )
+            SettingsMenu(
+                navigateToAbout = { navigator.navigateToAbout() },
+                isDarkTheme = isDarkTheme,
+                switchTheme = {
+                    scope.launch {
+                        themeRepository.switchTheme()
+                    }
+                }
+            )
+        }
+
+        if (isLandscape) {
+            Row(
+                modifier = Modifier.fillMaxSize(),
+                horizontalArrangement = Arrangement.spacedBy(appDimensions.dp_12)
+            ) {
+                GameEntireCard(
+                    navigator = navigator,
+                    modifier = Modifier
+                        .weight(3f)
+                        .fillMaxHeight()
+                )
+
+                Column(
+                    modifier = Modifier
+                        .weight(3f)
+                        .fillMaxHeight(),
+                    verticalArrangement = Arrangement.spacedBy(appDimensions.dp_8)
+                ) {
+                    LevelEntireCard(
+                        modifier = Modifier
+                            .weight(1f)
+                            .fillMaxWidth()
+                    )
+                    UnscoredEntireCard(
+                        navigator = navigator,
+                        modifier = Modifier
+                            .weight(1f)
+                            .fillMaxWidth()
+                    )
+                }
+
+                StatEntireCard(
+                    modifier = Modifier
+                        .weight(3f)
+                        .fillMaxHeight()
+                )
+            }
+        } else {
+            Column(
+                modifier = Modifier.fillMaxSize(),
+                verticalArrangement = Arrangement.spacedBy(appDimensions.dp_12)
+            ) {
+                GameEntireCard(
+                    navigator = navigator,
+                    modifier = Modifier
+                        .weight(3f)
+                        .fillMaxWidth()
+                )
+
+                Row(
+                    modifier = Modifier
+                        .weight(3f)
+                        .fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(appDimensions.dp_12)
+                ) {
+                    LevelEntireCard(
+                        modifier = Modifier
+                            .weight(1f)
+                            .fillMaxHeight()
+                    )
+                    UnscoredEntireCard(
+                        navigator = navigator,
+                        modifier = Modifier
+                            .weight(1f)
+                            .fillMaxHeight()
+                    )
+                }
+
+                StatEntireCard(
+                    modifier = Modifier
+                        .weight(3f)
+                        .fillMaxWidth()
+                )
+            }
+        }
+    }
+}
