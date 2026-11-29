@@ -14,6 +14,7 @@ data class AppDimensions(
     val dp_8: Dp = 8.dp,
     val dp_10: Dp = 10.dp,
     val dp_12: Dp = 12.dp,
+    val dp_24: Dp = 24.dp,
     val dp_40: Dp = 40.dp,
     val dp_44: Dp = 44.dp,
     val dp_52: Dp = 52.dp,

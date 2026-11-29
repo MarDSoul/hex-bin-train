@@ -18,6 +18,7 @@ import app.mardsoul.hexbintrain.presentation.screens.entire.components.LevelEnti
 import app.mardsoul.hexbintrain.presentation.screens.entire.components.StatEntireCard
 import app.mardsoul.hexbintrain.presentation.screens.entire.components.UnscoredEntireCard
 import app.mardsoul.hexbintrain.presentation.theme.appDimensions
+import app.mardsoul.hexbintrain.presentation.theme.isDarkTheme
 import app.mardsoul.hexbintrain.presentation.theme.isLandscape
 import kotlinx.coroutines.launch
 
@@ -28,7 +29,6 @@ fun EntireScreen(
     modifier: Modifier = Modifier,
 ) {
     //TODO("replace mock with EntireViewModel when level functionality is implemented")
-    val isDarkTheme by themeRepository.isDarkTheme.collectAsStateWithLifecycle(false)
     val scope = rememberCoroutineScope()
 
     Column(

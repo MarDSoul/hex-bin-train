@@ -48,7 +48,7 @@ fun SettingsMenu(
             DropdownMenuItem(
                 text = {
                     Text(
-                        text = stringResource(R.string.menu_about),
+                        text = stringResource(R.string.txt_about),
                         style = MaterialTheme.typography.bodyLarge
                     )
                 },

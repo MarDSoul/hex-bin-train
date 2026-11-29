@@ -34,6 +34,11 @@ val isLandscape
     @Composable
     get() = LocalIsLandscape.current
 
+private val LocalIsDarkTheme = compositionLocalOf { false }
+val isDarkTheme
+    @Composable
+    get() = LocalIsDarkTheme.current
+
 @Composable
 fun AppTheme(
     darkTheme: Boolean = isSystemInDarkTheme(),
@@ -73,7 +78,8 @@ fun AppTheme(
         LocalDimensions provides rememberAppDimensions,
         LocalTypography provides rememberAppTypography,
         LocalShapes provides rememberAppShapes,
-        LocalIsLandscape provides isLandscapeConf
+        LocalIsLandscape provides isLandscapeConf,
+        LocalIsDarkTheme provides darkTheme
     ) {
         MaterialTheme(
             colorScheme = colorScheme,
