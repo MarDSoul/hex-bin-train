@@ -1,0 +1,9 @@
+Hex/Bin Train is a simple app for practicing binary and hexadecimal numbers.
+
+It provides interactive tasks where you convert numbers between binary and hexadecimal representations.
+
+Features:
+- Binary and hexadecimal input keyboards
+- Immediate feedback on incorrect answers
+
+Licensed under Apache License 2.0.
