@@ -1,0 +1,2 @@
+Bug fixes:
+- enable R8 minification for release
