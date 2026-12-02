@@ -4,18 +4,63 @@
 
 Single-module application.
 
-Global state:
+### Global state
 - current Level
+- daily score (separated by level)
+- total score (separated by level)
 - settings (theme)
 
-There are main functions:
+### Main functions
 - game session
 - select level
 - show stat
 
-Conditions:
+### Conditions
 - *Domain layers* must not depend on *Android SDK*. For simplify migration to *CPM/KMP*. Not fact but possible.
 - *Data* implements persistence-related interfaces defined in *Domain*
+
+## Persistence
+
+Application data is divided between 3 storage solutions:
+- **Preferences DataStore** - for the UI theme
+- **Proto DataStore** - for the current game progress and temporary daily statistics
+- **Room** - daily statistics
+
+### Game progress
+
+Global game is kept in structures:
+```kotlin
+data class GameProgress(
+    val currentLevel: Level,                    //currently selected level
+    val dailyScore: DailyScore,                 //temporary score accumulated by day
+    val totalScoreByLevel: Map<Level, Int>      //total score accumulated
+)
+
+data class DailyScore(
+    val date: LocalDate,
+    val scoreByLevel: Map<Level, Int>
+)
+```
+
+`totalScoreByLevel` is used to determine level availability and display overall progress. Scores from previous level are considered when checking to unlock a condition of next level. However, scores of each level are independent.
+
+### Daily statistics persistence
+- Each score update both data:
+  - `dailyScore.scoreByLevel`
+  - `totalScoreByLevel`
+- Both updates must be performed atomically with a single transaction
+- *Room* is not update on every answer
+
+When the application starts and when a score is added, the stored date is checked against the current date. 
+
+If the dates differ:
+1. The previous daily statistic transfer into *Room*
+2. The `dailyScore` becomes cleared
+3. The `totalScoreByLevel` is **unchanged**
+
+The transfer operation must be idempotent. The order of operations is important: clearing data from the `dailyScore` must be after successful persistence in *Room*. 
+
+Therefore, the persistence mechanics is not depend on *Activity*, *ViewModel* and other lifecycles scopes.
 
 ## Game session
 
@@ -23,25 +68,30 @@ Conditions:
 - show task
 - processing user input
 - show issue if an answer is wrong
+- display current score of level and timer
 
 It makes sense using *Android resources* for getting strings for task description. *Domain layer* sends task, based on level, with `enum`. A special class will map `enum` to `@StringRes`. Next, the `composable` function will get a value of `string`. This is for ensuring changing localization (if it will be) during session.
 
 ### Domain layer
 - task generation (based on Level)
 - checking answer
-- send a stat of game session into *data layer*
+- update daily and total scores though repository interface
 
-Class instances exist only during the *Game session*.
+Game session components exist only during the *Game session*, except shared progress-related components.
 
 ### Data layer
-- saving statistic when the game session ends
+- provides access to current game progress
+- persists score updates in *Proto DataStore*
+- transfer daily stat to *Room*
 
-Using *repository* with providing access to a *local database*.
+Using *repository* implementations with providing access to *Room* and *DataStore*.
 
 ## Selecting level
 
 ### Presentation layer
-- show list of available levels
+- show list of all levels with descriptions and progresses
+- show available levels
+- selecting current level
 
 ### Domain layer
 - keep global state of level
@@ -55,7 +105,7 @@ Class instances exist as `singleton`.
 ## Showing statistic
 
 ### Presentation layer
-- show graphic
+- show graphics on each level progresses
 
 ### Domain layer
 - `UseCase` class/classes for getting stat via interface
