@@ -36,3 +36,14 @@ data class UserInputUiState(
         return result
     }
 }
+
+@Stable
+data class TimerUiState(
+    val timer: Long = 0
+)
+
+@Stable
+data class LevelProgressUiState(
+    val progress: Float = 0f,
+    val isLevelAvailable: Boolean = false
+)

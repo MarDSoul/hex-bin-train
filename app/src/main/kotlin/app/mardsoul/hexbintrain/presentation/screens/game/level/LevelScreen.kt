@@ -1,11 +1,19 @@
 package app.mardsoul.hexbintrain.presentation.screens.game.level
 
 import android.widget.Toast
-import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.platform.LocalContext
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import app.mardsoul.hexbintrain.R
@@ -38,6 +46,7 @@ fun LevelScreen(
 
     val taskUiState by viewModel.taskUiState
     val userInputUiState by viewModel.userInputUiState
+    val progressUiState by viewModel.levelProgressUiState
 
     if (isLandscape) {
         Row(
@@ -50,7 +59,6 @@ fun LevelScreen(
                     .weight(1f)
                     .fillMaxHeight()
             ) {
-                //TODO("mock space for level progress (vertical)")
             }
 
             Column(
@@ -95,7 +103,14 @@ fun LevelScreen(
                     .weight(1f)
                     .fillMaxWidth()
             ) {
-                //TODO("mock space for level progress (horizontal)")
+                LinearProgressIndicator(
+                    progress = { progressUiState.progress },
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .height(appDimensions.dp_8),
+                    strokeCap = StrokeCap.Square,
+                    gapSize = appDimensions.dp_0
+                )
             }
             Box(
                 modifier = Modifier

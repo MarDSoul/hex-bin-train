@@ -11,10 +11,18 @@ import javax.inject.Qualifier
 @Module
 @InstallIn(SingletonComponent::class)
 object CoroutinesDispatchersModule {
+    @MainDispatcher
+    @Provides
+    fun provideMainDispatcher(): CoroutineDispatcher = Dispatchers.Main
+
     @IoDispatcher
     @Provides
     fun provideIoDispatcher(): CoroutineDispatcher = Dispatchers.IO
 }
+
+@Retention(AnnotationRetention.BINARY)
+@Qualifier
+annotation class MainDispatcher
 
 @Retention(AnnotationRetention.BINARY)
 @Qualifier
