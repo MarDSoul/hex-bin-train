@@ -49,16 +49,13 @@ fun LevelScreen(
     val progressUiState by viewModel.levelProgressUiState
 
     if (isLandscape) {
-        Row(
-            modifier = modifier
-                .fillMaxSize(),
-        ) {
-
+        Row(modifier.fillMaxSize()) {
             Box(
                 modifier = Modifier
                     .weight(1f)
                     .fillMaxHeight()
             ) {
+                //TODO: add score progress indicator
             }
 
             Column(
@@ -71,7 +68,7 @@ fun LevelScreen(
                         .fillMaxWidth()
                         .height(appDimensions.dp_52) //mock dimension
                 ) {
-                    //TODO("mock space for timer")
+                    //TODO: add timer
                 }
                 TaskLayout(
                     taskUiState = taskUiState,
@@ -93,11 +90,7 @@ fun LevelScreen(
             )
         }
     } else {
-        Column(
-            modifier = modifier
-                .fillMaxSize(),
-        ) {
-
+        Column(modifier.fillMaxSize()) {
             Box(
                 modifier = Modifier
                     .weight(1f)
@@ -117,7 +110,7 @@ fun LevelScreen(
                     .weight(0.5f)
                     .fillMaxWidth()
             ) {
-                //TODO("mock space for timer")
+                //TODO: add timer
             }
             TaskLayout(
                 taskUiState = taskUiState,

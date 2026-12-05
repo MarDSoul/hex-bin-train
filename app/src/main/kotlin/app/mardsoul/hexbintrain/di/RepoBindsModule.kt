@@ -10,6 +10,7 @@ import dagger.hilt.InstallIn
 import dagger.hilt.components.SingletonComponent
 import javax.inject.Singleton
 
+@Suppress("Unused")
 @Module
 @InstallIn(SingletonComponent::class)
 abstract class RepoBindsModule {

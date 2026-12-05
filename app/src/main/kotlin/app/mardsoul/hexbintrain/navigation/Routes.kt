@@ -12,6 +12,7 @@ data object WarmUpRoute : NavKey
 @Serializable
 data object LevelRoute : NavKey
 
+@Suppress("Unused") //TODO: remove after screen realisation
 @Serializable
 data object StatisticRoute : NavKey
 

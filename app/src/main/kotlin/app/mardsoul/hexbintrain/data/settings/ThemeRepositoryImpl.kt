@@ -12,6 +12,7 @@ import javax.inject.Inject
 class ThemeRepositoryImpl @Inject constructor(
     val dataStore: DataStore<Preferences>
 ) : ThemeRepository {
+    @Suppress("PrivatePropertyName")
     private val THEME_BOOL_KEY = booleanPreferencesKey("isDarkTheme")
 
     override val isDarkTheme: Flow<Boolean> =

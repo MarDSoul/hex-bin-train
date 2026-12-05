@@ -1,6 +1,5 @@
 package app.mardsoul.hexbintrain.domain.progress
 
-import android.util.Log
 import app.mardsoul.hexbintrain.di.AppMainScope
 import app.mardsoul.hexbintrain.domain.GameLevel
 import kotlinx.coroutines.CoroutineScope
@@ -23,9 +22,7 @@ class LevelProgressProvider @Inject constructor(
                 LevelProgress(
                     curLevel = curLevel,
                     curScore = it.totalScoreByLevel[curLevel] ?: 0
-                ).apply {
-                    Log.d("LevelProgressRepository", this.toString())
-                }
+                )
             }
             .stateIn(
                 scope = scope,

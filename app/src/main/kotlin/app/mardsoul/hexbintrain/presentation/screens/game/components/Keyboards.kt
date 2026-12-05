@@ -1,7 +1,17 @@
 package app.mardsoul.hexbintrain.presentation.screens.game.components
 
 import androidx.compose.foundation.background
-import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.IntrinsicSize
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.width
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
@@ -23,8 +33,7 @@ fun LandscapeKeyboard(
     modifier: Modifier = Modifier,
 ) {
     Column(
-        modifier = modifier
-            .keyboardContainerModifier(),
+        modifier = modifier.keyboardContainerModifier(),
         verticalArrangement = Arrangement.spacedBy(appDimensions.dp_12)
     ) {
 
@@ -67,11 +76,9 @@ fun PortraitKeyboard(
     modifier: Modifier = Modifier,
 ) {
     Row(
-        modifier = modifier
-            .keyboardContainerModifier(),
+        modifier = modifier.keyboardContainerModifier(),
         horizontalArrangement = Arrangement.spacedBy(appDimensions.dp_12)
     ) {
-
         KeyboardKeys(
             keyboardType = keyboardType,
             pressKey = pressKey,
@@ -90,6 +97,7 @@ fun PortraitKeyboard(
                     .weight(1f)
                     .fillMaxWidth()
             )
+
             ButtonOk(
                 submit = submit,
                 isSubmitEnabled = isSubmitEnabled,

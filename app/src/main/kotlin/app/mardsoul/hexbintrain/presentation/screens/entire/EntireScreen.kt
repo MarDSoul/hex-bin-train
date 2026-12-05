@@ -1,6 +1,12 @@
 package app.mardsoul.hexbintrain.presentation.screens.entire
 
-import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -26,7 +32,7 @@ fun EntireScreen(
     themeRepository: ThemeRepository,
     modifier: Modifier = Modifier,
 ) {
-    //TODO("replace mock with EntireViewModel when level functionality is implemented")
+    //TODO: replace mock with EntireViewModel when level functionality is implemented
     val scope = rememberCoroutineScope()
 
     Column(

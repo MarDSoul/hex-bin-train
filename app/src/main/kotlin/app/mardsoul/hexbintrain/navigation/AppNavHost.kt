@@ -15,7 +15,7 @@ import app.mardsoul.hexbintrain.presentation.screens.game.warmup.WarmUpScreen
 @Composable
 fun AppNavHost(
     modifier: Modifier = Modifier,
-    themeRepository: ThemeRepository
+    themeRepository: ThemeRepository //TODO: remove after add ViewModel to EntireScreen
 ) {
     val backStack = rememberNavBackStack(EntireRoute)
     val navigator = remember(backStack) { Navigator(backStack) }

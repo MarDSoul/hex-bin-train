@@ -19,7 +19,7 @@ fun StatEntireCard(
         titleStyle = MaterialTheme.typography.titleLarge,
         modifier = modifier
     ) {
-        //TODO("place for statistic")
+        //TODO: add statistic to this place
         Box(
             modifier = Modifier
                 .fillMaxSize(),

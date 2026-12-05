@@ -3,7 +3,6 @@ package app.mardsoul.hexbintrain.presentation.screens.game.warmup
 import androidx.compose.runtime.State
 import androidx.compose.runtime.mutableStateOf
 import androidx.lifecycle.ViewModel
-import androidx.lifecycle.viewModelScope
 import app.mardsoul.hexbintrain.domain.Task
 import app.mardsoul.hexbintrain.domain.checker.AnswerChecker
 import app.mardsoul.hexbintrain.domain.generator.WarmUpTaskGenerator
@@ -14,7 +13,6 @@ import app.mardsoul.hexbintrain.presentation.screens.game.UserInputUiState
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.receiveAsFlow
-import kotlinx.coroutines.launch
 import javax.inject.Inject
 
 @HiltViewModel
@@ -23,16 +21,14 @@ class WarmUpViewModel @Inject constructor(
     val taskGenerator: WarmUpTaskGenerator,
     val taskDescIdProvider: TaskDescIdProvider
 ) : ViewModel() {
-    //TODO("consider extracting common logic from
+    //TODO: consider extracting common logic from
     // WarmUpViewModel and LevelViewModel
-    // after implementing subscription to global Level state")
+    // after implementing subscription to global Level state
 
     private val _eventChannel = Channel<UiEvent>()
     val eventChannel = _eventChannel.receiveAsFlow()
     private fun sendEvent(uiEvent: UiEvent) {
-        viewModelScope.launch {
-            _eventChannel.send(uiEvent)
-        }
+        _eventChannel.trySend(uiEvent)
     }
 
     private var task: Task = taskGenerator.generateTask()
@@ -42,16 +38,12 @@ class WarmUpViewModel @Inject constructor(
             TaskUiState(
                 description = taskDescIdProvider.getTaskDescription(task.taskType),
                 task = task.expression,
-                task.answerType
+                keyboardType = task.answerType
             )
         )
 
     val userInputUiState: State<UserInputUiState>
-        field = mutableStateOf(
-            UserInputUiState(
-                characters = CharArray(task.answer.length),
-            )
-        )
+        field = mutableStateOf(UserInputUiState(CharArray(task.answer.length)))
 
     fun onCharEntered(char: Char) {
         val state = userInputUiState.value

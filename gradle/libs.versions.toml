@@ -1,11 +1,10 @@
 [versions]
 #build
-agp = "9.3.3"
+agp = "9.3.3" # don't up, need for comparable with Idea 2026 and Android plugin
 
 #Kotlin
 kotlin = "2.4.21"
 ksp = "2.3.14"
-kotlin-serialization = "2.4.21"
 kotlin-serializationCore = "1.13.0"
 
 #AndroidX
@@ -18,7 +17,7 @@ androidx-datastore = "1.3.0"
 
 #DI
 hilt-android = "1.4.0"
-hilt-dagger = "2.60.1"
+hilt-dagger = "2.61"
 
 [libraries]
 #AndroidX
@@ -56,4 +55,4 @@ android-application = { id = "com.android.application", version.ref = "agp" }
 kotlin-compose = { id = "org.jetbrains.kotlin.plugin.compose", version.ref = "kotlin" }
 ksp = { id = "com.google.devtools.ksp", version.ref = "ksp" }
 hilt = { id = "com.google.dagger.hilt.android", version.ref = "hilt-dagger" }
-serialization = { id = "org.jetbrains.kotlin.plugin.serialization", version.ref = "kotlin-serialization" }
+serialization = { id = "org.jetbrains.kotlin.plugin.serialization", version.ref = "kotlin" }
