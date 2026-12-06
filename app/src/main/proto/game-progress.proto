@@ -1,0 +1,20 @@
+syntax = "proto3";
+
+option java_package = "app.mardsoul.hexbintrain";
+option java_multiple_files = true;
+
+message GameProgressProto {
+  string current_level = 1;
+  DailyScoreProto daily_score = 2;
+  map <string, int32> total_score = 3;
+}
+
+message DailyScoreProto {
+  int64 date = 1;
+  map<string, DailyScoreEntryProto> score_by_level = 2;
+}
+
+message DailyScoreEntryProto {
+  int32 total_tasks = 1;
+  int32 score = 2;
+}

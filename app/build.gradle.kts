@@ -4,6 +4,8 @@ plugins {
     alias(libs.plugins.hilt)
     alias(libs.plugins.ksp)
     alias(libs.plugins.serialization)
+    alias(libs.plugins.room3)
+    alias(libs.plugins.protobuf)
 }
 
 android {
@@ -54,7 +56,30 @@ dependencies {
     ksp(libs.bundles.hilt.compiler)
     implementation(libs.bundles.nav3)
     implementation(libs.kotlin.serialization)
+    implementation(libs.androidx.datastore.pref)
     implementation(libs.androidx.datastore)
+    implementation(libs.protobuf.kotlin)
+    implementation(libs.androidx.room3)
+    ksp(libs.room3.compiler)
+    implementation(libs.kotlin.datetime)
     //for preview
     debugImplementation(libs.bundles.tooling.debug)
+}
+
+room3 {
+    schemaDirectory("$projectDir/src/main/schemas")
+}
+
+protobuf {
+    protoc { artifact = libs.protobuf.protoc.get().toString() }
+    generateProtoTasks {
+        all().forEach { task ->
+            task.builtins {
+                create("java") {
+                    option("lite")
+                }
+                create("kotlin")
+            }
+        }
+    }
 }
