@@ -1,9 +1,9 @@
 package app.mardsoul.hexbintrain.domain.statistic
 
-import java.time.LocalDate
+import kotlinx.datetime.LocalDate
 
-data class DailyStat( //TODO: think about model
+data class DailyStat(
     val date: LocalDate,
-    val totalTasks: Int,
+    val attempts: Int,
     val score: Int
 )

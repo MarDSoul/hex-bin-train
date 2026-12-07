@@ -15,6 +15,6 @@ message DailyScoreProto {
 }
 
 message DailyScoreEntryProto {
-  int32 total_tasks = 1;
+  int32 attempts = 1;
   int32 score = 2;
 }

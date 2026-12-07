@@ -8,7 +8,6 @@ import app.mardsoul.hexbintrain.domain.progress.GameProgress
 import app.mardsoul.hexbintrain.domain.progress.GameProgressRepository
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.flow
-import java.time.LocalDate
 import javax.inject.Inject
 
 class GameProgressRepositoryImpl @Inject constructor(
@@ -18,14 +17,12 @@ class GameProgressRepositoryImpl @Inject constructor(
         get() = flow { //TODO: change receiving data from DataStore
             val value = GameProgress(
                 currentLevel = GameLevel.LEVEL_1,
-                dailyScore = DailyScore(
-                    date = LocalDate.now(),
-                    scoreByLevel = emptyMap()
-                ),
                 totalScoreByLevel = mapOf(GameLevel.LEVEL_1 to 300)
             )
             emit(value)
         }
+    override val dailyScore: Flow<DailyScore>
+        get() = TODO("Not yet implemented")
 
     override suspend fun addScore(score: Int) {
         //TODO: add realization

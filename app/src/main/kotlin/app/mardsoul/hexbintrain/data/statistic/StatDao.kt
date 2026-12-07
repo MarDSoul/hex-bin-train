@@ -5,6 +5,7 @@ import androidx.room3.Insert
 import androidx.room3.OnConflictStrategy
 import androidx.room3.Query
 import app.mardsoul.hexbintrain.domain.GameLevel
+import kotlinx.coroutines.flow.Flow
 
 @Dao
 interface StatDao {
@@ -15,7 +16,7 @@ interface StatDao {
     suspend fun loadAll(): List<StatisticEntity>
 
     @Query("SELECT * FROM statistic WHERE level = :level")
-    suspend fun loadByLevel(level: GameLevel): List<StatisticEntity>
+    fun loadByLevel(level: GameLevel): Flow<List<StatisticEntity>>
 
     @Query("DELETE FROM statistic")
     suspend fun deleteAll()
