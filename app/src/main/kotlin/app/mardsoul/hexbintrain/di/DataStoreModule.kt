@@ -10,7 +10,10 @@ import androidx.datastore.dataStoreFile
 import androidx.datastore.preferences.core.PreferenceDataStoreFactory
 import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.emptyPreferences
+import app.mardsoul.hexbintrain.DailyScoreProto
 import app.mardsoul.hexbintrain.GameProgressProto
+import app.mardsoul.hexbintrain.domain.GameLevel
+import app.mardsoul.hexbintrain.domain.getCurLocalDate
 import com.google.protobuf.InvalidProtocolBufferException
 import dagger.Module
 import dagger.Provides
@@ -45,7 +48,15 @@ object DataStoreModule {
     @Provides
     fun provideSerializer(): Serializer<GameProgressProto> {
         return object : Serializer<GameProgressProto> {
-            override val defaultValue: GameProgressProto = GameProgressProto.getDefaultInstance()
+            override val defaultValue: GameProgressProto =
+                GameProgressProto.newBuilder()
+                    .setCurrentLevel(GameLevel.LEVEL_1.name)
+                    .setDailyScore(
+                        DailyScoreProto.newBuilder()
+                            .setDate(getCurLocalDate().toEpochDays())
+                            .build()
+                    )
+                    .build()
 
             override suspend fun readFrom(input: InputStream): GameProgressProto {
                 try {
@@ -70,9 +81,7 @@ object DataStoreModule {
     ): DataStore<GameProgressProto> {
         return DataStoreFactory.create(
             serializer = serializer,
-            corruptionHandler = ReplaceFileCorruptionHandler {
-                GameProgressProto.getDefaultInstance()
-            },
+            corruptionHandler = ReplaceFileCorruptionHandler { serializer.defaultValue },
             scope = scope,
             produceFile = { context.dataStoreFile(GAME_PROGRESS_DATA_STORE) }
         )
