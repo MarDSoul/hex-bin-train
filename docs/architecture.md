@@ -19,6 +19,13 @@ Single-module application.
 - *Domain layers* can depend on *DI* library (*Hilt* in the current case)
 - *Data* implements persistence-related interfaces defined in *Domain*
 
+### Screen architecture
+
+Each screen (except *About* and *WarmUp* maybe) has a dedicated *UseCase* that serves as the primary entry point to the screen's functionality:
+- the *Presentation* layer interacts with *Domain* through the screen's *UseCase*
+- screens may use shared domain state
+- screen don't communicate (except *Navigation*) with each other directly
+
 ## Persistence
 
 Application data is divided between 3 storage solutions:
