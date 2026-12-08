@@ -5,8 +5,7 @@
 Single-module application.
 
 ### Global state
-- current Level
-- daily score (separated by level)
+- current level
 - total score (separated by level)
 - settings (theme)
 
@@ -16,7 +15,8 @@ Single-module application.
 - show stat
 
 ### Conditions
-- *Domain layers* must not depend on *Android SDK*. For simplify migration to *CPM/KMP*. Not fact but possible.
+- *Domain layers* must not depend on *Android SDK*. For simplify migration to *CMP/KMP*. Not fact but possible.
+- *Domain layers* can depend on *DI* library (*Hilt* in the current case)
 - *Data* implements persistence-related interfaces defined in *Domain*
 
 ## Persistence
@@ -28,39 +28,69 @@ Application data is divided between 3 storage solutions:
 
 ### Game progress
 
-Global game is kept in structures:
-```kotlin
-data class GameProgress(
-    val currentLevel: Level,                    //currently selected level
-    val dailyScore: DailyScore,                 //temporary score accumulated by day
-    val totalScoreByLevel: Map<Level, Int>      //total score accumulated
-)
+Global game is kept in structures in the *DataStore*:
+```mermaid
+classDiagram
+  class GameProgressProto {
+    string current_level
+    DailyScoreProto daily_score
+    map~string, int~ total_score
+  }
 
-data class DailyScore(
-    val date: LocalDate,
-    val scoreByLevel: Map<Level, Int>
-)
+  class DailyScoreProto {
+    int date
+    map~string, DailyScoreEntryProto~ score_by_level
+  }
+
+  class DailyScoreEntryProto {
+    int attempts
+    int score
+  }
+
+  GameProgressProto *-- DailyScoreProto
+  DailyScoreProto *-- DailyScoreEntryProto
 ```
-
-`totalScoreByLevel` is used to determine level availability and display overall progress. Scores from previous level are considered when checking to unlock a condition of next level. However, scores of each level are independent.
+`total_score` is used to determine level availability and display overall progress. Scores from previous level are considered when checking to unlock a condition of next level. However, scores of each level are independent.
 
 ### Daily statistics persistence
+```mermaid
+stateDiagram-v2
+    [*] --> check_date : App start / Add score
+
+    check_date --> add_score : Date matches
+    check_date --> save_stat : Date differs
+
+    state save_stat {
+        [*] --> transfer_to_Room
+        transfer_to_Room --> clear_daily_DataStore
+        clear_daily_DataStore --> set_cur_date
+        set_cur_date --> [*]
+    }
+
+    state add_score {
+        [*] --> update_total_score
+        update_total_score --> update_daily_score
+        update_daily_score --> [*]
+    }
+
+    save_stat --> add_score
+    add_score --> [*]
+```
 - Each score update both data:
-  - `dailyScore.scoreByLevel`
-  - `totalScoreByLevel`
+  - `daily_score.score_by_level`
+  - `total_score`
 - Both updates must be performed atomically with a single transaction
 - *Room* is not update on every answer
 
 When the application starts and when a score is added, the stored date is checked against the current date. 
 
 If the dates differ:
-1. The previous daily statistic transfer into *Room*
-2. The `dailyScore` becomes cleared
-3. The `totalScoreByLevel` is **unchanged**
+1. The daily statistic transfer into *Room*
+2. The `daily_score` becomes cleared
+3. The current date is set in `daily_score`
+4. The `total_score` is **unchanged**
 
-The transfer operation must be idempotent. The order of operations is important: clearing data from the `dailyScore` must be after successful persistence in *Room*. 
-
-Therefore, the persistence mechanics is not depend on *Activity*, *ViewModel* and other lifecycles scopes.
+The transfer operation must be idempotent. The order of operations is important: clearing data from the `daily_score` must be after successful persistence in *Room*. Therefore, the persistence mechanics is not depend on *Activity*, *ViewModel* and other lifecycles scopes.
 
 ## Game session
 
