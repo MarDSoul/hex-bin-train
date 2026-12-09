@@ -10,6 +10,9 @@ import kotlinx.coroutines.flow.stateIn
 import javax.inject.Inject
 import javax.inject.Singleton
 
+/**
+ * Exists to provide a SSOT for the current level progress shared across different screens
+ */
 @Singleton
 class LevelProgressProvider @Inject constructor(
     gameProgressRepository: GameProgressRepository,

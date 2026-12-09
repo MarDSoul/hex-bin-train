@@ -7,6 +7,11 @@ interface GameProgressRepository {
     val gameProgress: Flow<GameProgress>
     val dailyScore: Flow<DailyScore>
     suspend fun setLevel(level: GameLevel)
+
+    /**
+     * Atomically updates total and daily scores
+     */
     suspend fun addScore(score: Int)
     suspend fun clearDailyStat()
+    suspend fun clearAll()
 }

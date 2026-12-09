@@ -1,6 +1,7 @@
 package app.mardsoul.hexbintrain.data
 
 import androidx.datastore.core.DataStore
+import androidx.datastore.core.Serializer
 import app.mardsoul.hexbintrain.DailyScoreEntryProto
 import app.mardsoul.hexbintrain.DailyScoreProto
 import app.mardsoul.hexbintrain.GameProgressProto
@@ -16,7 +17,8 @@ import kotlinx.datetime.LocalDate
 import javax.inject.Inject
 
 class GameProgressRepositoryImpl @Inject constructor(
-    private val dataStore: DataStore<GameProgressProto>
+    private val dataStore: DataStore<GameProgressProto>,
+    private val serializer: Serializer<GameProgressProto>
 ) : GameProgressRepository {
     override val gameProgress: Flow<GameProgress> =
         dataStore.data
@@ -88,6 +90,10 @@ class GameProgressRepositoryImpl @Inject constructor(
                 )
                 .build()
         }
+    }
+
+    override suspend fun clearAll() {
+        dataStore.updateData { serializer.defaultValue }
     }
 
     private fun String.toGameLevel(): GameLevel {

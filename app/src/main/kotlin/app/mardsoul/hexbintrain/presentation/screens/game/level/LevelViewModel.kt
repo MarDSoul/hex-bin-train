@@ -4,6 +4,7 @@ import androidx.compose.runtime.State
 import androidx.compose.runtime.mutableStateOf
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import app.mardsoul.hexbintrain.domain.GameUseCase
 import app.mardsoul.hexbintrain.domain.Task
 import app.mardsoul.hexbintrain.domain.TaskType
 import app.mardsoul.hexbintrain.domain.ValueType
@@ -30,7 +31,8 @@ class LevelViewModel @Inject constructor(
     private val answerChecker: AnswerChecker,
     taskGeneratorFactory: TaskGeneratorFactory,
     private val taskDescIdProvider: TaskDescIdProvider,
-    levelProgressProvider: LevelProgressProvider
+    levelProgressProvider: LevelProgressProvider,
+    gameUseCase: GameUseCase
 ) : ViewModel() {
     //TODO: consider extracting common logic from
     // WarmUpViewModel and LevelViewModel
