@@ -1,6 +1,9 @@
 package app.mardsoul.hexbintrain.domain
 
+import kotlin.uuid.Uuid
+
 data class Task(
+    private val id: Uuid, //for using in StateFlow
     val taskType: TaskType,
     val expression: String,
     val answer: String,

@@ -9,6 +9,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.material3.LinearProgressIndicator
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -16,6 +17,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.platform.LocalContext
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import app.mardsoul.hexbintrain.R
 import app.mardsoul.hexbintrain.presentation.screens.game.UiEvent
 import app.mardsoul.hexbintrain.presentation.screens.game.components.LandscapeKeyboard
@@ -47,6 +49,7 @@ fun LevelScreen(
     val taskUiState by viewModel.taskUiState
     val userInputUiState by viewModel.userInputUiState
     val progressUiState by viewModel.levelProgressUiState
+    val remainingTime by viewModel.remainingTime.collectAsStateWithLifecycle()
 
     if (isLandscape) {
         Row(modifier.fillMaxSize()) {
@@ -83,7 +86,7 @@ fun LevelScreen(
                 pressKey = { viewModel.onCharEntered(it) },
                 isSubmitEnabled = userInputUiState.isSubmitEnabled,
                 submit = { viewModel.submitAnswer() },
-                cancel = { viewModel.newTask() },
+                cancel = { viewModel.skipTask() },
                 modifier = Modifier
                     .weight(4f)
                     .fillMaxHeight()
@@ -110,7 +113,7 @@ fun LevelScreen(
                     .weight(0.5f)
                     .fillMaxWidth()
             ) {
-                //TODO: add timer
+                Text(remainingTime.toString())
             }
             TaskLayout(
                 taskUiState = taskUiState,
@@ -125,7 +128,7 @@ fun LevelScreen(
                 pressKey = { viewModel.onCharEntered(it) },
                 isSubmitEnabled = userInputUiState.isSubmitEnabled,
                 submit = { viewModel.submitAnswer() },
-                cancel = { viewModel.newTask() },
+                cancel = { viewModel.skipTask() },
                 modifier = Modifier
                     .weight(4f)
                     .fillMaxWidth()

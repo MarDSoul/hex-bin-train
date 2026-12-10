@@ -3,6 +3,7 @@ package app.mardsoul.hexbintrain.domain.generator
 import app.mardsoul.hexbintrain.domain.Task
 import app.mardsoul.hexbintrain.domain.TaskType
 import app.mardsoul.hexbintrain.domain.ValueType
+import kotlin.uuid.Uuid
 
 class Level1TaskGenerator : TaskGenerator() {
 
@@ -23,6 +24,7 @@ class Level1TaskGenerator : TaskGenerator() {
                 TaskType.HEX_TO_BIN -> Triple(hex, bin, ValueType.BIN)
             }
         return Task(
+            id = Uuid.random(),
             taskType = taskType,
             expression = expression,
             answer = answer,

@@ -5,34 +5,26 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import app.mardsoul.hexbintrain.domain.GameUseCase
-import app.mardsoul.hexbintrain.domain.Task
 import app.mardsoul.hexbintrain.domain.TaskType
 import app.mardsoul.hexbintrain.domain.ValueType
-import app.mardsoul.hexbintrain.domain.checker.AnswerChecker
-import app.mardsoul.hexbintrain.domain.generator.TaskGenerator
-import app.mardsoul.hexbintrain.domain.generator.TaskGeneratorFactory
-import app.mardsoul.hexbintrain.domain.progress.LevelProgressProvider
 import app.mardsoul.hexbintrain.presentation.screens.game.LevelProgressUiState
 import app.mardsoul.hexbintrain.presentation.screens.game.TaskDescIdProvider
 import app.mardsoul.hexbintrain.presentation.screens.game.TaskUiState
-import app.mardsoul.hexbintrain.presentation.screens.game.TimerUiState
 import app.mardsoul.hexbintrain.presentation.screens.game.UiEvent
 import app.mardsoul.hexbintrain.presentation.screens.game.UserInputUiState
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.channels.Channel
-import kotlinx.coroutines.flow.distinctUntilChangedBy
-import kotlinx.coroutines.flow.onEach
+import kotlinx.coroutines.flow.SharingStarted
+import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.flow.receiveAsFlow
+import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import javax.inject.Inject
 
 @HiltViewModel
 class LevelViewModel @Inject constructor(
-    private val answerChecker: AnswerChecker,
-    taskGeneratorFactory: TaskGeneratorFactory,
     private val taskDescIdProvider: TaskDescIdProvider,
-    levelProgressProvider: LevelProgressProvider,
-    gameUseCase: GameUseCase
+    private val gameUseCase: GameUseCase
 ) : ViewModel() {
     //TODO: consider extracting common logic from
     // WarmUpViewModel and LevelViewModel
@@ -44,8 +36,12 @@ class LevelViewModel @Inject constructor(
         _eventChannel.trySend(uiEvent)
     }
 
-    private lateinit var taskGenerator: TaskGenerator
-    private lateinit var task: Task
+    val remainingTime = gameUseCase.remainingTime
+        .stateIn(
+            scope = viewModelScope,
+            started = SharingStarted.WhileSubscribed(5_000),
+            initialValue = 0
+        )
 
     val taskUiState: State<TaskUiState>
         field = mutableStateOf(
@@ -58,41 +54,35 @@ class LevelViewModel @Inject constructor(
 
     val userInputUiState: State<UserInputUiState>
         field = mutableStateOf(UserInputUiState())
-    val timerUiState: State<TimerUiState>
-        field = mutableStateOf(TimerUiState())
     val levelProgressUiState: State<LevelProgressUiState>
         field = mutableStateOf(LevelProgressUiState())
 
     init {
         viewModelScope.launch {
-            levelProgressProvider.progress
-                .onEach {
+            gameUseCase.levelProgress
+                .collect {
                     levelProgressUiState.value =
                         LevelProgressUiState(
-                            progress = (it.curScore.toFloat() / it.curLevel.scoreNextLevel).coerceIn(
-                                0f..1f
-                            ),
+                            progress = (it.curScore.toFloat() / it.curLevel.scoreNextLevel)
+                                .coerceIn(0f..1f),
                             isLevelAvailable = it.curScore >= it.curLevel.scoreNextLevel
                         )
                 }
-                .distinctUntilChangedBy { it.curLevel }
-                .collect {
-                    taskGenerator = taskGeneratorFactory.create(it.curLevel)
-                    task = taskGenerator.generateTask()
-
+        }
+        viewModelScope.launch {
+            gameUseCase.curTask
+                .filterNotNull()
+                .collect { task ->
                     taskUiState.value =
                         TaskUiState(
                             description = taskDescIdProvider.getTaskDescription(task.taskType),
                             task = task.expression,
-                            task.answerType
+                            keyboardType = task.answerType
                         )
                     userInputUiState.value =
                         UserInputUiState(
                             characters = CharArray(task.answer.length),
                         )
-                    timerUiState.value =
-                        TimerUiState(it.curLevel.secondsOnTask)
-                    countdownTimer()
                 }
         }
     }
@@ -111,34 +101,19 @@ class LevelViewModel @Inject constructor(
 
     fun onPositionSelected(position: Int) {
         val state = userInputUiState.value
-        userInputUiState.value = state.copy(
-            currentPosition = position
-        )
+        userInputUiState.value = state.copy(currentPosition = position)
     }
 
     fun submitAnswer() {
-        val isAnswerCorrect = answerChecker.checkAnswer(task, userInputUiState.value.characters)
-        if (isAnswerCorrect) {
-            sendEvent(UiEvent.CORRECT_ANSWER)
-            newTask()
-        } else {
-            sendEvent(UiEvent.INCORRECT_ANSWER)
+        viewModelScope.launch {
+            val isCorrect = gameUseCase.submitAnswer(userInputUiState.value.characters)
+            sendEvent(if (isCorrect) UiEvent.CORRECT_ANSWER else UiEvent.INCORRECT_ANSWER)
         }
     }
 
-    fun newTask() {
-        task = taskGenerator.generateTask()
-        taskUiState.value = taskUiState.value.copy(
-            description = taskDescIdProvider.getTaskDescription(task.taskType),
-            task = task.expression,
-            keyboardType = task.answerType
-        )
-        userInputUiState.value = UserInputUiState(
-            characters = CharArray(task.answer.length)
-        )
-    }
-
-    private fun countdownTimer() {
-        //TODO: add timer logic
+    fun skipTask() {
+        viewModelScope.launch {
+            gameUseCase.skipTask()
+        }
     }
 }

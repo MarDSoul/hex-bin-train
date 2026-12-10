@@ -9,6 +9,7 @@ import app.mardsoul.hexbintrain.domain.progress.LevelProgressProvider
 import app.mardsoul.hexbintrain.domain.statistic.DailyStat
 import app.mardsoul.hexbintrain.domain.statistic.StatisticRepository
 import dagger.hilt.android.scopes.ViewModelScoped
+import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.first
@@ -25,11 +26,11 @@ class GameUseCase @Inject constructor(
     private val answerChecker: AnswerChecker,
     private val gameTimer: GameTimer
 ) {
-    private lateinit var taskGenerator: TaskGenerator
+    private var taskGenerator: TaskGenerator
     val levelProgress: StateFlow<LevelProgress> = levelProgressProvider.progress
     val curTask: StateFlow<Task?>
         field = MutableStateFlow(null)
-    val remainingTime: StateFlow<Int> = gameTimer.remainingTime
+    val remainingTime: Flow<Int> = gameTimer.remainingTime
 
     init {
         val curLevel = levelProgress.value.curLevel
@@ -40,11 +41,11 @@ class GameUseCase @Inject constructor(
     suspend fun submitAnswer(answer: CharArray): Boolean {
         val isAnswerCorrect = answerChecker.checkAnswer(curTask.value!!, answer)
         if (isAnswerCorrect) {
-            addScore()
+            addScore(gameTimer.remainingTime())
             startNewTask()
             return true
         } else {
-            gameTimer.decrease(2) //TODO: remove "magic" value
+            gameTimer.decrease(WRONG_PENALTY)
             return false
         }
     }
@@ -61,7 +62,7 @@ class GameUseCase @Inject constructor(
     }
 
     private val scoreMutex = Mutex()
-    private suspend fun addScore(score: Int = remainingTime.value) = scoreMutex.withLock {
+    private suspend fun addScore(score: Int) = scoreMutex.withLock {
         val dailyScore = gameProgressRepository.dailyScore.first()
         val isDateDiff = getCurLocalDate() != dailyScore.date
         if (isDateDiff) {
@@ -81,11 +82,16 @@ class GameUseCase @Inject constructor(
         }
     }
 
+    @Suppress("Unused") //TODO: update in 0.3.0 with more levels
     suspend fun goToNextLevel() {
         val curIndex = GameLevel.entries.indexOf(levelProgress.value.curLevel)
-        val nextLevel = GameLevel.entries[curIndex+1] //TODO: exclude IOOBE
+        val nextLevel = GameLevel.entries[curIndex + 1] //TODO: exclude IOOBE
         gameProgressRepository.setLevel(nextLevel)
         taskGenerator = taskGeneratorFactory.create(nextLevel)
         startNewTask()
+    }
+
+    companion object {
+        private const val WRONG_PENALTY = 2
     }
 }
