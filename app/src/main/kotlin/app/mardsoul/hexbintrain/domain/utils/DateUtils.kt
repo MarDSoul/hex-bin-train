@@ -1,4 +1,4 @@
-package app.mardsoul.hexbintrain.domain
+package app.mardsoul.hexbintrain.domain.utils
 
 import kotlinx.datetime.LocalDate
 import kotlinx.datetime.TimeZone

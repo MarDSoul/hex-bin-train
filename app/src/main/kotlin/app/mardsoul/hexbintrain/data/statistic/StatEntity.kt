@@ -1,7 +1,7 @@
 package app.mardsoul.hexbintrain.data.statistic
 
 import androidx.room3.Entity
-import app.mardsoul.hexbintrain.domain.GameLevel
+import app.mardsoul.hexbintrain.domain.model.GameLevel
 import app.mardsoul.hexbintrain.domain.statistic.DailyStat
 import kotlinx.datetime.LocalDate
 
@@ -9,7 +9,7 @@ import kotlinx.datetime.LocalDate
     tableName = "statistic",
     primaryKeys = ["date", "level"]
 )
-data class StatisticEntity(
+data class StatEntity(
     val level: GameLevel,
     val date: Long,
     val attempts: Int,

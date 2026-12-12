@@ -1,6 +1,6 @@
-package app.mardsoul.hexbintrain.domain.checker
+package app.mardsoul.hexbintrain.domain.game.checker
 
-import app.mardsoul.hexbintrain.domain.Task
+import app.mardsoul.hexbintrain.domain.game.Task
 import dagger.hilt.android.scopes.ViewModelScoped
 import javax.inject.Inject
 

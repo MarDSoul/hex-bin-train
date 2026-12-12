@@ -12,8 +12,8 @@ import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.emptyPreferences
 import app.mardsoul.hexbintrain.DailyScoreProto
 import app.mardsoul.hexbintrain.GameProgressProto
-import app.mardsoul.hexbintrain.domain.GameLevel
-import app.mardsoul.hexbintrain.domain.getCurLocalDate
+import app.mardsoul.hexbintrain.domain.model.GameLevel
+import app.mardsoul.hexbintrain.domain.utils.getCurLocalDate
 import com.google.protobuf.InvalidProtocolBufferException
 import dagger.Module
 import dagger.Provides

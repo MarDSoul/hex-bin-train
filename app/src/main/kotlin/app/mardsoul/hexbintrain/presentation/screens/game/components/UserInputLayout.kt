@@ -5,7 +5,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.layout.Layout
 import androidx.compose.ui.layout.Placeable
 import androidx.compose.ui.unit.Constraints
-import app.mardsoul.hexbintrain.domain.ValueType
+import app.mardsoul.hexbintrain.domain.game.ValueType
 
 @Suppress("SpellCheckingInspection", "ReplaceWithOperatorAssignment")
 @Composable

@@ -11,7 +11,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import app.mardsoul.hexbintrain.domain.settings.ThemeRepository
+import app.mardsoul.hexbintrain.domain.settings.ThemeRepo
 import app.mardsoul.hexbintrain.navigation.AppNavHost
 import app.mardsoul.hexbintrain.presentation.theme.AppTheme
 import dagger.hilt.android.AndroidEntryPoint
@@ -21,14 +21,14 @@ import javax.inject.Inject
 class MainActivity : ComponentActivity() {
 
     @Inject
-    lateinit var themeRepository: ThemeRepository
+    lateinit var themeRepo: ThemeRepo
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
         enableEdgeToEdge()
         setContent {
-            val isDarkTheme by themeRepository.isDarkTheme.collectAsStateWithLifecycle(null)
+            val isDarkTheme by themeRepo.isDarkTheme.collectAsStateWithLifecycle(null)
 
             isDarkTheme?.let {
                 AppTheme(
@@ -39,7 +39,7 @@ class MainActivity : ComponentActivity() {
                             .fillMaxSize()
                             .background(MaterialTheme.colorScheme.background)
                             .systemBarsPadding(),
-                        themeRepository = themeRepository
+                        themeRepo = themeRepo
                     )
                 }
             }

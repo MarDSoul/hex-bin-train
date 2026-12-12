@@ -15,7 +15,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import app.mardsoul.hexbintrain.R
-import app.mardsoul.hexbintrain.domain.settings.ThemeRepository
+import app.mardsoul.hexbintrain.domain.settings.ThemeRepo
 import app.mardsoul.hexbintrain.navigation.Navigator
 import app.mardsoul.hexbintrain.presentation.screens.entire.components.GameEntireCard
 import app.mardsoul.hexbintrain.presentation.screens.entire.components.LevelEntireCard
@@ -29,7 +29,7 @@ import kotlinx.coroutines.launch
 @Composable
 fun EntireScreen(
     navigator: Navigator,
-    themeRepository: ThemeRepository,
+    themeRepo: ThemeRepo,
     modifier: Modifier = Modifier,
 ) {
     //TODO: replace mock with EntireViewModel when level functionality is implemented
@@ -61,7 +61,7 @@ fun EntireScreen(
                 isDarkTheme = isDarkTheme,
                 switchTheme = {
                     scope.launch {
-                        themeRepository.switchTheme()
+                        themeRepo.switchTheme()
                     }
                 }
             )

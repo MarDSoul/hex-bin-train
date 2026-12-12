@@ -1,11 +1,11 @@
 package app.mardsoul.hexbintrain.di
 
-import app.mardsoul.hexbintrain.data.GameProgressRepositoryImpl
-import app.mardsoul.hexbintrain.data.StatisticRepositoryImpl
-import app.mardsoul.hexbintrain.data.settings.ThemeRepositoryImpl
-import app.mardsoul.hexbintrain.domain.progress.GameProgressRepository
-import app.mardsoul.hexbintrain.domain.settings.ThemeRepository
-import app.mardsoul.hexbintrain.domain.statistic.StatisticRepository
+import app.mardsoul.hexbintrain.data.progress.GameProgressRepoImpl
+import app.mardsoul.hexbintrain.data.settings.ThemeRepoImpl
+import app.mardsoul.hexbintrain.data.statistic.StatRepoImpl
+import app.mardsoul.hexbintrain.domain.progress.GameProgressRepo
+import app.mardsoul.hexbintrain.domain.settings.ThemeRepo
+import app.mardsoul.hexbintrain.domain.statistic.StatRepo
 import dagger.Binds
 import dagger.Module
 import dagger.hilt.InstallIn
@@ -18,13 +18,13 @@ import javax.inject.Singleton
 abstract class RepoBindsModule {
     @Binds
     @Singleton
-    abstract fun bindThemeRepository(impl: ThemeRepositoryImpl): ThemeRepository
+    abstract fun bindThemeRepo(impl: ThemeRepoImpl): ThemeRepo
 
     @Binds
     @Singleton
-    abstract fun bindGameProgressRepository(impl: GameProgressRepositoryImpl): GameProgressRepository
+    abstract fun bindGameProgressRepo(impl: GameProgressRepoImpl): GameProgressRepo
 
     @Binds
     @Singleton
-    abstract fun bindStatisticRepository(impl: StatisticRepositoryImpl): StatisticRepository
+    abstract fun bindStatisticRepo(impl: StatRepoImpl): StatRepo
 }

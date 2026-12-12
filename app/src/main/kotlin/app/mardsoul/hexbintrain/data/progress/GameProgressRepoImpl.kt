@@ -1,25 +1,25 @@
-package app.mardsoul.hexbintrain.data
+package app.mardsoul.hexbintrain.data.progress
 
 import androidx.datastore.core.DataStore
 import androidx.datastore.core.Serializer
 import app.mardsoul.hexbintrain.DailyScoreEntryProto
 import app.mardsoul.hexbintrain.DailyScoreProto
 import app.mardsoul.hexbintrain.GameProgressProto
-import app.mardsoul.hexbintrain.domain.GameLevel
-import app.mardsoul.hexbintrain.domain.getCurLocalDate
+import app.mardsoul.hexbintrain.domain.model.GameLevel
 import app.mardsoul.hexbintrain.domain.progress.DailyScore
 import app.mardsoul.hexbintrain.domain.progress.GameProgress
-import app.mardsoul.hexbintrain.domain.progress.GameProgressRepository
+import app.mardsoul.hexbintrain.domain.progress.GameProgressRepo
 import app.mardsoul.hexbintrain.domain.progress.LevelDailyScore
+import app.mardsoul.hexbintrain.domain.utils.getCurLocalDate
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
 import kotlinx.datetime.LocalDate
 import javax.inject.Inject
 
-class GameProgressRepositoryImpl @Inject constructor(
+class GameProgressRepoImpl @Inject constructor(
     private val dataStore: DataStore<GameProgressProto>,
     private val serializer: Serializer<GameProgressProto>
-) : GameProgressRepository {
+) : GameProgressRepo {
     override val gameProgress: Flow<GameProgress> =
         dataStore.data
             .map {

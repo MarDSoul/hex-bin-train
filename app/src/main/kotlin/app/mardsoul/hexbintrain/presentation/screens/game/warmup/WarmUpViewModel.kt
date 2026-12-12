@@ -3,9 +3,9 @@ package app.mardsoul.hexbintrain.presentation.screens.game.warmup
 import androidx.compose.runtime.State
 import androidx.compose.runtime.mutableStateOf
 import androidx.lifecycle.ViewModel
-import app.mardsoul.hexbintrain.domain.Task
-import app.mardsoul.hexbintrain.domain.checker.AnswerChecker
-import app.mardsoul.hexbintrain.domain.generator.WarmUpTaskGenerator
+import app.mardsoul.hexbintrain.domain.game.Task
+import app.mardsoul.hexbintrain.domain.game.checker.AnswerChecker
+import app.mardsoul.hexbintrain.domain.game.generator.WarmUpTaskGenerator
 import app.mardsoul.hexbintrain.presentation.screens.game.TaskUiState
 import app.mardsoul.hexbintrain.presentation.screens.game.UiEvent
 import app.mardsoul.hexbintrain.presentation.screens.game.UserInputUiState

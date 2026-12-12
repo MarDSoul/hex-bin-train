@@ -4,19 +4,19 @@ import androidx.room3.Dao
 import androidx.room3.Insert
 import androidx.room3.OnConflictStrategy
 import androidx.room3.Query
-import app.mardsoul.hexbintrain.domain.GameLevel
+import app.mardsoul.hexbintrain.domain.model.GameLevel
 import kotlinx.coroutines.flow.Flow
 
 @Dao
 interface StatDao {
     @Insert(onConflict = OnConflictStrategy.REPLACE)
-    suspend fun insertList(statistics: List<StatisticEntity>)
+    suspend fun insertList(statistics: List<StatEntity>)
 
     @Query("SELECT * FROM statistic")
-    suspend fun loadAll(): List<StatisticEntity>
+    suspend fun loadAll(): List<StatEntity>
 
     @Query("SELECT * FROM statistic WHERE level = :level")
-    fun loadByLevel(level: GameLevel): Flow<List<StatisticEntity>>
+    fun loadByLevel(level: GameLevel): Flow<List<StatEntity>>
 
     @Query("DELETE FROM statistic")
     suspend fun deleteAll()

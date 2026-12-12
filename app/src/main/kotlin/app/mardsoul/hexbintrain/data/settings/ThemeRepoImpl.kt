@@ -4,14 +4,14 @@ import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.edit
-import app.mardsoul.hexbintrain.domain.settings.ThemeRepository
+import app.mardsoul.hexbintrain.domain.settings.ThemeRepo
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
 import javax.inject.Inject
 
-class ThemeRepositoryImpl @Inject constructor(
+class ThemeRepoImpl @Inject constructor(
     val dataStore: DataStore<Preferences>
-) : ThemeRepository {
+) : ThemeRepo {
     @Suppress("PrivatePropertyName")
     private val THEME_BOOL_KEY = booleanPreferencesKey("isDarkTheme")
 

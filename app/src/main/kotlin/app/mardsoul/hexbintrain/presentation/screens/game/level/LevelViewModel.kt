@@ -1,15 +1,13 @@
 package app.mardsoul.hexbintrain.presentation.screens.game.level
 
-import android.annotation.SuppressLint
-import android.util.Log
 import androidx.compose.runtime.State
 import androidx.compose.runtime.mutableStateOf
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import app.mardsoul.hexbintrain.domain.GameLevel
 import app.mardsoul.hexbintrain.domain.GameUseCase
-import app.mardsoul.hexbintrain.domain.TaskType
-import app.mardsoul.hexbintrain.domain.ValueType
+import app.mardsoul.hexbintrain.domain.game.TaskType
+import app.mardsoul.hexbintrain.domain.game.ValueType
+import app.mardsoul.hexbintrain.domain.model.GameLevel
 import app.mardsoul.hexbintrain.presentation.screens.game.LevelProgressUiState
 import app.mardsoul.hexbintrain.presentation.screens.game.TaskUiState
 import app.mardsoul.hexbintrain.presentation.screens.game.UiEvent
@@ -124,11 +122,5 @@ class LevelViewModel @Inject constructor(
         viewModelScope.launch {
             gameUseCase.skipTask()
         }
-    }
-
-    @SuppressLint("EmptySuperCall")
-    override fun onCleared() {
-        Log.d("LevelViewModel", "onCleared")
-        super.onCleared()
     }
 }

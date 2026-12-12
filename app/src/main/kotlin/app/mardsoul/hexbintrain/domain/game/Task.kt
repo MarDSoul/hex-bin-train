@@ -1,4 +1,4 @@
-package app.mardsoul.hexbintrain.domain
+package app.mardsoul.hexbintrain.domain.game
 
 import kotlin.uuid.Uuid
 

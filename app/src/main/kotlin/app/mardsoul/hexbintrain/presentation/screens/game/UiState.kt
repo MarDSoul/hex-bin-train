@@ -2,7 +2,7 @@ package app.mardsoul.hexbintrain.presentation.screens.game
 
 import androidx.annotation.StringRes
 import androidx.compose.runtime.Stable
-import app.mardsoul.hexbintrain.domain.ValueType
+import app.mardsoul.hexbintrain.domain.game.ValueType
 
 @Stable
 data class TaskUiState(

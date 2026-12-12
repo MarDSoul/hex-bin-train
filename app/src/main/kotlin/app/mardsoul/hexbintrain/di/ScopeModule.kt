@@ -26,13 +26,6 @@ object ScopeModule {
     fun provideAppIoScope(@IoDispatcher dispatcher: CoroutineDispatcher): CoroutineScope {
         return CoroutineScope(SupervisorJob() + dispatcher)
     }
-
-    @AppDefaultScope
-    @Provides
-    @Singleton
-    fun provideAppDefaultScope(@DefaultDispatcher dispatcher: CoroutineDispatcher): CoroutineScope {
-        return CoroutineScope(SupervisorJob() + dispatcher)
-    }
 }
 
 @Retention(AnnotationRetention.RUNTIME)
@@ -42,7 +35,3 @@ annotation class AppMainScope
 @Retention(AnnotationRetention.RUNTIME)
 @Qualifier
 annotation class AppIoScope
-
-@Retention(AnnotationRetention.RUNTIME)
-@Qualifier
-annotation class AppDefaultScope

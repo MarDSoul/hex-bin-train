@@ -1,9 +1,9 @@
 package app.mardsoul.hexbintrain.domain.progress
 
-import app.mardsoul.hexbintrain.domain.GameLevel
+import app.mardsoul.hexbintrain.domain.model.GameLevel
 import kotlinx.coroutines.flow.Flow
 
-interface GameProgressRepository {
+interface GameProgressRepo {
     val gameProgress: Flow<GameProgress>
     val dailyScore: Flow<DailyScore>
     suspend fun setLevel(level: GameLevel)

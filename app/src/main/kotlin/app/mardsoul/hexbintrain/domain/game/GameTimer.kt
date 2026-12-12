@@ -1,4 +1,4 @@
-package app.mardsoul.hexbintrain.domain
+package app.mardsoul.hexbintrain.domain.game
 
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.delay

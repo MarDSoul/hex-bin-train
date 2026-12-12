@@ -1,9 +1,9 @@
 package app.mardsoul.hexbintrain.domain.statistic
 
-import app.mardsoul.hexbintrain.domain.GameLevel
+import app.mardsoul.hexbintrain.domain.model.GameLevel
 import kotlinx.coroutines.flow.Flow
 
-interface StatisticRepository {
+interface StatRepo {
     fun statByLevel(level: GameLevel): Flow<List<DailyStat>>
     suspend fun getAllStat(): Map<GameLevel, List<DailyStat>>
 

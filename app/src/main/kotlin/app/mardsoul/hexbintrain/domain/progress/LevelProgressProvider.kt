@@ -1,7 +1,7 @@
 package app.mardsoul.hexbintrain.domain.progress
 
 import app.mardsoul.hexbintrain.di.AppMainScope
-import app.mardsoul.hexbintrain.domain.GameLevel
+import app.mardsoul.hexbintrain.domain.model.GameLevel
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
@@ -15,11 +15,11 @@ import javax.inject.Singleton
  */
 @Singleton
 class LevelProgressProvider @Inject constructor(
-    gameProgressRepository: GameProgressRepository,
+    gameProgressRepo: GameProgressRepo,
     @AppMainScope scope: CoroutineScope
 ) {
     val progress: StateFlow<LevelProgress> =
-        gameProgressRepository.gameProgress
+        gameProgressRepo.gameProgress
             .map {
                 val curLevel = it.currentLevel
                 LevelProgress(

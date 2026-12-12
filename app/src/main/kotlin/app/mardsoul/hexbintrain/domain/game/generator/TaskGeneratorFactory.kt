@@ -1,6 +1,6 @@
-package app.mardsoul.hexbintrain.domain.generator
+package app.mardsoul.hexbintrain.domain.game.generator
 
-import app.mardsoul.hexbintrain.domain.GameLevel
+import app.mardsoul.hexbintrain.domain.model.GameLevel
 import javax.inject.Inject
 
 class TaskGeneratorFactory @Inject constructor() {

@@ -18,7 +18,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.dropShadow
 import androidx.compose.ui.graphics.shadow.Shadow
 import androidx.compose.ui.unit.DpOffset
-import app.mardsoul.hexbintrain.domain.ValueType
+import app.mardsoul.hexbintrain.domain.game.ValueType
 import app.mardsoul.hexbintrain.presentation.theme.appDimensions
 import app.mardsoul.hexbintrain.presentation.theme.appShapes
 import app.mardsoul.hexbintrain.presentation.theme.isLandscape

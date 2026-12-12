@@ -11,6 +11,7 @@ import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.IconButtonColors
+import androidx.compose.material3.IconButtonShapes
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
@@ -47,6 +48,10 @@ fun SettingsMenu(
                 contentColor = MaterialTheme.colorScheme.onSurface,
                 disabledContainerColor = Color.Unspecified,
                 disabledContentColor = Color.Unspecified
+            ),
+            shapes = IconButtonShapes(
+                shape = MaterialTheme.shapes.extraSmall,
+                pressedShape = MaterialTheme.shapes.medium
             )
         ) {
             Icon(
