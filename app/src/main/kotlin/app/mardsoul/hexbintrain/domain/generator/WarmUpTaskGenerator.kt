@@ -5,6 +5,7 @@ import app.mardsoul.hexbintrain.domain.TaskType
 import app.mardsoul.hexbintrain.domain.ValueType
 import dagger.hilt.android.scopes.ViewModelScoped
 import javax.inject.Inject
+import kotlin.uuid.Uuid
 
 @ViewModelScoped
 class WarmUpTaskGenerator @Inject constructor() : TaskGenerator() {
@@ -23,6 +24,7 @@ class WarmUpTaskGenerator @Inject constructor() : TaskGenerator() {
                 TaskType.HEX_TO_BIN -> Triple(hex, bin, ValueType.BIN)
             }
         return Task(
+            id = Uuid.random(),
             taskType = taskType,
             expression = expression,
             answer = answer,

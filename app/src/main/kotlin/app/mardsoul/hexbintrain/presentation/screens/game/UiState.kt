@@ -38,12 +38,13 @@ data class UserInputUiState(
 }
 
 @Stable
-data class TimerUiState(
-    val timer: Long = 0
-)
-
-@Stable
 data class LevelProgressUiState(
-    val progress: Float = 0f,
-    val isLevelAvailable: Boolean = false
-)
+    @StringRes val levelName: Int,
+    val curScore: Int,
+    val scoreNextLevel: Int,
+) {
+    val progress: Float
+        get() = (curScore / scoreNextLevel.toFloat()).coerceAtMost(1f)
+
+    val isLevelAvailable: Boolean = curScore >= scoreNextLevel
+}

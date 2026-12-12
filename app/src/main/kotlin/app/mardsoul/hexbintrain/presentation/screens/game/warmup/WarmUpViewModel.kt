@@ -6,10 +6,10 @@ import androidx.lifecycle.ViewModel
 import app.mardsoul.hexbintrain.domain.Task
 import app.mardsoul.hexbintrain.domain.checker.AnswerChecker
 import app.mardsoul.hexbintrain.domain.generator.WarmUpTaskGenerator
-import app.mardsoul.hexbintrain.presentation.screens.game.TaskDescIdProvider
 import app.mardsoul.hexbintrain.presentation.screens.game.TaskUiState
 import app.mardsoul.hexbintrain.presentation.screens.game.UiEvent
 import app.mardsoul.hexbintrain.presentation.screens.game.UserInputUiState
+import app.mardsoul.hexbintrain.presentation.screens.game.getDescRes
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.receiveAsFlow
@@ -19,7 +19,6 @@ import javax.inject.Inject
 class WarmUpViewModel @Inject constructor(
     val answerChecker: AnswerChecker,
     val taskGenerator: WarmUpTaskGenerator,
-    val taskDescIdProvider: TaskDescIdProvider
 ) : ViewModel() {
     //TODO: consider extracting common logic from
     // WarmUpViewModel and LevelViewModel
@@ -36,7 +35,7 @@ class WarmUpViewModel @Inject constructor(
     val taskUiState: State<TaskUiState>
         field = mutableStateOf(
             TaskUiState(
-                description = taskDescIdProvider.getTaskDescription(task.taskType),
+                description = task.taskType.getDescRes(),
                 task = task.expression,
                 keyboardType = task.answerType
             )
@@ -77,7 +76,7 @@ class WarmUpViewModel @Inject constructor(
     fun newTask() {
         task = taskGenerator.generateTask()
         taskUiState.value = taskUiState.value.copy(
-            description = taskDescIdProvider.getTaskDescription(task.taskType),
+            description = task.taskType.getDescRes(),
             task = task.expression,
             keyboardType = task.answerType
         )

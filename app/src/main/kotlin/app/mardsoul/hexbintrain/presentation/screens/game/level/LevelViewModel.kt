@@ -1,17 +1,21 @@
 package app.mardsoul.hexbintrain.presentation.screens.game.level
 
+import android.annotation.SuppressLint
+import android.util.Log
 import androidx.compose.runtime.State
 import androidx.compose.runtime.mutableStateOf
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import app.mardsoul.hexbintrain.domain.GameLevel
 import app.mardsoul.hexbintrain.domain.GameUseCase
 import app.mardsoul.hexbintrain.domain.TaskType
 import app.mardsoul.hexbintrain.domain.ValueType
 import app.mardsoul.hexbintrain.presentation.screens.game.LevelProgressUiState
-import app.mardsoul.hexbintrain.presentation.screens.game.TaskDescIdProvider
 import app.mardsoul.hexbintrain.presentation.screens.game.TaskUiState
 import app.mardsoul.hexbintrain.presentation.screens.game.UiEvent
 import app.mardsoul.hexbintrain.presentation.screens.game.UserInputUiState
+import app.mardsoul.hexbintrain.presentation.screens.game.getDescRes
+import app.mardsoul.hexbintrain.presentation.screens.game.getNameRes
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.SharingStarted
@@ -23,7 +27,6 @@ import javax.inject.Inject
 
 @HiltViewModel
 class LevelViewModel @Inject constructor(
-    private val taskDescIdProvider: TaskDescIdProvider,
     private val gameUseCase: GameUseCase
 ) : ViewModel() {
     //TODO: consider extracting common logic from
@@ -46,7 +49,7 @@ class LevelViewModel @Inject constructor(
     val taskUiState: State<TaskUiState>
         field = mutableStateOf(
             TaskUiState(
-                description = taskDescIdProvider.getTaskDescription(TaskType.BIN_TO_HEX),
+                description = TaskType.BIN_TO_HEX.getDescRes(),
                 task = "0000 0000",
                 keyboardType = ValueType.HEX
             )
@@ -55,7 +58,13 @@ class LevelViewModel @Inject constructor(
     val userInputUiState: State<UserInputUiState>
         field = mutableStateOf(UserInputUiState())
     val levelProgressUiState: State<LevelProgressUiState>
-        field = mutableStateOf(LevelProgressUiState())
+        field = mutableStateOf(
+            LevelProgressUiState(
+                levelName = GameLevel.LEVEL_1.getNameRes(),
+                curScore = 0,
+                scoreNextLevel = 10
+            )
+        )
 
     init {
         viewModelScope.launch {
@@ -63,9 +72,9 @@ class LevelViewModel @Inject constructor(
                 .collect {
                     levelProgressUiState.value =
                         LevelProgressUiState(
-                            progress = (it.curScore.toFloat() / it.curLevel.scoreNextLevel)
-                                .coerceIn(0f..1f),
-                            isLevelAvailable = it.curScore >= it.curLevel.scoreNextLevel
+                            levelName = it.curLevel.getNameRes(),
+                            curScore = it.curScore,
+                            scoreNextLevel = it.curLevel.scoreNextLevel
                         )
                 }
         }
@@ -75,7 +84,7 @@ class LevelViewModel @Inject constructor(
                 .collect { task ->
                     taskUiState.value =
                         TaskUiState(
-                            description = taskDescIdProvider.getTaskDescription(task.taskType),
+                            description = task.taskType.getDescRes(),
                             task = task.expression,
                             keyboardType = task.answerType
                         )
@@ -115,5 +124,11 @@ class LevelViewModel @Inject constructor(
         viewModelScope.launch {
             gameUseCase.skipTask()
         }
+    }
+
+    @SuppressLint("EmptySuperCall")
+    override fun onCleared() {
+        Log.d("LevelViewModel", "onCleared")
+        super.onCleared()
     }
 }
