@@ -10,12 +10,13 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
+import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import app.mardsoul.hexbintrain.R
-import app.mardsoul.hexbintrain.domain.settings.ThemeRepo
 import app.mardsoul.hexbintrain.navigation.Navigator
 import app.mardsoul.hexbintrain.presentation.screens.entire.components.GameEntireCard
 import app.mardsoul.hexbintrain.presentation.screens.entire.components.LevelEntireCard
@@ -24,16 +25,14 @@ import app.mardsoul.hexbintrain.presentation.screens.entire.components.UnscoredE
 import app.mardsoul.hexbintrain.presentation.theme.appDimensions
 import app.mardsoul.hexbintrain.presentation.theme.isDarkTheme
 import app.mardsoul.hexbintrain.presentation.theme.isLandscape
-import kotlinx.coroutines.launch
 
 @Composable
 fun EntireScreen(
     navigator: Navigator,
-    themeRepo: ThemeRepo,
     modifier: Modifier = Modifier,
+    viewModel: EntireViewModel = hiltViewModel(),
 ) {
-    //TODO: replace mock with EntireViewModel when level functionality is implemented
-    val scope = rememberCoroutineScope()
+    val entireUiState by viewModel.entireUiState.collectAsStateWithLifecycle()
 
     Column(
         modifier = modifier
@@ -59,11 +58,7 @@ fun EntireScreen(
             SettingsMenu(
                 navigateToAbout = { navigator.navigateToAbout() },
                 isDarkTheme = isDarkTheme,
-                switchTheme = {
-                    scope.launch {
-                        themeRepo.switchTheme()
-                    }
-                }
+                switchTheme = { viewModel.switchTheme() }
             )
         }
 
@@ -73,6 +68,7 @@ fun EntireScreen(
                 horizontalArrangement = Arrangement.spacedBy(appDimensions.dp_12)
             ) {
                 GameEntireCard(
+                    levelName = entireUiState.levelName,
                     navigator = navigator,
                     modifier = Modifier
                         .weight(3f)
@@ -99,6 +95,8 @@ fun EntireScreen(
                 }
 
                 StatEntireCard(
+                    stat = entireUiState.stat,
+                    secondsOnTask = entireUiState.secondsOnTask,
                     modifier = Modifier
                         .weight(3f)
                         .fillMaxHeight()
@@ -110,6 +108,7 @@ fun EntireScreen(
                 verticalArrangement = Arrangement.spacedBy(appDimensions.dp_12)
             ) {
                 GameEntireCard(
+                    levelName = entireUiState.levelName,
                     navigator = navigator,
                     modifier = Modifier
                         .weight(3f)
@@ -136,6 +135,8 @@ fun EntireScreen(
                 }
 
                 StatEntireCard(
+                    stat = entireUiState.stat,
+                    secondsOnTask = entireUiState.secondsOnTask,
                     modifier = Modifier
                         .weight(3f)
                         .fillMaxWidth()

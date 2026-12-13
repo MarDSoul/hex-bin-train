@@ -1,7 +1,7 @@
 package app.mardsoul.hexbintrain.domain.model
 
 enum class GameLevel(
-    val secondsOnTask: Long,
+    val secondsOnTask: Long, //TODO: change to Int
     val scoreNextLevel: Int
 ) {
     LEVEL_1(

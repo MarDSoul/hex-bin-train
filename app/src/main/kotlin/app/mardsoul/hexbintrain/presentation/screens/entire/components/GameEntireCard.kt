@@ -1,5 +1,6 @@
 package app.mardsoul.hexbintrain.presentation.screens.entire.components
 
+import androidx.annotation.StringRes
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -19,6 +20,7 @@ import app.mardsoul.hexbintrain.navigation.Navigator
 @Composable
 fun GameEntireCard(
     navigator: Navigator,
+    @StringRes levelName: Int,
     modifier: Modifier = Modifier
 ) {
     EntireCard(
@@ -32,7 +34,7 @@ fun GameEntireCard(
             verticalArrangement = Arrangement.SpaceEvenly
         ) {
             Text(
-                text = stringResource(R.string.txt_cur_lvl, "Level 1"),
+                text = stringResource(levelName),
                 modifier = Modifier.fillMaxWidth(),
                 textAlign = TextAlign.Center,
                 style = MaterialTheme.typography.bodyMedium

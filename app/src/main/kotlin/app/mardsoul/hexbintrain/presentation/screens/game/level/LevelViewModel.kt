@@ -13,7 +13,7 @@ import app.mardsoul.hexbintrain.presentation.screens.game.TaskUiState
 import app.mardsoul.hexbintrain.presentation.screens.game.UiEvent
 import app.mardsoul.hexbintrain.presentation.screens.game.UserInputUiState
 import app.mardsoul.hexbintrain.presentation.screens.game.getDescRes
-import app.mardsoul.hexbintrain.presentation.screens.game.getNameRes
+import app.mardsoul.hexbintrain.presentation.utils.getNameRes
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.SharingStarted

@@ -10,9 +10,3 @@ fun TaskType.getDescRes(): Int {
         TaskType.HEX_TO_BIN -> R.string.td_hex_to_bin
     }
 }
-
-fun GameLevel.getNameRes(): Int {
-    return when (this) {
-        GameLevel.LEVEL_1 -> R.string.ln_level_1
-    }
-}

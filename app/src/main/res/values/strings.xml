@@ -7,9 +7,12 @@
     <string name="title_stat">Statistic</string>
     <string name="txt_cur_lvl">Current level: %s</string>
     <string name="btn_start">Start</string>
+    <string name="btn_statistic">Statistic</string>
     <string name="btn_warmup">WarmUp</string>
     <string name="menu_dark_theme">Dark theme</string>
     <string name="txt_about">About</string>
+    <string name="txt_no_data">No data yet</string>
+    <string name="txt_avg_response_time">Average response time</string>
     <!--    about screen-->
     <string name="txt_version">Version: %s</string>
     <string name="txt_app_desc">A lightweight, open-source app for training your intuition with binary and hexadecimal numbers.</string>
