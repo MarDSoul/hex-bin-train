@@ -38,6 +38,7 @@ private fun DarkStatEntireCardPreviewEmpty() {
         StatEntireCard(
             stat = emptyMap(),
             secondsOnTask = 10,
+            navigateToStat = {},
             modifier = cardModifier
         )
     }
@@ -50,6 +51,7 @@ private fun DarkStatEntireCardPreviewNonemptyMany() {
         StatEntireCard(
             stat = statMany,
             secondsOnTask = 10,
+            navigateToStat = {},
             modifier = cardModifier
         )
     }
@@ -62,6 +64,7 @@ private fun DarkStatEntireCardPreviewNonemptyOne() {
         StatEntireCard(
             stat = statOne,
             secondsOnTask = 10,
+            navigateToStat = {},
             modifier = cardModifier
         )
     }
@@ -74,6 +77,7 @@ private fun DarkStatEntireCardPreviewNonemptyMax() {
         StatEntireCard(
             stat = statMax30(),
             secondsOnTask = 10,
+            navigateToStat = {},
             modifier = cardModifier
         )
     }
@@ -86,6 +90,7 @@ private fun LightStatEntireCardPreviewEmpty() {
         StatEntireCard(
             stat = emptyMap(),
             secondsOnTask = 10,
+            navigateToStat = {},
             modifier = cardModifier
         )
     }
@@ -98,6 +103,7 @@ private fun LightStatEntireCardPreviewNonemptyMany() {
         StatEntireCard(
             stat = statMany,
             secondsOnTask = 10,
+            navigateToStat = {},
             modifier = cardModifier
         )
     }
@@ -110,6 +116,7 @@ private fun LightStatEntireCardPreviewNonemptyOne() {
         StatEntireCard(
             stat = statOne,
             secondsOnTask = 10,
+            navigateToStat = {},
             modifier = cardModifier
         )
     }
@@ -122,6 +129,7 @@ private fun LightStatEntireCardPreviewNonemptyMax() {
         StatEntireCard(
             stat = statMax30(),
             secondsOnTask = 10,
+            navigateToStat = {},
             modifier = cardModifier
         )
     }

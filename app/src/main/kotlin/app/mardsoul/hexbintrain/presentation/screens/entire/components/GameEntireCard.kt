@@ -15,12 +15,11 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import app.mardsoul.hexbintrain.R
-import app.mardsoul.hexbintrain.navigation.Navigator
 
 @Composable
 fun GameEntireCard(
-    navigator: Navigator,
     @StringRes levelName: Int,
+    navigateToLevel: () -> Unit,
     modifier: Modifier = Modifier
 ) {
     EntireCard(
@@ -44,7 +43,7 @@ fun GameEntireCard(
             ) {
                 Spacer(Modifier.weight(1f))
                 Button(
-                    onClick = { navigator.navigateToLevel() },
+                    onClick = navigateToLevel,
                     modifier = Modifier.weight(4f),
                     shape = MaterialTheme.shapes.small
                 ) { Text(stringResource(R.string.btn_start)) }

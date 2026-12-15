@@ -18,6 +18,10 @@ class Navigator(
         navigateToRoute(AboutRoute)
     }
 
+    fun navigateToStat() {
+        navigateToRoute(StatRoute)
+    }
+
     private fun navigateToRoute(navKey: NavKey) {
         if (backStack.last() != navKey) backStack.add(navKey)
     }

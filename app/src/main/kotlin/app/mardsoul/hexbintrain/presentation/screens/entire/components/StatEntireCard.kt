@@ -29,6 +29,7 @@ import kotlinx.datetime.LocalDate
 fun StatEntireCard(
     stat: Map<LocalDate, Float>,
     secondsOnTask: Int,
+    navigateToStat: () -> Unit,
     modifier: Modifier = Modifier
 ) {
     EntireCard(
@@ -56,7 +57,7 @@ fun StatEntireCard(
             }
 
             Button(
-                onClick = {},
+                onClick = navigateToStat,
                 modifier = Modifier.fillMaxWidth(0.4f),
                 shape = MaterialTheme.shapes.small
             ) {

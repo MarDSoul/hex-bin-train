@@ -69,7 +69,7 @@ fun EntireScreen(
             ) {
                 GameEntireCard(
                     levelName = entireUiState.levelName,
-                    navigator = navigator,
+                    navigateToLevel = { navigator.navigateToLevel() },
                     modifier = Modifier
                         .weight(3f)
                         .fillMaxHeight()
@@ -97,6 +97,7 @@ fun EntireScreen(
                 StatEntireCard(
                     stat = entireUiState.stat,
                     secondsOnTask = entireUiState.secondsOnTask,
+                    navigateToStat = { navigator.navigateToStat() },
                     modifier = Modifier
                         .weight(3f)
                         .fillMaxHeight()
@@ -109,7 +110,7 @@ fun EntireScreen(
             ) {
                 GameEntireCard(
                     levelName = entireUiState.levelName,
-                    navigator = navigator,
+                    navigateToLevel = { navigator.navigateToLevel() },
                     modifier = Modifier
                         .weight(3f)
                         .fillMaxWidth()
@@ -137,6 +138,7 @@ fun EntireScreen(
                 StatEntireCard(
                     stat = entireUiState.stat,
                     secondsOnTask = entireUiState.secondsOnTask,
+                    navigateToStat = { navigator.navigateToStat() },
                     modifier = Modifier
                         .weight(3f)
                         .fillMaxWidth()
