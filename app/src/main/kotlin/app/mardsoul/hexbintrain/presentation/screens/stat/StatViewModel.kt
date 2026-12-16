@@ -1,5 +1,6 @@
 package app.mardsoul.hexbintrain.presentation.screens.stat
 
+import android.util.Log
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import app.mardsoul.hexbintrain.domain.StatUseCase
@@ -23,12 +24,14 @@ class StatViewModel @Inject constructor(
     init {
         viewModelScope.launch {
             val stat = statUseCase.getStatData()
+            Log.d("StatViewModel:init", "stat compact from UseCase: ${stat.compact.toString()}")
             val portraitStat = stat.compact
                 .mapKeys { (key, _) -> key.toLevel() }
-                .mapValues { (_, value) -> value.mapToDailyList() }
+                .mapValues { (key, value) -> value.mapToDailyList(key.secondsOnTask) }
             val landscapeStat = stat.expanded
                 .mapKeys { (key, _) -> key.toLevel() }
-                .mapValues { (_, value) -> value.mapToDailyList() }
+                .mapValues { (key, value) -> value.mapToDailyList(key.secondsOnTask) }
+            Log.d("StatViewModel:init", "stat portrait after mapping: $portraitStat")
 
             statUiState.value = StatUiState(
                 portraitStat = portraitStat,
@@ -44,11 +47,11 @@ class StatViewModel @Inject constructor(
         )
     }
 
-    private fun List<DailyStat>.mapToDailyList(): List<StatUiState.Daily> {
+    private fun List<DailyStat>.mapToDailyList(secondsOnTask: Int): List<StatUiState.Daily> {
         return map {
             StatUiState.Daily(
                 date = it.date,
-                avgAnswerTime = it.score / it.attempts.toFloat()
+                avgAnswerTime = secondsOnTask - it.score / it.attempts.toFloat()
             )
         }
     }
