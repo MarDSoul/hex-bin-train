@@ -21,6 +21,7 @@ import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.drawText
 import androidx.compose.ui.text.rememberTextMeasurer
+import androidx.compose.ui.text.style.TextAlign
 import app.mardsoul.hexbintrain.R
 import app.mardsoul.hexbintrain.presentation.theme.appDimensions
 import kotlinx.datetime.LocalDate
@@ -101,7 +102,7 @@ private fun StatGraph(
     val graphGap = appDimensions.dp_8
 
     val textMeasurer = rememberTextMeasurer()
-    val textStyle = MaterialTheme.typography.labelSmall
+    val textStyle = MaterialTheme.typography.labelSmall.copy(textAlign = TextAlign.End)
     val graphName = stringResource(R.string.txt_avg_response_time)
     val zeroLabel = "0"
     val maxLabel = secondsOnTask.toString()
