@@ -32,7 +32,8 @@ import app.mardsoul.hexbintrain.presentation.theme.appDimensions
 @Composable
 fun SettingsMenu(
     navigateToAbout: () -> Unit,
-    openInfo: () -> Unit,
+    openInfoDialog: () -> Unit,
+    openClearDialog: () -> Unit,
     isDarkTheme: Boolean,
     switchTheme: () -> Unit,
     modifier: Modifier = Modifier
@@ -74,7 +75,22 @@ fun SettingsMenu(
                     )
                 },
                 onClick = {
-                    openInfo()
+                    openInfoDialog()
+                    expanded = false
+                },
+                contentPadding = itemPadding
+            )
+
+            DropdownMenuItem(
+                text = {
+                    Text(
+                        text = stringResource(R.string.menu_clear_data),
+                        color = MaterialTheme.colorScheme.error,
+                        style = MaterialTheme.typography.bodyLarge
+                    )
+                },
+                onClick = {
+                    openClearDialog()
                     expanded = false
                 },
                 contentPadding = itemPadding

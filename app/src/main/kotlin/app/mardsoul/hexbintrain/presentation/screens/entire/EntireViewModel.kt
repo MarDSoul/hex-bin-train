@@ -37,8 +37,10 @@ class EntireViewModel @Inject constructor(
         )
 
     fun switchTheme() {
-        viewModelScope.launch {
-            entireUseCase.switchTheme()
-        }
+        viewModelScope.launch { entireUseCase.switchTheme() }
+    }
+
+    fun clearData() {
+        viewModelScope.launch { entireUseCase.clearData() }
     }
 }

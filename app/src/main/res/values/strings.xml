@@ -11,6 +11,7 @@
     <string name="btn_warmup">WarmUp</string>
     <string name="menu_dark_theme">Dark theme</string>
     <string name="menu_info">Info</string>
+    <string name="menu_clear_data">Clear data</string>
     <string name="txt_about">About</string>
     <string name="txt_no_data">No data yet</string>
     <string name="txt_avg_response_time">Average response time\nfor last 30 days</string>
@@ -21,6 +22,10 @@
         An incorrect answer decreases the timer by 2 seconds. Skipping a task awards 0 points.
         To reach the next level, you have to earn a specified total number of points on the previous level.
         Points accumulate across game sessions.</string>
+    <string name="clear_data_title">Clear all statistic?</string>
+    <string name="clear_data_text">This action will permanently delete all your statistics.</string>
+    <string name="btn_delete">Delete</string>
+    <string name="btn_cancel">Cancel</string>
     <!--    about screen-->
     <string name="txt_version">Version: %s</string>
     <string name="txt_app_desc">A lightweight, open-source app for training your intuition with binary and hexadecimal numbers.</string>

@@ -20,6 +20,7 @@ import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import app.mardsoul.hexbintrain.R
 import app.mardsoul.hexbintrain.navigation.Navigator
+import app.mardsoul.hexbintrain.presentation.screens.entire.components.ClearDataDialog
 import app.mardsoul.hexbintrain.presentation.screens.entire.components.GameEntireCard
 import app.mardsoul.hexbintrain.presentation.screens.entire.components.InfoDialog
 import app.mardsoul.hexbintrain.presentation.screens.entire.components.LevelEntireCard
@@ -37,6 +38,7 @@ fun EntireScreen(
 ) {
     val entireUiState by viewModel.entireUiState.collectAsStateWithLifecycle()
     var isShowInfo by remember { mutableStateOf(false) }
+    var isShowClearData by remember { mutableStateOf(false) }
 
     Column(
         modifier = modifier,
@@ -55,13 +57,20 @@ fun EntireScreen(
             )
             SettingsMenu(
                 navigateToAbout = { navigator.navigateToAbout() },
-                openInfo = { isShowInfo = true },
+                openInfoDialog = { isShowInfo = true },
+                openClearDialog = { isShowClearData = true },
                 isDarkTheme = isDarkTheme,
                 switchTheme = { viewModel.switchTheme() }
             )
         }
 
         if (isShowInfo) InfoDialog(onDismiss = { isShowInfo = false })
+        if (isShowClearData) {
+            ClearDataDialog(
+                onDismiss = { isShowClearData = false },
+                onConfirm = { viewModel.clearData() }
+            )
+        }
 
         if (isLandscape) {
             Row(

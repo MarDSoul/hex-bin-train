@@ -20,8 +20,8 @@ import javax.inject.Inject
 @ViewModelScoped
 class EntireUseCase @Inject constructor(
     levelProgressProvider: LevelProgressProvider,
-    gameProgressRepo: GameProgressRepo,
-    statRepo: StatRepo,
+    private val gameProgressRepo: GameProgressRepo,
+    private val statRepo: StatRepo,
     private val themeRepo: ThemeRepo,
 ) {
     val levelProgress: StateFlow<LevelProgress> = levelProgressProvider.progress
@@ -60,6 +60,11 @@ class EntireUseCase @Inject constructor(
 
     suspend fun switchTheme() {
         themeRepo.switchTheme()
+    }
+
+    suspend fun clearData() {
+        gameProgressRepo.clearAll()
+        statRepo.clearStat()
     }
 
     companion object {
