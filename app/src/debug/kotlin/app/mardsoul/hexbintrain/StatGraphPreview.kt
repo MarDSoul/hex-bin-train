@@ -78,9 +78,9 @@ private fun DarkStatEntireCardPreviewEmpty() {
             color = MaterialTheme.colorScheme.background
         ) {
             StatGraph(
-                stat = emptyList(),
+                stat = statMax30(),
                 secondsOnTask = 10,
-                isLandscape = false,
+                isLandscape = true,
                 modifier = cardModifier
             )
         }
@@ -150,9 +150,9 @@ private fun LightStatEntireCardPreviewEmpty() {
             color = MaterialTheme.colorScheme.background
         ) {
             StatGraph(
-                stat = emptyList(),
+                stat = statMax30(),
                 secondsOnTask = 10,
-                isLandscape = false,
+                isLandscape = true,
                 modifier = cardModifier
             )
         }
