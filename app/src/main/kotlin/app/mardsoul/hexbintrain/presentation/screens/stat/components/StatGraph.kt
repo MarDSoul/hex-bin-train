@@ -90,15 +90,16 @@ fun StatGraph(
         val textAndYOffset = mutableListOf<Pair<String, Float>>()
         if (isLandscape) {
             for (i in 0..4) {
-                val offsetY = (i * graphGeometry.axisBottomY / 4).roundToInt()
+                val offsetY = i * graphGeometry.axisBottomY / 4
+                val textY = (i * secondsOnTask / 4f).roundToInt().toString()
                 drawLine(
                     color = graphColors.gridColor,
-                    start = Offset(graphGeometry.axisStartX, offsetY.toFloat()),
-                    end = Offset(graphGeometry.axisEndX, offsetY.toFloat()),
+                    start = Offset(graphGeometry.axisStartX, offsetY),
+                    end = Offset(graphGeometry.axisEndX, offsetY),
                     strokeWidth = graphDimensPx.lineThick,
                     pathEffect = pathEffect
                 )
-                textAndYOffset.add(offsetY.toString() to offsetY.toFloat())
+                textAndYOffset.add(textY to offsetY)
             }
         } else {
             textAndYOffset.add(zeroLabel to 0f)
