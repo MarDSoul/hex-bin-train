@@ -5,8 +5,10 @@
     <string name="title_level">Choose level</string>
     <string name="title_unscored">Unscored mode</string>
     <string name="title_stat">Statistic</string>
-    <string name="txt_cur_lvl">Current level: %s</string>
     <string name="btn_start">Start</string>
+    <string name="txt_score">Score: %d</string>
+    <string name="txt_score_next_level">Score to next Level: %d</string>
+    <string name="txt_seconds_on_task">Seconds on task: %d</string>
     <string name="btn_statistic">Statistic</string>
     <string name="btn_warmup">WarmUp</string>
     <string name="menu_dark_theme">Dark theme</string>
@@ -38,7 +40,7 @@
     <string name="btn_cd_next_lvl">Go to next level</string>
     <string name="msg_correct_answer">Grats! It\'s correct</string>
     <string name="msg_incorrect_answer">Answer is incorrect :(</string>
-    <string name="txt_score">Score: %02d</string>
+    <string name="txt_score_timer">Score: %02d</string>
     <string name="txt_slash">%d \/ %d</string>
     <!--    Task description-->
     <string name="td_bin_to_hex">Convert a value from binary to hexadecimal</string>

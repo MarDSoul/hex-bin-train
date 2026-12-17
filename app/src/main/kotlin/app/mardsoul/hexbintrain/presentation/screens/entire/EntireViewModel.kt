@@ -21,11 +21,16 @@ class EntireViewModel @Inject constructor(
         entireUseCase.stat
     ) { levelProgress, stat ->
         EntireUiState(
-            levelName = levelProgress.curLevel.getNameRes(),
-            curScore = levelProgress.curScore,
-            scoreNextLevel = levelProgress.curLevel.scoreNextLevel,
-            stat = stat,
-            secondsOnTask = levelProgress.curLevel.secondsOnTask
+            gameCard = EntireUiState.GameCard(
+                levelName = levelProgress.curLevel.getNameRes(),
+                curScore = levelProgress.curScore,
+                scoreNextLevel = levelProgress.curLevel.scoreNextLevel,
+                secondsOnTask = levelProgress.curLevel.secondsOnTask
+            ),
+            statCard = EntireUiState.StatCard(
+                stat = stat,
+                secondsOnTask = levelProgress.curLevel.secondsOnTask
+            ),
         )
     }
         .stateIn(

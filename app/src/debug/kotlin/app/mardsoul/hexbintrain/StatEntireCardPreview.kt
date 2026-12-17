@@ -5,6 +5,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import app.mardsoul.hexbintrain.presentation.screens.entire.EntireUiState
 import app.mardsoul.hexbintrain.presentation.screens.entire.components.StatEntireCard
 import kotlinx.datetime.LocalDate
 import kotlin.random.Random
@@ -31,13 +32,32 @@ private fun statMax30(): List<Pair<LocalDate, Float>> {
     return stat
 }
 
+private val statCardEmpty = EntireUiState.StatCard(
+    stat = emptyList(),
+    secondsOnTask = 10
+)
+
+private val statCardOne = EntireUiState.StatCard(
+    stat = statOne,
+    secondsOnTask = 10
+)
+
+private val statCardMany = EntireUiState.StatCard(
+    stat = statMany,
+    secondsOnTask = 10
+)
+
+private val statCardMax = EntireUiState.StatCard(
+    stat = statMax30(),
+    secondsOnTask = 10
+)
+
 @Preview
 @Composable
 private fun DarkStatEntireCardPreviewEmpty() {
     PreviewTheme(true) {
         StatEntireCard(
-            stat = emptyList(),
-            secondsOnTask = 10,
+            statCard = statCardEmpty,
             navigateToStat = {},
             modifier = cardModifier
         )
@@ -49,8 +69,7 @@ private fun DarkStatEntireCardPreviewEmpty() {
 private fun DarkStatEntireCardPreviewNonemptyMany() {
     PreviewTheme(true) {
         StatEntireCard(
-            stat = statMany,
-            secondsOnTask = 10,
+            statCard = statCardMany,
             navigateToStat = {},
             modifier = cardModifier
         )
@@ -62,8 +81,7 @@ private fun DarkStatEntireCardPreviewNonemptyMany() {
 private fun DarkStatEntireCardPreviewNonemptyOne() {
     PreviewTheme(true) {
         StatEntireCard(
-            stat = statOne,
-            secondsOnTask = 10,
+            statCard = statCardOne,
             navigateToStat = {},
             modifier = cardModifier
         )
@@ -75,8 +93,7 @@ private fun DarkStatEntireCardPreviewNonemptyOne() {
 private fun DarkStatEntireCardPreviewNonemptyMax() {
     PreviewTheme(true) {
         StatEntireCard(
-            stat = statMax30(),
-            secondsOnTask = 10,
+            statCard = statCardMax,
             navigateToStat = {},
             modifier = cardModifier
         )
@@ -88,8 +105,7 @@ private fun DarkStatEntireCardPreviewNonemptyMax() {
 private fun LightStatEntireCardPreviewEmpty() {
     PreviewTheme(false) {
         StatEntireCard(
-            stat = emptyList(),
-            secondsOnTask = 10,
+            statCard = statCardEmpty,
             navigateToStat = {},
             modifier = cardModifier
         )
@@ -101,8 +117,7 @@ private fun LightStatEntireCardPreviewEmpty() {
 private fun LightStatEntireCardPreviewNonemptyMany() {
     PreviewTheme(false) {
         StatEntireCard(
-            stat = statMany,
-            secondsOnTask = 10,
+            statCard = statCardMany,
             navigateToStat = {},
             modifier = cardModifier
         )
@@ -114,8 +129,7 @@ private fun LightStatEntireCardPreviewNonemptyMany() {
 private fun LightStatEntireCardPreviewNonemptyOne() {
     PreviewTheme(false) {
         StatEntireCard(
-            stat = statOne,
-            secondsOnTask = 10,
+            statCard = statCardOne,
             navigateToStat = {},
             modifier = cardModifier
         )
@@ -127,8 +141,7 @@ private fun LightStatEntireCardPreviewNonemptyOne() {
 private fun LightStatEntireCardPreviewNonemptyMax() {
     PreviewTheme(false) {
         StatEntireCard(
-            stat = statMax30(),
-            secondsOnTask = 10,
+            statCard = statCardMax,
             navigateToStat = {},
             modifier = cardModifier
         )

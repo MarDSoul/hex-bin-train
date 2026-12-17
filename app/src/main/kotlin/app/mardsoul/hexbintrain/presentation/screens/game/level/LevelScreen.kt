@@ -110,7 +110,7 @@ fun LevelScreen(
                     .fillMaxHeight()
             ) {
                 Text(
-                    text = stringResource(R.string.txt_score, remainingTime),
+                    text = stringResource(R.string.txt_score_timer, remainingTime),
                     modifier = Modifier.fillMaxWidth(),
                     textAlign = TextAlign.Center,
                     color = MaterialTheme.colorScheme.onBackground,
@@ -198,7 +198,7 @@ fun LevelScreen(
             }
 
             Text(
-                text = stringResource(R.string.txt_score, remainingTime),
+                text = stringResource(R.string.txt_score_timer, remainingTime),
                 modifier = Modifier.fillMaxWidth(),
                 textAlign = TextAlign.Center,
                 color = MaterialTheme.colorScheme.onBackground,

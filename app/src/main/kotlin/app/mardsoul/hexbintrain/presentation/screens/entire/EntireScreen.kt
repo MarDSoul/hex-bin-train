@@ -78,7 +78,7 @@ fun EntireScreen(
                 horizontalArrangement = Arrangement.spacedBy(appDimensions.dp_12)
             ) {
                 GameEntireCard(
-                    levelName = entireUiState.levelName,
+                    gameCard = entireUiState.gameCard,
                     navigateToLevel = { navigator.navigateToLevel() },
                     modifier = Modifier
                         .weight(3f)
@@ -105,8 +105,7 @@ fun EntireScreen(
                 }
 
                 StatEntireCard(
-                    stat = entireUiState.stat,
-                    secondsOnTask = entireUiState.secondsOnTask,
+                    statCard = entireUiState.statCard,
                     navigateToStat = { navigator.navigateToStat() },
                     modifier = Modifier
                         .weight(3f)
@@ -119,7 +118,7 @@ fun EntireScreen(
                 verticalArrangement = Arrangement.spacedBy(appDimensions.dp_12)
             ) {
                 GameEntireCard(
-                    levelName = entireUiState.levelName,
+                    gameCard = entireUiState.gameCard,
                     navigateToLevel = { navigator.navigateToLevel() },
                     modifier = Modifier
                         .weight(3f)
@@ -146,8 +145,7 @@ fun EntireScreen(
                 }
 
                 StatEntireCard(
-                    stat = entireUiState.stat,
-                    secondsOnTask = entireUiState.secondsOnTask,
+                    statCard = entireUiState.statCard,
                     navigateToStat = { navigator.navigateToStat() },
                     modifier = Modifier
                         .weight(3f)

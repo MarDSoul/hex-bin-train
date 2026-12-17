@@ -25,13 +25,13 @@ import app.mardsoul.hexbintrain.presentation.components.GraphGeometry
 import app.mardsoul.hexbintrain.presentation.components.drawAxis
 import app.mardsoul.hexbintrain.presentation.components.drawAxisYText
 import app.mardsoul.hexbintrain.presentation.components.drawGraph
+import app.mardsoul.hexbintrain.presentation.screens.entire.EntireUiState
 import app.mardsoul.hexbintrain.presentation.theme.appDimensions
 import kotlinx.datetime.LocalDate
 
 @Composable
 fun StatEntireCard(
-    stat: List<Pair<LocalDate, Float>>,
-    secondsOnTask: Int,
+    statCard: EntireUiState.StatCard,
     navigateToStat: () -> Unit,
     modifier: Modifier = Modifier
 ) {
@@ -52,8 +52,8 @@ fun StatEntireCard(
                 shape = MaterialTheme.shapes.medium
             ) {
                 SmallStatGraph(
-                    stat = stat,
-                    secondsOnTask = secondsOnTask,
+                    stat = statCard.stat,
+                    secondsOnTask = statCard.secondsOnTask,
                     modifier = Modifier.padding(appDimensions.dp_12)
                 )
             }
