@@ -38,7 +38,7 @@ class EntireUseCase @Inject constructor(
             }
         }
 
-    val stat: Flow<Map<LocalDate, Float>> = combine(
+    val stat: Flow<List<Pair<LocalDate, Float>>> = combine(
         gameProgressRepo.dailyScore,
         statRoomFlow
     ) { dailyScore, stat ->
@@ -53,9 +53,16 @@ class EntireUseCase @Inject constructor(
                     )
                 }
             }
+            .toSortedMap()
+            .toList()
+            .takeLast(MAX_STAT_VALUES)
     }
 
     suspend fun switchTheme() {
         themeRepo.switchTheme()
+    }
+
+    companion object {
+        private const val MAX_STAT_VALUES = 30
     }
 }

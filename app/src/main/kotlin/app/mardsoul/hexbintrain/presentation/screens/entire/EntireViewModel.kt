@@ -3,7 +3,6 @@ package app.mardsoul.hexbintrain.presentation.screens.entire
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import app.mardsoul.hexbintrain.domain.EntireUseCase
-import app.mardsoul.hexbintrain.domain.model.GameLevel
 import app.mardsoul.hexbintrain.presentation.utils.getNameRes
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.SharingStarted
@@ -26,7 +25,7 @@ class EntireViewModel @Inject constructor(
             curScore = levelProgress.curScore,
             scoreNextLevel = levelProgress.curLevel.scoreNextLevel,
             stat = stat,
-            secondsOnTask = levelProgress.curLevel.secondsOnTask.toInt()
+            secondsOnTask = levelProgress.curLevel.secondsOnTask
         )
     }
         .stateIn(
@@ -34,13 +33,7 @@ class EntireViewModel @Inject constructor(
             //TODO: profile Room upstream re-subscription cost
             // consider increasing stopTimeoutMills to 5 min or maybe Eagerly
             started = SharingStarted.WhileSubscribed(5_000),
-            initialValue = EntireUiState( //TODO: move to default constructor
-                levelName = GameLevel.LEVEL_1.getNameRes(),
-                curScore = 0,
-                scoreNextLevel = 0,
-                stat = emptyMap(),
-                secondsOnTask = 0
-            )
+            initialValue = EntireUiState()
         )
 
     fun switchTheme() {

@@ -6,7 +6,6 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -35,13 +34,7 @@ fun EntireScreen(
     val entireUiState by viewModel.entireUiState.collectAsStateWithLifecycle()
 
     Column(
-        modifier = modifier
-            .fillMaxSize()
-            .padding(
-                start = appDimensions.dp_12,
-                end = appDimensions.dp_12,
-                bottom = appDimensions.dp_12
-            ),
+        modifier = modifier,
         verticalArrangement = Arrangement.spacedBy(appDimensions.dp_12),
         horizontalAlignment = Alignment.CenterHorizontally
     ) {

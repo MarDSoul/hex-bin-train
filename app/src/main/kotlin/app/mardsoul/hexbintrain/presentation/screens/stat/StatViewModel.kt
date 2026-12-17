@@ -1,6 +1,5 @@
 package app.mardsoul.hexbintrain.presentation.screens.stat
 
-import android.util.Log
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import app.mardsoul.hexbintrain.domain.StatUseCase
@@ -14,9 +13,7 @@ import kotlinx.coroutines.launch
 import javax.inject.Inject
 
 @HiltViewModel
-class StatViewModel @Inject constructor(
-    statUseCase: StatUseCase,
-) : ViewModel() {
+class StatViewModel @Inject constructor(statUseCase: StatUseCase) : ViewModel() {
 
     val statUiState: StateFlow<StatUiState>
         field = MutableStateFlow(StatUiState())
@@ -24,14 +21,12 @@ class StatViewModel @Inject constructor(
     init {
         viewModelScope.launch {
             val stat = statUseCase.getStatData()
-            Log.d("StatViewModel:init", "stat compact from UseCase: ${stat.compact.toString()}")
             val portraitStat = stat.compact
                 .mapKeys { (key, _) -> key.toLevel() }
                 .mapValues { (key, value) -> value.mapToDailyList(key.secondsOnTask) }
             val landscapeStat = stat.expanded
                 .mapKeys { (key, _) -> key.toLevel() }
                 .mapValues { (key, value) -> value.mapToDailyList(key.secondsOnTask) }
-            Log.d("StatViewModel:init", "stat portrait after mapping: $portraitStat")
 
             statUiState.value = StatUiState(
                 portraitStat = portraitStat,
@@ -43,7 +38,7 @@ class StatViewModel @Inject constructor(
     private fun GameLevel.toLevel(): StatUiState.Level {
         return StatUiState.Level(
             levelName = getNameRes(),
-            secondsOnTask = secondsOnTask.toInt()
+            secondsOnTask = secondsOnTask
         )
     }
 

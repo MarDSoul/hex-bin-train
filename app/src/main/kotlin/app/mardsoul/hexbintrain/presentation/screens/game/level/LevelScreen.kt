@@ -70,6 +70,7 @@ fun LevelScreen(
             ) {
                 NextLevelButton(
                     onClick = {
+                        //TODO: change in 0.3.0 with other levels
                         Toast.makeText(
                             context,
                             "Not realized yet\nPlanned in 0.3.0",

@@ -10,25 +10,27 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
-import androidx.compose.ui.graphics.Brush
-import androidx.compose.ui.graphics.Path
-import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.drawText
 import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.text.style.TextAlign
 import app.mardsoul.hexbintrain.R
+import app.mardsoul.hexbintrain.presentation.components.GraphColors
+import app.mardsoul.hexbintrain.presentation.components.GraphDimens
+import app.mardsoul.hexbintrain.presentation.components.GraphGeometry
+import app.mardsoul.hexbintrain.presentation.components.drawAxis
+import app.mardsoul.hexbintrain.presentation.components.drawAxisYText
+import app.mardsoul.hexbintrain.presentation.components.drawGraph
 import app.mardsoul.hexbintrain.presentation.theme.appDimensions
 import kotlinx.datetime.LocalDate
 
 @Composable
 fun StatEntireCard(
-    stat: Map<LocalDate, Float>,
+    stat: List<Pair<LocalDate, Float>>,
     secondsOnTask: Int,
     navigateToStat: () -> Unit,
     modifier: Modifier = Modifier
@@ -49,11 +51,10 @@ fun StatEntireCard(
                 color = MaterialTheme.colorScheme.surfaceContainerHigh,
                 shape = MaterialTheme.shapes.medium
             ) {
-                StatGraph(
+                SmallStatGraph(
                     stat = stat,
                     secondsOnTask = secondsOnTask,
-                    modifier = Modifier
-                        .padding(appDimensions.dp_12)
+                    modifier = Modifier.padding(appDimensions.dp_12)
                 )
             }
 
@@ -69,37 +70,25 @@ fun StatEntireCard(
 }
 
 @Composable
-private fun StatGraph(
-    stat: Map<LocalDate, Float>,
+private fun SmallStatGraph(
+    stat: List<Pair<LocalDate, Float>>,
     secondsOnTask: Int,
     modifier: Modifier = Modifier
 ) {
-    val sortedStat = remember(stat) {
-        stat
-            .toSortedMap() //TODO: move sorted function to ViewModel layer
-            .values
-            .toList()
-            .takeLast(30)
-    }
-    val statSize = sortedStat.size
-    val points = sortedStat
+    val statSize = stat.size
+    val points = stat
         .mapIndexed { index, value ->
             val x = if (statSize <= 1) 0.5f else index.toFloat() / (statSize - 1)
-            x to value
+            x to value.second
         }
 
-    val lineColor = MaterialTheme.colorScheme.primary
-    val axisColor = MaterialTheme.colorScheme.onSurface
+    val graphColors =
+        GraphColors(
+            graphColor = MaterialTheme.colorScheme.primary,
+            dataColor = MaterialTheme.colorScheme.onSurface
+        )
 
-    val lineThick = appDimensions.dp_2
-    val axisThick = appDimensions.dp_1
-    val markerSize = when {
-        statSize == 1 -> appDimensions.dp_8
-        statSize <= 15 -> appDimensions.dp_6
-        else -> appDimensions.dp_4
-    }
-    val axisGap = appDimensions.dp_4
-    val graphGap = appDimensions.dp_8
+    val graphDimens = GraphDimens.create(statSize)
 
     val textMeasurer = rememberTextMeasurer()
     val textStyle = MaterialTheme.typography.labelSmall.copy(textAlign = TextAlign.End)
@@ -109,40 +98,37 @@ private fun StatGraph(
     val emptyText = stringResource(R.string.txt_no_data)
 
     Canvas(modifier = modifier) {
-        val zeroLayout = textMeasurer.measure(zeroLabel, textStyle)
-        drawText(
-            textLayoutResult = zeroLayout,
-            color = axisColor,
-            topLeft = Offset(0f, 0f)
-        )
-        val maxLayout = textMeasurer.measure(maxLabel, textStyle)
-        drawText(
-            textLayoutResult = maxLayout,
-            color = axisColor,
-            topLeft = Offset(0f, size.height - maxLayout.size.height)
+        val graphDimensPx = graphDimens.getPx()
+        val graphGeometry = GraphGeometry.calc(
+            textMeasurer = textMeasurer,
+            textXExample = maxLabel,
+            textStyle = textStyle,
+            axisGap = graphDimensPx.axisGap,
+            graphXGap = graphDimensPx.graphXGap
         )
 
-        val axisGapPx = axisGap.toPx()
-        val axisLabelWidth = maxOf(zeroLayout.size.width, maxLayout.size.width).toFloat()
-        val axisOffsetX = axisLabelWidth + axisGapPx
-        val axisThickPx = axisThick.toPx()
-        drawLine(
-            color = axisColor,
-            start = Offset(axisOffsetX, size.height),
-            end = Offset(axisOffsetX, 0f),
-            strokeWidth = axisThickPx
+        drawAxis(
+            startX = graphGeometry.axisStartX,
+            endX = graphGeometry.axisEndX,
+            topY = graphGeometry.axisTopY,
+            bottomY = graphGeometry.axisBottomY,
+            axisThick = graphDimensPx.lineThick,
+            axisColor = graphColors.dataColor
         )
-        drawLine(
-            color = axisColor,
-            start = Offset(axisOffsetX, size.height),
-            end = Offset(size.width, size.height),
-            strokeWidth = axisThickPx
+
+        drawAxisYText(
+            textMeasurer = textMeasurer,
+            textAndYOffset = listOf(zeroLabel to 0f, maxLabel to size.height),
+            axisX = graphGeometry.axisStartX,
+            textGap = graphDimensPx.axisGap,
+            textColor = graphColors.dataColor,
+            textStyle = textStyle
         )
 
         val graphNameLayout = textMeasurer.measure(graphName, textStyle)
         drawText(
             textLayoutResult = graphNameLayout,
-            color = axisColor,
+            color = graphColors.dataColor,
             topLeft = Offset(
                 x = size.width - graphNameLayout.size.width,
                 y = 0f
@@ -154,7 +140,7 @@ private fun StatGraph(
             val emptyTextSize = emptyDataLayout.size
             drawText(
                 textLayoutResult = emptyDataLayout,
-                color = axisColor,
+                color = graphColors.dataColor,
                 topLeft = Offset(
                     x = size.width / 2f - emptyTextSize.width / 2f,
                     y = size.height / 2f - emptyTextSize.height
@@ -163,62 +149,29 @@ private fun StatGraph(
             return@Canvas
         }
 
-        val markerSizePx = markerSize.toPx()
-        val graphGapPx = graphGap.toPx()
-        val graphLeft = graphGapPx + axisOffsetX
-        val graphWidth = size.width - graphLeft - graphGapPx
         val canvasPoints = points.map {
-            val x = graphLeft + graphWidth * it.first
-            val y = (size.height * it.second / secondsOnTask)
-                .coerceAtMost(size.height - markerSizePx / 2f)
+            val x = graphGeometry.graphStartX + graphGeometry.graphWidth * it.first
+            val y = (graphGeometry.axisBottomY * it.second / secondsOnTask)
+                .coerceAtMost(graphGeometry.axisBottomY - graphDimensPx.markerSize / 2f)
             Offset(x, y)
         }
 
+        drawGraph(
+            canvasPoints = canvasPoints,
+            bottomY = graphGeometry.axisBottomY,
+            lineThick = graphDimensPx.graphThick,
+            lineColor = graphColors.graphColor
+        )
+
         canvasPoints.forEach {
             drawRect(
-                color = lineColor,
+                color = graphColors.graphColor,
                 topLeft = Offset(
-                    x = it.x - markerSizePx / 2f,
-                    y = it.y - markerSizePx / 2f
+                    x = it.x - graphDimensPx.markerSize / 2f,
+                    y = it.y - graphDimensPx.markerSize / 2f
                 ),
-                size = Size(markerSizePx, markerSizePx)
+                size = Size(graphDimensPx.markerSize, graphDimensPx.markerSize)
             )
         }
-
-        val linePath = Path().apply {
-            canvasPoints.forEachIndexed { index, offset ->
-                if (index == 0) {
-                    moveTo(offset.x, offset.y)
-                } else {
-                    lineTo(offset.x, offset.y)
-                }
-            }
-        }
-
-        val fillPath = Path().apply {
-            addPath(linePath)
-            lineTo(canvasPoints.last().x, size.height)
-            lineTo(canvasPoints.first().x, size.height)
-            close()
-        }
-
-        drawPath(
-            path = fillPath,
-            brush = Brush.verticalGradient(
-                listOf(
-                    lineColor.copy(alpha = 0.3f),
-                    lineColor.copy(alpha = 0f)
-                )
-            )
-        )
-
-        val lineThickPx = lineThick.toPx()
-        drawPath(
-            path = linePath,
-            color = lineColor,
-            style = Stroke(
-                width = lineThickPx
-            )
-        )
     }
 }

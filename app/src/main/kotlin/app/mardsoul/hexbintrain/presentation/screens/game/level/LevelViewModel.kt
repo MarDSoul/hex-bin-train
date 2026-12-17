@@ -5,9 +5,6 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import app.mardsoul.hexbintrain.domain.GameUseCase
-import app.mardsoul.hexbintrain.domain.game.TaskType
-import app.mardsoul.hexbintrain.domain.game.ValueType
-import app.mardsoul.hexbintrain.domain.model.GameLevel
 import app.mardsoul.hexbintrain.presentation.screens.game.LevelProgressUiState
 import app.mardsoul.hexbintrain.presentation.screens.game.TaskUiState
 import app.mardsoul.hexbintrain.presentation.screens.game.UiEvent
@@ -45,24 +42,12 @@ class LevelViewModel @Inject constructor(
         )
 
     val taskUiState: State<TaskUiState>
-        field = mutableStateOf(
-            TaskUiState(
-                description = TaskType.BIN_TO_HEX.getDescRes(),
-                task = "0000 0000",
-                keyboardType = ValueType.HEX
-            )
-        )
+        field = mutableStateOf(TaskUiState())
 
     val userInputUiState: State<UserInputUiState>
         field = mutableStateOf(UserInputUiState())
     val levelProgressUiState: State<LevelProgressUiState>
-        field = mutableStateOf(
-            LevelProgressUiState(
-                levelName = GameLevel.LEVEL_1.getNameRes(),
-                curScore = 0,
-                scoreNextLevel = 10
-            )
-        )
+        field = mutableStateOf(LevelProgressUiState())
 
     init {
         viewModelScope.launch {

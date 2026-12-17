@@ -2,13 +2,16 @@ package app.mardsoul.hexbintrain.presentation.screens.game
 
 import androidx.annotation.StringRes
 import androidx.compose.runtime.Stable
+import app.mardsoul.hexbintrain.domain.game.TaskType
 import app.mardsoul.hexbintrain.domain.game.ValueType
+import app.mardsoul.hexbintrain.domain.model.GameLevel
+import app.mardsoul.hexbintrain.presentation.utils.getNameRes
 
 @Stable
 data class TaskUiState(
-    @StringRes val description: Int,
-    val task: String,
-    val keyboardType: ValueType
+    @StringRes val description: Int = TaskType.BIN_TO_HEX.getDescRes(),
+    val task: String = "0000 0000",
+    val keyboardType: ValueType = ValueType.HEX
 )
 
 @Stable
@@ -39,9 +42,9 @@ data class UserInputUiState(
 
 @Stable
 data class LevelProgressUiState(
-    @StringRes val levelName: Int,
-    val curScore: Int,
-    val scoreNextLevel: Int,
+    @StringRes val levelName: Int = GameLevel.LEVEL_1.getNameRes(),
+    val curScore: Int = 0,
+    val scoreNextLevel: Int = 1000,
 ) {
     val progress: Float
         get() = (curScore / scoreNextLevel.toFloat()).coerceAtMost(1f)
