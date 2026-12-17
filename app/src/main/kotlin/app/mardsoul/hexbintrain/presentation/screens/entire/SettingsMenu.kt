@@ -32,15 +32,14 @@ import app.mardsoul.hexbintrain.presentation.theme.appDimensions
 @Composable
 fun SettingsMenu(
     navigateToAbout: () -> Unit,
+    openInfo: () -> Unit,
     isDarkTheme: Boolean,
     switchTheme: () -> Unit,
     modifier: Modifier = Modifier
 ) {
     var expanded by remember { mutableStateOf(false) }
 
-    Box(
-        modifier = modifier
-    ) {
+    Box(modifier) {
         IconButton(
             onClick = { expanded = !expanded },
             colors = IconButtonColors(
@@ -65,6 +64,22 @@ fun SettingsMenu(
             onDismissRequest = { expanded = false },
         ) {
             ThemeSwitcher(isDarkTheme, switchTheme)
+
+            val itemPadding = PaddingValues(horizontal = appDimensions.dp_12)
+            DropdownMenuItem(
+                text = {
+                    Text(
+                        text = stringResource(R.string.menu_info),
+                        style = MaterialTheme.typography.bodyLarge
+                    )
+                },
+                onClick = {
+                    openInfo()
+                    expanded = false
+                },
+                contentPadding = itemPadding
+            )
+
             DropdownMenuItem(
                 text = {
                     Text(
@@ -76,7 +91,7 @@ fun SettingsMenu(
                     navigateToAbout()
                     expanded = false
                 },
-                contentPadding = PaddingValues(horizontal = appDimensions.dp_12)
+                contentPadding = itemPadding
             )
         }
     }

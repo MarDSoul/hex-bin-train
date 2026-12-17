@@ -10,6 +10,9 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
@@ -18,6 +21,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import app.mardsoul.hexbintrain.R
 import app.mardsoul.hexbintrain.navigation.Navigator
 import app.mardsoul.hexbintrain.presentation.screens.entire.components.GameEntireCard
+import app.mardsoul.hexbintrain.presentation.screens.entire.components.InfoDialog
 import app.mardsoul.hexbintrain.presentation.screens.entire.components.LevelEntireCard
 import app.mardsoul.hexbintrain.presentation.screens.entire.components.StatEntireCard
 import app.mardsoul.hexbintrain.presentation.screens.entire.components.UnscoredEntireCard
@@ -32,6 +36,7 @@ fun EntireScreen(
     viewModel: EntireViewModel = hiltViewModel(),
 ) {
     val entireUiState by viewModel.entireUiState.collectAsStateWithLifecycle()
+    var isShowInfo by remember { mutableStateOf(false) }
 
     Column(
         modifier = modifier,
@@ -50,10 +55,13 @@ fun EntireScreen(
             )
             SettingsMenu(
                 navigateToAbout = { navigator.navigateToAbout() },
+                openInfo = { isShowInfo = true },
                 isDarkTheme = isDarkTheme,
                 switchTheme = { viewModel.switchTheme() }
             )
         }
+
+        if (isShowInfo) InfoDialog(onDismiss = { isShowInfo = false })
 
         if (isLandscape) {
             Row(
