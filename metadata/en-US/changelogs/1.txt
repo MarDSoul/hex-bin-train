@@ -1,0 +1,8 @@
+Initial MVP release.
+
+Features:
+- Binary and hexadecimal conversion exercises
+- Custom BIN and HEX keyboards
+- Warm-up mode (1-nibble BIN/HEX exercises)
+- Light and dark themes
+- Portrait and landscape layouts
