@@ -16,6 +16,10 @@ class EntireViewModel @Inject constructor(
     private val entireUseCase: EntireUseCase
 ) : ViewModel() {
 
+    init {
+        viewModelScope.launch { entireUseCase.rolloverStat() }
+    }
+
     val entireUiState = combine(
         entireUseCase.levelProgress,
         entireUseCase.stat

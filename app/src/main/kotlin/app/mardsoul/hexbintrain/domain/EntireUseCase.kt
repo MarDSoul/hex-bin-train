@@ -4,6 +4,7 @@ import app.mardsoul.hexbintrain.domain.progress.GameProgressRepo
 import app.mardsoul.hexbintrain.domain.progress.LevelProgress
 import app.mardsoul.hexbintrain.domain.progress.LevelProgressProvider
 import app.mardsoul.hexbintrain.domain.settings.ThemeRepo
+import app.mardsoul.hexbintrain.domain.statistic.DailyStatManager
 import app.mardsoul.hexbintrain.domain.statistic.StatRepo
 import app.mardsoul.hexbintrain.domain.utils.getCurLocalDate
 import dagger.hilt.android.scopes.ViewModelScoped
@@ -16,6 +17,7 @@ import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.map
 import kotlinx.datetime.LocalDate
 import javax.inject.Inject
+import javax.inject.Provider
 
 @ViewModelScoped
 class EntireUseCase @Inject constructor(
@@ -23,8 +25,13 @@ class EntireUseCase @Inject constructor(
     private val gameProgressRepo: GameProgressRepo,
     private val statRepo: StatRepo,
     private val themeRepo: ThemeRepo,
+    private val dailyStatManager: Provider<DailyStatManager>
 ) {
     val levelProgress: StateFlow<LevelProgress> = levelProgressProvider.progress
+
+    suspend fun rolloverStat() {
+        dailyStatManager.get().rolloverIfNeeded()
+    }
 
     @OptIn(ExperimentalCoroutinesApi::class)
     private val statRoomFlow = levelProgress

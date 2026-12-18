@@ -9,14 +9,11 @@ import app.mardsoul.hexbintrain.domain.model.GameLevel
 import app.mardsoul.hexbintrain.domain.progress.GameProgressRepo
 import app.mardsoul.hexbintrain.domain.progress.LevelProgress
 import app.mardsoul.hexbintrain.domain.progress.LevelProgressProvider
-import app.mardsoul.hexbintrain.domain.statistic.DailyStat
-import app.mardsoul.hexbintrain.domain.statistic.StatRepo
-import app.mardsoul.hexbintrain.domain.utils.getCurLocalDate
+import app.mardsoul.hexbintrain.domain.statistic.DailyStatManager
 import dagger.hilt.android.scopes.ViewModelScoped
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
-import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import javax.inject.Inject
@@ -25,10 +22,10 @@ import javax.inject.Inject
 class GameUseCase @Inject constructor(
     levelProgressProvider: LevelProgressProvider,
     private val gameProgressRepo: GameProgressRepo,
-    private val statRepo: StatRepo,
     private val taskGeneratorFactory: TaskGeneratorFactory,
     private val answerChecker: AnswerChecker,
-    private val gameTimer: GameTimer
+    private val gameTimer: GameTimer,
+    private val dailyStatManager: DailyStatManager
 ) {
     private var taskGenerator: TaskGenerator
     val levelProgress: StateFlow<LevelProgress> = levelProgressProvider.progress
@@ -67,23 +64,8 @@ class GameUseCase @Inject constructor(
 
     private val scoreMutex = Mutex()
     private suspend fun addScore(score: Int) = scoreMutex.withLock {
-        val dailyScore = gameProgressRepo.dailyScore.first()
-        val isDateDiff = getCurLocalDate() != dailyScore.date
-        if (isDateDiff) {
-            val dailyStat = dailyScore.scoreByLevel
-                .mapValues { (_, value) ->
-                    DailyStat(
-                        date = dailyScore.date,
-                        attempts = value.attempts,
-                        score = value.score
-                    )
-                }
-            statRepo.saveStat(dailyStat)
-            gameProgressRepo.clearDailyStat()
-            gameProgressRepo.addScore(score)
-        } else {
-            gameProgressRepo.addScore(score)
-        }
+        dailyStatManager.rolloverIfNeeded()
+        gameProgressRepo.addScore(score)
     }
 
     @Suppress("Unused") //TODO: update in 0.3.0 with more levels
