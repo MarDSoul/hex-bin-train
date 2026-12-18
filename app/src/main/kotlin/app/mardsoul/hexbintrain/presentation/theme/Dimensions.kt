@@ -21,5 +21,6 @@ data class AppDimensions(
     val dp_48: Dp = 48.dp,
     val dp_52: Dp = 52.dp,
     val dp_64: Dp = 64.dp,
+    val dp_240: Dp = 240.dp,
     val dp_320: Dp = 320.dp,
 )

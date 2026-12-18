@@ -7,7 +7,7 @@
     <string name="title_stat">Statistic</string>
     <string name="btn_start">Start</string>
     <string name="txt_score">Score: %d</string>
-    <string name="txt_score_next_level">Score to next Level: %d</string>
+    <string name="txt_score_next">Score to next: %d</string>
     <string name="txt_seconds_on_task">Seconds on task: %d</string>
     <string name="btn_statistic">Statistic</string>
     <string name="menu_dark_theme">Dark theme</string>

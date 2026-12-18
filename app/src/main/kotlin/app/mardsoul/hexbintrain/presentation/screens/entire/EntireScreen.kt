@@ -75,19 +75,19 @@ fun EntireScreen(
         if (isLandscape) {
             Row(
                 modifier = Modifier.fillMaxSize(),
-                horizontalArrangement = Arrangement.spacedBy(appDimensions.dp_12)
+                horizontalArrangement = Arrangement.spacedBy(appDimensions.dp_8)
             ) {
                 GameEntireCard(
                     gameCard = entireUiState.gameCard,
                     navigateToLevel = { navigator.navigateToLevel() },
                     modifier = Modifier
-                        .weight(3f)
+                        .weight(4f)
                         .fillMaxHeight()
                 )
 
                 Column(
                     modifier = Modifier
-                        .weight(3f)
+                        .weight(2f)
                         .fillMaxHeight(),
                     verticalArrangement = Arrangement.spacedBy(appDimensions.dp_8)
                 ) {
@@ -107,28 +107,28 @@ fun EntireScreen(
                     statCard = entireUiState.statCard,
                     navigateToStat = { navigator.navigateToStat() },
                     modifier = Modifier
-                        .weight(3f)
+                        .weight(4f)
                         .fillMaxHeight()
                 )
             }
         } else {
             Column(
                 modifier = Modifier.fillMaxSize(),
-                verticalArrangement = Arrangement.spacedBy(appDimensions.dp_12)
+                verticalArrangement = Arrangement.spacedBy(appDimensions.dp_8)
             ) {
                 GameEntireCard(
                     gameCard = entireUiState.gameCard,
                     navigateToLevel = { navigator.navigateToLevel() },
                     modifier = Modifier
-                        .weight(3f)
+                        .weight(4f)
                         .fillMaxWidth()
                 )
 
                 Row(
                     modifier = Modifier
-                        .weight(3f)
+                        .weight(2f)
                         .fillMaxWidth(),
-                    horizontalArrangement = Arrangement.spacedBy(appDimensions.dp_12)
+                    horizontalArrangement = Arrangement.spacedBy(appDimensions.dp_8)
                 ) {
                     LevelEntireCard(
                         modifier = Modifier
@@ -146,7 +146,7 @@ fun EntireScreen(
                     statCard = entireUiState.statCard,
                     navigateToStat = { navigator.navigateToStat() },
                     modifier = Modifier
-                        .weight(3f)
+                        .weight(4f)
                         .fillMaxWidth()
                 )
             }

@@ -16,6 +16,7 @@ import androidx.compose.ui.text.style.TextAlign
 import app.mardsoul.hexbintrain.R
 import app.mardsoul.hexbintrain.presentation.screens.entire.EntireUiState
 import app.mardsoul.hexbintrain.presentation.theme.appDimensions
+import app.mardsoul.hexbintrain.presentation.theme.isLandscape
 
 @Composable
 fun GameEntireCard(
@@ -58,7 +59,7 @@ fun GameEntireCard(
                         )
                         Text(
                             text = stringResource(
-                                R.string.txt_score_next_level,
+                                R.string.txt_score_next,
                                 gameCard.scoreNextLevel
                             ),
                             color = MaterialTheme.colorScheme.onBackground,
@@ -78,7 +79,7 @@ fun GameEntireCard(
             }
             Button(
                 onClick = navigateToLevel,
-                modifier = Modifier.fillMaxWidth(0.4f),
+                modifier = Modifier.fillMaxWidth(if (isLandscape) 0.8f else 0.4f),
                 shape = MaterialTheme.shapes.small
             ) { Text(stringResource(R.string.btn_start)) }
         }

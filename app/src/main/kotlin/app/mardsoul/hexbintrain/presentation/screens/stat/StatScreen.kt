@@ -79,9 +79,7 @@ fun StatScreen(
                 }
             }
         } else {
-            LazyColumn(
-                modifier = modifier
-            ) {
+            LazyColumn(modifier = modifier) {
                 items(
                     items = entries,
                     key = { it.key.levelName }
@@ -89,7 +87,7 @@ fun StatScreen(
                     Column(
                         modifier = Modifier
                             .fillMaxWidth()
-                            .height(appDimensions.dp_320),
+                            .height(appDimensions.dp_240),
                         verticalArrangement = Arrangement.spacedBy(appDimensions.dp_8),
                         horizontalAlignment = Alignment.CenterHorizontally
                     ) {

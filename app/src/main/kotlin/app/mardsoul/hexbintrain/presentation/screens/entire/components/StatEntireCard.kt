@@ -27,6 +27,7 @@ import app.mardsoul.hexbintrain.presentation.components.drawAxisYText
 import app.mardsoul.hexbintrain.presentation.components.drawGraph
 import app.mardsoul.hexbintrain.presentation.screens.entire.EntireUiState
 import app.mardsoul.hexbintrain.presentation.theme.appDimensions
+import app.mardsoul.hexbintrain.presentation.theme.isLandscape
 import kotlinx.datetime.LocalDate
 
 @Composable
@@ -60,7 +61,7 @@ fun StatEntireCard(
 
             Button(
                 onClick = navigateToStat,
-                modifier = Modifier.fillMaxWidth(0.4f),
+                modifier = Modifier.fillMaxWidth(if (isLandscape) 0.8f else 0.4f),
                 shape = MaterialTheme.shapes.small
             ) {
                 Text(stringResource(R.string.btn_statistic))
