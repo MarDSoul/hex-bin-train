@@ -12,7 +12,7 @@ class DailyStatManager @Inject constructor(
     suspend fun rolloverIfNeeded() {
         val dailyScore = gameProgressRepo.dailyScore.first()
 
-        if (getCurLocalDate() == dailyScore) return
+        if (getCurLocalDate() == dailyScore.date) return
 
         val dailyStat = dailyScore.scoreByLevel
             .mapValues { (_, value) ->
