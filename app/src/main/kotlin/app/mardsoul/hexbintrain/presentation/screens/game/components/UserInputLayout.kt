@@ -5,8 +5,9 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.layout.Layout
 import androidx.compose.ui.layout.Placeable
 import androidx.compose.ui.unit.Constraints
-import app.mardsoul.hexbintrain.domain.ValueType
+import app.mardsoul.hexbintrain.domain.game.ValueType
 
+@Suppress("SpellCheckingInspection", "ReplaceWithOperatorAssignment")
 @Composable
 fun UserInputLayout(
     answerType: ValueType,
@@ -60,6 +61,7 @@ fun UserInputLayout(
 
 private class Cursor(var x: Int, var y: Int)
 
+@Suppress("ReplaceWithOperatorAssignment")
 context(placementScope: Placeable.PlacementScope)
 private fun placeGroup(itemList: List<Placeable>, gapItems: Int, cursor: Cursor) {
     with(placementScope) {

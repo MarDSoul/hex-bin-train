@@ -1,9 +1,15 @@
 package app.mardsoul.hexbintrain.presentation.theme
 
+import android.annotation.SuppressLint
 import android.app.Activity
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.runtime.*
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.SideEffect
+import androidx.compose.runtime.compositionLocalOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalView
@@ -34,6 +40,7 @@ val isDarkTheme
     @Composable
     get() = LocalIsDarkTheme.current
 
+@SuppressLint("ConfigurationScreenWidthHeight")
 @Composable
 fun AppTheme(
     darkTheme: Boolean = isSystemInDarkTheme(),

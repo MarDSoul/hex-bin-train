@@ -13,6 +13,13 @@ import javax.inject.Singleton
 @Module
 @InstallIn(SingletonComponent::class)
 object ScopeModule {
+    @AppMainScope
+    @Provides
+    @Singleton
+    fun provideAppMainScope(@MainDispatcher dispatcher: CoroutineDispatcher): CoroutineScope {
+        return CoroutineScope(SupervisorJob() + dispatcher)
+    }
+
     @AppIoScope
     @Provides
     @Singleton
@@ -20,6 +27,10 @@ object ScopeModule {
         return CoroutineScope(SupervisorJob() + dispatcher)
     }
 }
+
+@Retention(AnnotationRetention.RUNTIME)
+@Qualifier
+annotation class AppMainScope
 
 @Retention(AnnotationRetention.RUNTIME)
 @Qualifier

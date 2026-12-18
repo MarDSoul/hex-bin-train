@@ -1,0 +1,10 @@
+package app.mardsoul.hexbintrain.presentation.utils
+
+import app.mardsoul.hexbintrain.R
+import app.mardsoul.hexbintrain.domain.model.GameLevel
+
+fun GameLevel.getNameRes(): Int {
+    return when (this) {
+        GameLevel.LEVEL_1 -> R.string.ln_level_1
+    }
+}

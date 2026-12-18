@@ -1,6 +1,11 @@
 package app.mardsoul.hexbintrain.presentation.screens.about
 
-import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.VerticalDivider
@@ -23,9 +28,7 @@ fun AboutScreen(
 
     if (isLandscape) {
         Column(
-            modifier = modifier
-                .fillMaxSize()
-                .padding(appDimensions.dp_12),
+            modifier = modifier,
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
 
@@ -70,9 +73,7 @@ fun AboutScreen(
         }
     } else {
         Column(
-            modifier = modifier
-                .fillMaxSize()
-                .padding(appDimensions.dp_12),
+            modifier = modifier,
             verticalArrangement = Arrangement.spacedBy(appDimensions.dp_12),
             horizontalAlignment = Alignment.CenterHorizontally
         ) {

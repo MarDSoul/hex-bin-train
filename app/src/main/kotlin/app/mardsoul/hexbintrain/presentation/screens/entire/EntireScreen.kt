@@ -1,42 +1,47 @@
 package app.mardsoul.hexbintrain.presentation.screens.entire
 
-import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
+import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import app.mardsoul.hexbintrain.R
-import app.mardsoul.hexbintrain.domain.settings.ThemeRepository
 import app.mardsoul.hexbintrain.navigation.Navigator
+import app.mardsoul.hexbintrain.presentation.screens.entire.components.ClearDataDialog
 import app.mardsoul.hexbintrain.presentation.screens.entire.components.GameEntireCard
+import app.mardsoul.hexbintrain.presentation.screens.entire.components.InfoDialog
 import app.mardsoul.hexbintrain.presentation.screens.entire.components.LevelEntireCard
+import app.mardsoul.hexbintrain.presentation.screens.entire.components.SpecialEntireCard
 import app.mardsoul.hexbintrain.presentation.screens.entire.components.StatEntireCard
-import app.mardsoul.hexbintrain.presentation.screens.entire.components.UnscoredEntireCard
 import app.mardsoul.hexbintrain.presentation.theme.appDimensions
 import app.mardsoul.hexbintrain.presentation.theme.isDarkTheme
 import app.mardsoul.hexbintrain.presentation.theme.isLandscape
-import kotlinx.coroutines.launch
 
 @Composable
 fun EntireScreen(
     navigator: Navigator,
-    themeRepository: ThemeRepository,
     modifier: Modifier = Modifier,
+    viewModel: EntireViewModel = hiltViewModel(),
 ) {
-    //TODO("replace mock with EntireViewModel when level functionality is implemented")
-    val scope = rememberCoroutineScope()
+    val entireUiState by viewModel.entireUiState.collectAsStateWithLifecycle()
+    var isShowInfo by remember { mutableStateOf(false) }
+    var isShowClearData by remember { mutableStateOf(false) }
 
     Column(
-        modifier = modifier
-            .fillMaxSize()
-            .padding(
-                start = appDimensions.dp_12,
-                end = appDimensions.dp_12,
-                bottom = appDimensions.dp_12
-            ),
+        modifier = modifier,
         verticalArrangement = Arrangement.spacedBy(appDimensions.dp_12),
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
@@ -52,30 +57,37 @@ fun EntireScreen(
             )
             SettingsMenu(
                 navigateToAbout = { navigator.navigateToAbout() },
+                openInfoDialog = { isShowInfo = true },
+                openClearDialog = { isShowClearData = true },
                 isDarkTheme = isDarkTheme,
-                switchTheme = {
-                    scope.launch {
-                        themeRepository.switchTheme()
-                    }
-                }
+                switchTheme = { viewModel.switchTheme() }
+            )
+        }
+
+        if (isShowInfo) InfoDialog(onDismiss = { isShowInfo = false })
+        if (isShowClearData) {
+            ClearDataDialog(
+                onDismiss = { isShowClearData = false },
+                onConfirm = { viewModel.clearData() }
             )
         }
 
         if (isLandscape) {
             Row(
                 modifier = Modifier.fillMaxSize(),
-                horizontalArrangement = Arrangement.spacedBy(appDimensions.dp_12)
+                horizontalArrangement = Arrangement.spacedBy(appDimensions.dp_8)
             ) {
                 GameEntireCard(
-                    navigator = navigator,
+                    gameCard = entireUiState.gameCard,
+                    navigateToLevel = { navigator.navigateToLevel() },
                     modifier = Modifier
-                        .weight(3f)
+                        .weight(4f)
                         .fillMaxHeight()
                 )
 
                 Column(
                     modifier = Modifier
-                        .weight(3f)
+                        .weight(2f)
                         .fillMaxHeight(),
                     verticalArrangement = Arrangement.spacedBy(appDimensions.dp_8)
                 ) {
@@ -84,8 +96,7 @@ fun EntireScreen(
                             .weight(1f)
                             .fillMaxWidth()
                     )
-                    UnscoredEntireCard(
-                        navigator = navigator,
+                    SpecialEntireCard(
                         modifier = Modifier
                             .weight(1f)
                             .fillMaxWidth()
@@ -93,36 +104,38 @@ fun EntireScreen(
                 }
 
                 StatEntireCard(
+                    statCard = entireUiState.statCard,
+                    navigateToStat = { navigator.navigateToStat() },
                     modifier = Modifier
-                        .weight(3f)
+                        .weight(4f)
                         .fillMaxHeight()
                 )
             }
         } else {
             Column(
                 modifier = Modifier.fillMaxSize(),
-                verticalArrangement = Arrangement.spacedBy(appDimensions.dp_12)
+                verticalArrangement = Arrangement.spacedBy(appDimensions.dp_8)
             ) {
                 GameEntireCard(
-                    navigator = navigator,
+                    gameCard = entireUiState.gameCard,
+                    navigateToLevel = { navigator.navigateToLevel() },
                     modifier = Modifier
-                        .weight(3f)
+                        .weight(4f)
                         .fillMaxWidth()
                 )
 
                 Row(
                     modifier = Modifier
-                        .weight(3f)
+                        .weight(2f)
                         .fillMaxWidth(),
-                    horizontalArrangement = Arrangement.spacedBy(appDimensions.dp_12)
+                    horizontalArrangement = Arrangement.spacedBy(appDimensions.dp_8)
                 ) {
                     LevelEntireCard(
                         modifier = Modifier
                             .weight(1f)
                             .fillMaxHeight()
                     )
-                    UnscoredEntireCard(
-                        navigator = navigator,
+                    SpecialEntireCard(
                         modifier = Modifier
                             .weight(1f)
                             .fillMaxHeight()
@@ -130,8 +143,10 @@ fun EntireScreen(
                 }
 
                 StatEntireCard(
+                    statCard = entireUiState.statCard,
+                    navigateToStat = { navigator.navigateToStat() },
                     modifier = Modifier
-                        .weight(3f)
+                        .weight(4f)
                         .fillMaxWidth()
                 )
             }

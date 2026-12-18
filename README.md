@@ -6,10 +6,10 @@ A lightweight, open-source app for training your intuition with binary and hexad
 <table>
   <tr>
     <td align="center">
-      <img width="270" src="https://github.com/user-attachments/assets/62833780-ad0e-46d2-bfa8-d4c9fd6d4800" alt="Light theme" />
+      <img width="270" src="https://github.com/MarDSoul/hex-bin-train/blob/master/metadata/en-US/images/phoneScreenshots/1.png" alt="Light theme" />
     </td>
     <td align="center">
-      <img width="585" src="https://github.com/user-attachments/assets/ba83d573-e179-4162-8f99-c1f0f0482691" alt="Dark theme landscape" />
+      <img width="585" src="https://github.com/MarDSoul/hex-bin-train/blob/master/metadata/en-US/images/phoneScreenshots/2.png" alt="Dark theme landscape" />
     </td>
   </tr>
 </table>
