@@ -14,7 +14,6 @@ import androidx.navigation3.ui.NavDisplay
 import app.mardsoul.hexbintrain.presentation.screens.about.AboutScreen
 import app.mardsoul.hexbintrain.presentation.screens.entire.EntireScreen
 import app.mardsoul.hexbintrain.presentation.screens.game.level.LevelScreen
-import app.mardsoul.hexbintrain.presentation.screens.game.warmup.WarmUpScreen
 import app.mardsoul.hexbintrain.presentation.screens.stat.StatScreen
 import app.mardsoul.hexbintrain.presentation.theme.appDimensions
 
@@ -43,7 +42,6 @@ fun AppNavHost(
         backStack = backStack,
         entryProvider = entryProvider {
             entry<EntireRoute> { EntireScreen(navigator, screenModifier) }
-            entry<WarmUpRoute> { WarmUpScreen() }
             entry<LevelRoute> { LevelScreen() }
             entry<AboutRoute> { AboutScreen(screenModifier) }
             entry<StatRoute> { StatScreen(screenModifier) }

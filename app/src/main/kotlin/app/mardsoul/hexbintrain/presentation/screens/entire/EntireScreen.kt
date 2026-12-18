@@ -24,8 +24,8 @@ import app.mardsoul.hexbintrain.presentation.screens.entire.components.ClearData
 import app.mardsoul.hexbintrain.presentation.screens.entire.components.GameEntireCard
 import app.mardsoul.hexbintrain.presentation.screens.entire.components.InfoDialog
 import app.mardsoul.hexbintrain.presentation.screens.entire.components.LevelEntireCard
+import app.mardsoul.hexbintrain.presentation.screens.entire.components.SpecialEntireCard
 import app.mardsoul.hexbintrain.presentation.screens.entire.components.StatEntireCard
-import app.mardsoul.hexbintrain.presentation.screens.entire.components.UnscoredEntireCard
 import app.mardsoul.hexbintrain.presentation.theme.appDimensions
 import app.mardsoul.hexbintrain.presentation.theme.isDarkTheme
 import app.mardsoul.hexbintrain.presentation.theme.isLandscape
@@ -96,8 +96,7 @@ fun EntireScreen(
                             .weight(1f)
                             .fillMaxWidth()
                     )
-                    UnscoredEntireCard(
-                        navigator = navigator,
+                    SpecialEntireCard(
                         modifier = Modifier
                             .weight(1f)
                             .fillMaxWidth()
@@ -136,8 +135,7 @@ fun EntireScreen(
                             .weight(1f)
                             .fillMaxHeight()
                     )
-                    UnscoredEntireCard(
-                        navigator = navigator,
+                    SpecialEntireCard(
                         modifier = Modifier
                             .weight(1f)
                             .fillMaxHeight()

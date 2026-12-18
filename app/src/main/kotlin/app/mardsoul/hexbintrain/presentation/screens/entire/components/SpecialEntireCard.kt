@@ -3,22 +3,19 @@ package app.mardsoul.hexbintrain.presentation.screens.entire.components
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.style.TextAlign
 import app.mardsoul.hexbintrain.R
-import app.mardsoul.hexbintrain.navigation.Navigator
 
 @Composable
-fun UnscoredEntireCard(
-    navigator: Navigator,
+fun SpecialEntireCard(
     modifier: Modifier = Modifier
 ) {
     EntireCard(
-        titleResId = R.string.title_unscored,
+        titleResId = R.string.title_special,
         titleStyle = MaterialTheme.typography.titleMedium,
         modifier = modifier
     ) {
@@ -27,10 +24,11 @@ fun UnscoredEntireCard(
                 .fillMaxSize(),
             contentAlignment = Alignment.Center
         ) {
-            OutlinedButton(
-                onClick = { navigator.navigateToWarmUp() },
-                shape = MaterialTheme.shapes.small
-            ) { Text(stringResource(R.string.btn_warmup)) }
+            Text(
+                text = "Not realized yet.\nPlanned in 0.7.0",
+                textAlign = TextAlign.Center,
+                style = MaterialTheme.typography.bodyMedium
+            )
         }
     }
 }

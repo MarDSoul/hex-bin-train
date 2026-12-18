@@ -3,14 +3,13 @@
     <!--    entire screen-->
     <string name="title_game">Game mode</string>
     <string name="title_level">Choose level</string>
-    <string name="title_unscored">Unscored mode</string>
+    <string name="title_special">Special mode</string>
     <string name="title_stat">Statistic</string>
     <string name="btn_start">Start</string>
     <string name="txt_score">Score: %d</string>
     <string name="txt_score_next_level">Score to next Level: %d</string>
     <string name="txt_seconds_on_task">Seconds on task: %d</string>
     <string name="btn_statistic">Statistic</string>
-    <string name="btn_warmup">WarmUp</string>
     <string name="menu_dark_theme">Dark theme</string>
     <string name="menu_info">Info</string>
     <string name="menu_clear_data">Clear data</string>
