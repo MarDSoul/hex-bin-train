@@ -1,11 +1,12 @@
-Hex/Bin Train is a lightweight, open-source app for practicing binary and hexadecimal number conversions.
+The application is for training intuitive recognizing patterns of bitwise operations.
 
 Solve interactive exercises and improve your ability to recognize and work with binary and hexadecimal numbers.
 
 Features:
-
 - Interactive binary and hexadecimal conversion exercises
 - Dedicated BIN and HEX input keyboards
 - Immediate feedback on incorrect answers
+- Score system based on answer speed
+- Daily and historical statistics
 
 Licensed under the Apache License 2.0.

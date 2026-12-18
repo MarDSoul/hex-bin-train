@@ -1,0 +1,7 @@
+New:
+- Added score system
+- Added daily and historical statistics
+- Added statistics screen
+
+Improvements:
+- Improved game progression and overall gameplay experience
