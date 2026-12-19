@@ -9,7 +9,7 @@ Version system `<major>.<minor>.<fix>`:
 - [x] MVP with HEX/BIN level *v. 0.1.0*
     - Includes: base functionality with design of UI
     - Reasons: check the base workflow and usability of the app
-- [ ] apply score system for HEX/BIN *v. 0.2.0*
+- [x] apply score system for HEX/BIN *v. 0.2.0*
     - Includes: score system in general, database for tracking progress, graphs of visualization
     - Reasons: add elements of gamification
 - [ ] apply Logical operations *v. 0.3.0*
