@@ -24,10 +24,6 @@ import javax.inject.Inject
 class LevelViewModel @Inject constructor(
     private val gameUseCase: GameUseCase
 ) : ViewModel() {
-    //TODO: consider extracting common logic from
-    // WarmUpViewModel and LevelViewModel
-    // after implementing subscription to global Level state
-
     private val _eventChannel = Channel<UiEvent>()
     val eventChannel = _eventChannel.receiveAsFlow()
     private fun sendEvent(uiEvent: UiEvent) {

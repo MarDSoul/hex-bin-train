@@ -2,7 +2,6 @@ package app.mardsoul.hexbintrain.presentation.screens.game
 
 import app.mardsoul.hexbintrain.R
 import app.mardsoul.hexbintrain.domain.game.TaskType
-import app.mardsoul.hexbintrain.domain.model.GameLevel
 
 fun TaskType.getDescRes(): Int {
     return when (this) {

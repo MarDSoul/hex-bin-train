@@ -31,9 +31,7 @@ class MainActivity : ComponentActivity() {
             val isDarkTheme by themeRepo.isDarkTheme.collectAsStateWithLifecycle(null)
 
             isDarkTheme?.let {
-                AppTheme(
-                    darkTheme = it
-                ) {
+                AppTheme(darkTheme = it) {
                     AppNavHost(
                         modifier = Modifier
                             .fillMaxSize()
