@@ -5,7 +5,7 @@ enum class GameLevel(
     val scoreNextLevel: Int
 ) {
     LEVEL_1(
-        secondsOnTask = 10,
-        scoreNextLevel = 1000
+        secondsOnTask = 8,
+        scoreNextLevel = 1024
     )
 }
