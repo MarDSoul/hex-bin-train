@@ -44,7 +44,7 @@ data class UserInputUiState(
 data class LevelProgressUiState(
     @StringRes val levelName: Int = GameLevel.LEVEL_1.getNameRes(),
     val curScore: Int = 0,
-    val scoreNextLevel: Int = 1000,
+    val scoreNextLevel: Int = 1024,
 ) {
     val progress: Float
         get() = (curScore / scoreNextLevel.toFloat()).coerceAtMost(1f)

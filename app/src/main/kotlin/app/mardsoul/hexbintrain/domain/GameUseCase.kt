@@ -59,7 +59,7 @@ class GameUseCase @Inject constructor(
     private fun startNewTask() {
         val task = taskGenerator.generateTask()
         curTask.value = task
-        gameTimer.start(levelProgress.value.curLevel.secondsOnTask)
+        gameTimer.start(levelProgress.value.curLevel.gamePace.secondsOnTask)
     }
 
     private val scoreMutex = Mutex()

@@ -40,7 +40,7 @@ class EntireUseCase @Inject constructor(
             val curLevel = levelProgress.curLevel
             statRepo.statByLevel(curLevel).map { dailyStats ->
                 dailyStats.associate {
-                    it.date to curLevel.secondsOnTask - it.score / it.attempts.toFloat()
+                    it.date to curLevel.gamePace.secondsOnTask - it.score / it.attempts.toFloat()
                 }
             }
         }
@@ -56,7 +56,7 @@ class EntireUseCase @Inject constructor(
                 dailyScore.scoreByLevel[curLevel]?.let {
                     put(
                         getCurLocalDate(),
-                        curLevel.secondsOnTask - it.score / it.attempts.toFloat()
+                        curLevel.gamePace.secondsOnTask - it.score / it.attempts.toFloat()
                     )
                 }
             }

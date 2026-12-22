@@ -16,8 +16,8 @@ data class EntireUiState(
     data class GameCard(
         @StringRes val levelName: Int = GameLevel.LEVEL_1.getNameRes(),
         val curScore: Int = 0,
-        val scoreNextLevel: Int = 1000,
-        val secondsOnTask: Int = 10
+        val scoreNextLevel: Int = 1024,
+        val secondsOnTask: Int = 8
     ) {
         val progress: Float
             get() = curScore / scoreNextLevel.toFloat()
@@ -29,6 +29,6 @@ data class EntireUiState(
     @Stable
     data class StatCard(
         val stat: List<Pair<LocalDate, Float>> = emptyList(),
-        val secondsOnTask: Int = 10
+        val secondsOnTask: Int = 8
     )
 }

@@ -53,7 +53,7 @@ class LevelViewModel @Inject constructor(
                         LevelProgressUiState(
                             levelName = it.curLevel.getNameRes(),
                             curScore = it.curScore,
-                            scoreNextLevel = it.curLevel.scoreNextLevel
+                            scoreNextLevel = it.curLevel.gamePace.scoreNextLevel
                         )
                 }
         }

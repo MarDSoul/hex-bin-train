@@ -38,7 +38,7 @@ class StatViewModel @Inject constructor(statUseCase: StatUseCase) : ViewModel() 
     private fun GameLevel.toLevel(): StatUiState.Level {
         return StatUiState.Level(
             levelName = getNameRes(),
-            secondsOnTask = secondsOnTask
+            secondsOnTask = gamePace.secondsOnTask
         )
     }
 
