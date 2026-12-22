@@ -5,6 +5,18 @@
 The application needs for training intuitive recognizing patterns of bitwise operations. It's for
 mobile workflow for training in free time.
 
+## Philosophy
+
+Hex/Bin Train is designed to help users develop an intuitive understanding of binary and hexadecimal representations, bitwise operations, shifts, and byte ordering through repetitive practice.
+
+The goal is not to maximize user engagement or keep users coming back. The goal is to develop a skill.
+
+The application provides structured exercises, progressively increasing complexity, and performance statistics that allow users to monitor their improvement.
+
+There are no streaks, artificial retention mechanics, or incentives to practice indefinitely. Once a user has developed sufficient proficiency, the application has fulfilled its purpose.
+
+**The goal is not to keep users training. The goal is to make training unnecessary.**
+
 ## Levels system
 
 ### Special mode
