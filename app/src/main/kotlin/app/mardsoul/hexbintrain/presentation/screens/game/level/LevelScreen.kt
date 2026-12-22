@@ -49,6 +49,10 @@ fun LevelScreen(
                 UiEvent.CORRECT_ANSWER -> {
                     Toast.makeText(context, R.string.msg_correct_answer, Toast.LENGTH_SHORT).show()
                 }
+
+                UiEvent.LAST_LEVEL -> {
+                    Toast.makeText(context, R.string.msg_last_level, Toast.LENGTH_SHORT).show()
+                }
             }
         }
     }
@@ -69,14 +73,7 @@ fun LevelScreen(
                 horizontalAlignment = Alignment.CenterHorizontally
             ) {
                 NextLevelButton(
-                    onClick = {
-                        //TODO: change in 0.3.0 with other levels
-                        Toast.makeText(
-                            context,
-                            "Not realized yet\nPlanned in 0.3.0",
-                            Toast.LENGTH_SHORT
-                        ).show()
-                    },
+                    onClick = { viewModel.goToNextLevel() },
                     isEnabled = progressUiState.isLevelAvailable
                 )
 
@@ -186,13 +183,7 @@ fun LevelScreen(
                 }
 
                 NextLevelButton(
-                    onClick = {
-                        Toast.makeText(
-                            context,
-                            "Not realized yet\nPlanned in 0.3.0",
-                            Toast.LENGTH_SHORT
-                        ).show()
-                    },
+                    onClick = { viewModel.goToNextLevel() },
                     isEnabled = progressUiState.isLevelAvailable
                 )
             }

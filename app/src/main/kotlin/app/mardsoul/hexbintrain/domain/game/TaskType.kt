@@ -1,6 +1,12 @@
 package app.mardsoul.hexbintrain.domain.game
 
-enum class TaskType {
-    BIN_TO_HEX,
-    HEX_TO_BIN
+sealed interface TaskType {
+    enum class Conversion : TaskType {
+        BIN_TO_HEX,
+        HEX_TO_BIN
+    }
+
+    enum class LogicalOp : TaskType {
+        NOT, AND, OR, XOR
+    }
 }

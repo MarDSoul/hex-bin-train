@@ -6,23 +6,27 @@ import app.mardsoul.hexbintrain.domain.game.ValueType
 import kotlin.uuid.Uuid
 
 class Level1TaskGenerator : TaskGenerator() {
+    private val taskTypes: List<TaskType.Conversion> = TaskType.Conversion.entries
 
     override fun generateTask(): Task {
         val value = random.nextBits(8)
-        val bin = value.toString(radix = 2)
-            .padStart(8, '0')
-        val binEx = bin
-            .chunked(4)
-            .joinToString(" ")
-        val hex = value.toString(radix = 16)
-            .padStart(2, '0')
-            .uppercase()
-        val taskType = TaskType.entries.random(random)
+
+        val taskType = taskTypes.random(random)
         val (expression, answer, answerType) =
             when (taskType) {
-                TaskType.BIN_TO_HEX -> Triple(binEx, hex, ValueType.HEX)
-                TaskType.HEX_TO_BIN -> Triple(hex, bin, ValueType.BIN)
+                TaskType.Conversion.BIN_TO_HEX -> Triple(
+                    value.toBinByNibblesStr(),
+                    value.toHexStr(),
+                    ValueType.HEX
+                )
+
+                TaskType.Conversion.HEX_TO_BIN -> Triple(
+                    value.toHexStr(),
+                    value.toBinStr(),
+                    ValueType.BIN
+                )
             }
+
         return Task(
             id = Uuid.random(),
             taskType = taskType,

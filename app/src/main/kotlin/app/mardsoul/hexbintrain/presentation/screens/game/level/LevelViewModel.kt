@@ -104,4 +104,11 @@ class LevelViewModel @Inject constructor(
             gameUseCase.skipTask()
         }
     }
+
+    fun goToNextLevel() {
+        viewModelScope.launch {
+            val isSuccess = gameUseCase.goToNextLevel()
+            if (!isSuccess) sendEvent(UiEvent.LAST_LEVEL) //TODO: change availability of action on the UI layer
+        }
+    }
 }

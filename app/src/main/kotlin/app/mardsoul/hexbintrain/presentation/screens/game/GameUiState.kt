@@ -9,7 +9,7 @@ import app.mardsoul.hexbintrain.presentation.utils.getNameRes
 
 @Stable
 data class TaskUiState(
-    @StringRes val description: Int = TaskType.BIN_TO_HEX.getDescRes(),
+    @StringRes val description: Int = TaskType.Conversion.BIN_TO_HEX.getDescRes(),
     val task: String = "0000 0000",
     val keyboardType: ValueType = ValueType.HEX
 )

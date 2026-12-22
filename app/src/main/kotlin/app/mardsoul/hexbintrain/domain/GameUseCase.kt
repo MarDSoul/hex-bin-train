@@ -68,13 +68,14 @@ class GameUseCase @Inject constructor(
         gameProgressRepo.addScore(score)
     }
 
-    @Suppress("Unused") //TODO: update in 0.3.0 with more levels
-    suspend fun goToNextLevel() {
-        val curIndex = GameLevel.entries.indexOf(levelProgress.value.curLevel)
-        val nextLevel = GameLevel.entries[curIndex + 1] //TODO: exclude IOOBE
+    suspend fun goToNextLevel(): Boolean {
+        val levels = GameLevel.entries
+        val curIndex = levels.indexOf(levelProgress.value.curLevel)
+        val nextLevel = levels.getOrNull(curIndex + 1) ?: return false
         gameProgressRepo.setLevel(nextLevel)
         taskGenerator = taskGeneratorFactory.create(nextLevel)
         startNewTask()
+        return true
     }
 
     companion object {
