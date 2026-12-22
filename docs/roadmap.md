@@ -13,16 +13,16 @@ Version system `<major>.<minor>.<fix>`:
     - Includes: score system in general, database for tracking progress, graphs of visualization
     - Reasons: add elements of gamification
 - [ ] apply Logical operations *v. 0.3.0*
-    - Includes: Level 2 functionality integrated with the existing score system
+    - Includes: Level 2-4 functionality integrated with the existing score system
     - Reasons: expand the core training functionality
 - [ ] apply Shifts *v. 0.4.0*
-    - Includes: Level 3 functionality integrated with the existing score system
+    - Includes: Level 5-7 functionality integrated with the existing score system
     - Reasons: introduce bit shifting operations
 - [ ] apply Endianess *v. 0.5.0*
-    - Includes: Level 4 functionality integrated with the existing score system
+    - Includes: Level 8 functionality integrated with the existing score system
     - Reasons: introduce byte order recognition
 - [ ] apply Shift + Endianess *v. 0.6.0*
-    - Includes: Level 5 functionality integrated with the existing score system
+    - Includes: Level 9-11 functionality integrated with the existing score system
     - Reasons: combine previously introduced concepts into more complex tasks
 - [ ] apply ASCII mode *v. 0.7.0*
     - Includes: character recognition, nonprintable characters

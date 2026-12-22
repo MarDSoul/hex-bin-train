@@ -14,30 +14,21 @@ mobile workflow for training in free time.
     - words (?)
 - Blitz (available after all levels will be unlocked) (?)
 
-### Scored
+### Scored Levels
 
-1. HEX/BIN 2 nibbles
-2. Logical operations
-    1. 2 nibbles BIN
-        1. AND
-        2. OR
-        3. XOR
-    2. 2 nibbles HEX
-        1. NOT
-        2. AND
-        3. OR
-        4. XOR
-    3. 2 nibbles BIN/HEX for all operations (randomly)
-3. Shifts
-    1. BIN LSH/RSH
-    2. HEX LSH/RSH
-    3. HEX/BIN LSH/RSH (randomly)
-4. Endianess
-    1. Little/Big Endian
-5. Shift + Endianess
-    1. Big Endian LSH/RSH
-    2. Little Endian LSH/RSH
-    3. Little/Big Endian LSH/RSH (randomly)
+1. HEX/BIN (2 nibbles)
+2. Logical operations BIN (AND, OR, XOR)
+3. Logical operations HEX (NOT, AND, OR, XOR)
+4. Logical operations BIN/HEX for all operations (random operations and number systems)
+5. Shifts BIN LSH/RSH
+6. Shifts HEX LSH/RSH
+7. Shifts HEX/BIN LSH/RSH (randomly)
+8. Endianess Little/Big
+9. Shift + Endianess Big Endian LSH/RSH
+10. Shift + Endianess Little Endian LSH/RSH
+11. Shift + Endianess Little/Big Endian LSH/RSH (randomly)
+12. Logical operations HEX with 2 operators (?)
+13. Logical operations HEX with 3 operators (?)
 
 ## Score system
 
@@ -49,6 +40,9 @@ level. Cumulative points earns on each game session.
 
 | Level | Seconds on task | Score to next lvl |
 |-------|-----------------|-------------------|
-| 1     | 10              | 1000              |
+| 1     | 8               | 1024              |
+| 2     | 8               | 1024              |
+| 3     | 16              | 2048              |
+| 4     | 32              | 4096              |
 
 Other levels are not defined yet.
