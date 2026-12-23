@@ -13,7 +13,7 @@ import androidx.navigation3.runtime.rememberSaveableStateHolderNavEntryDecorator
 import androidx.navigation3.ui.NavDisplay
 import app.mardsoul.hexbintrain.presentation.screens.about.AboutScreen
 import app.mardsoul.hexbintrain.presentation.screens.entire.EntireScreen
-import app.mardsoul.hexbintrain.presentation.screens.game.level.LevelScreen
+import app.mardsoul.hexbintrain.presentation.screens.game.GameScreen
 import app.mardsoul.hexbintrain.presentation.screens.stat.StatScreen
 import app.mardsoul.hexbintrain.presentation.theme.appDimensions
 
@@ -42,7 +42,7 @@ fun AppNavHost(
         backStack = backStack,
         entryProvider = entryProvider {
             entry<EntireRoute> { EntireScreen(navigator, screenModifier) }
-            entry<LevelRoute> { LevelScreen() }
+            entry<GameRoute> { GameScreen() }
             entry<AboutRoute> { AboutScreen(screenModifier) }
             entry<StatRoute> { StatScreen(screenModifier) }
         },

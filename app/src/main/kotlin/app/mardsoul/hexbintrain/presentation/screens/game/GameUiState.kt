@@ -5,6 +5,7 @@ import androidx.compose.runtime.Stable
 import app.mardsoul.hexbintrain.domain.game.TaskType
 import app.mardsoul.hexbintrain.domain.game.ValueType
 import app.mardsoul.hexbintrain.domain.model.GameLevel
+import app.mardsoul.hexbintrain.presentation.utils.getDescRes
 import app.mardsoul.hexbintrain.presentation.utils.getNameRes
 
 @Stable

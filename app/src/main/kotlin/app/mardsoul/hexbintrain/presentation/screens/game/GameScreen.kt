@@ -1,4 +1,4 @@
-package app.mardsoul.hexbintrain.presentation.screens.game.level
+package app.mardsoul.hexbintrain.presentation.screens.game
 
 import android.widget.Toast
 import androidx.compose.foundation.layout.Arrangement
@@ -24,7 +24,6 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import app.mardsoul.hexbintrain.R
-import app.mardsoul.hexbintrain.presentation.screens.game.UiEvent
 import app.mardsoul.hexbintrain.presentation.screens.game.components.LandscapeKeyboard
 import app.mardsoul.hexbintrain.presentation.screens.game.components.LinearProgressIndicator
 import app.mardsoul.hexbintrain.presentation.screens.game.components.NextLevelButton
@@ -33,24 +32,24 @@ import app.mardsoul.hexbintrain.presentation.theme.appDimensions
 import app.mardsoul.hexbintrain.presentation.theme.isLandscape
 
 @Composable
-fun LevelScreen(
+fun GameScreen(
     modifier: Modifier = Modifier,
-    viewModel: LevelViewModel = hiltViewModel()
+    viewModel: GameViewModel = hiltViewModel()
 ) {
     val context = LocalContext.current
     LaunchedEffect(Unit) {
         viewModel.eventChannel.collect {
             when (it) {
-                UiEvent.INCORRECT_ANSWER -> {
+                GameUiEvent.INCORRECT_ANSWER -> {
                     Toast.makeText(context, R.string.msg_incorrect_answer, Toast.LENGTH_SHORT)
                         .show()
                 }
 
-                UiEvent.CORRECT_ANSWER -> {
+                GameUiEvent.CORRECT_ANSWER -> {
                     Toast.makeText(context, R.string.msg_correct_answer, Toast.LENGTH_SHORT).show()
                 }
 
-                UiEvent.LAST_LEVEL -> {
+                GameUiEvent.LAST_LEVEL -> {
                     Toast.makeText(context, R.string.msg_last_level, Toast.LENGTH_SHORT).show()
                 }
             }

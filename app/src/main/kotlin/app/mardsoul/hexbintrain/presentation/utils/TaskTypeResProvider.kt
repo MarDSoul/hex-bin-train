@@ -1,4 +1,4 @@
-package app.mardsoul.hexbintrain.presentation.screens.game
+package app.mardsoul.hexbintrain.presentation.utils
 
 import app.mardsoul.hexbintrain.R
 import app.mardsoul.hexbintrain.domain.game.TaskType

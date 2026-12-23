@@ -7,7 +7,7 @@ class Navigator(
     private val backStack: NavBackStack<NavKey>
 ) {
     fun navigateToLevel() {
-        navigateToRoute(LevelRoute)
+        navigateToRoute(GameRoute)
     }
 
     fun navigateToAbout() {

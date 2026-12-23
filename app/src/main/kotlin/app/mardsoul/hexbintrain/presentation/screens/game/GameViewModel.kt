@@ -1,15 +1,11 @@
-package app.mardsoul.hexbintrain.presentation.screens.game.level
+package app.mardsoul.hexbintrain.presentation.screens.game
 
 import androidx.compose.runtime.State
 import androidx.compose.runtime.mutableStateOf
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import app.mardsoul.hexbintrain.domain.GameUseCase
-import app.mardsoul.hexbintrain.presentation.screens.game.LevelProgressUiState
-import app.mardsoul.hexbintrain.presentation.screens.game.TaskUiState
-import app.mardsoul.hexbintrain.presentation.screens.game.UiEvent
-import app.mardsoul.hexbintrain.presentation.screens.game.UserInputUiState
-import app.mardsoul.hexbintrain.presentation.screens.game.getDescRes
+import app.mardsoul.hexbintrain.presentation.utils.getDescRes
 import app.mardsoul.hexbintrain.presentation.utils.getNameRes
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.channels.Channel
@@ -21,12 +17,12 @@ import kotlinx.coroutines.launch
 import javax.inject.Inject
 
 @HiltViewModel
-class LevelViewModel @Inject constructor(
+class GameViewModel @Inject constructor(
     private val gameUseCase: GameUseCase
 ) : ViewModel() {
-    private val _eventChannel = Channel<UiEvent>()
+    private val _eventChannel = Channel<GameUiEvent>()
     val eventChannel = _eventChannel.receiveAsFlow()
-    private fun sendEvent(uiEvent: UiEvent) {
+    private fun sendEvent(uiEvent: GameUiEvent) {
         _eventChannel.trySend(uiEvent)
     }
 
@@ -95,7 +91,7 @@ class LevelViewModel @Inject constructor(
     fun submitAnswer() {
         viewModelScope.launch {
             val isCorrect = gameUseCase.submitAnswer(userInputUiState.value.characters)
-            sendEvent(if (isCorrect) UiEvent.CORRECT_ANSWER else UiEvent.INCORRECT_ANSWER)
+            sendEvent(if (isCorrect) GameUiEvent.CORRECT_ANSWER else GameUiEvent.INCORRECT_ANSWER)
         }
     }
 
@@ -108,7 +104,7 @@ class LevelViewModel @Inject constructor(
     fun goToNextLevel() {
         viewModelScope.launch {
             val isSuccess = gameUseCase.goToNextLevel()
-            if (!isSuccess) sendEvent(UiEvent.LAST_LEVEL) //TODO: change availability of action on the UI layer
+            if (!isSuccess) sendEvent(GameUiEvent.LAST_LEVEL) //TODO: change availability of action on the UI layer
         }
     }
 }

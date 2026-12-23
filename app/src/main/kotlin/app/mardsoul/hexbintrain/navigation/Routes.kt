@@ -7,7 +7,7 @@ import kotlinx.serialization.Serializable
 data object EntireRoute : NavKey
 
 @Serializable
-data object LevelRoute : NavKey
+data object GameRoute : NavKey
 
 @Serializable
 data object StatRoute : NavKey
