@@ -23,7 +23,6 @@ import app.mardsoul.hexbintrain.navigation.Navigator
 import app.mardsoul.hexbintrain.presentation.screens.entire.components.ClearDataDialog
 import app.mardsoul.hexbintrain.presentation.screens.entire.components.GameEntireCard
 import app.mardsoul.hexbintrain.presentation.screens.entire.components.InfoDialog
-import app.mardsoul.hexbintrain.presentation.screens.entire.components.LevelEntireCard
 import app.mardsoul.hexbintrain.presentation.screens.entire.components.SpecialEntireCard
 import app.mardsoul.hexbintrain.presentation.screens.entire.components.StatEntireCard
 import app.mardsoul.hexbintrain.presentation.theme.appDimensions
@@ -79,29 +78,18 @@ fun EntireScreen(
             ) {
                 GameEntireCard(
                     gameCard = entireUiState.gameCard,
+                    navigateToGame = { navigator.navigateToGame() },
                     navigateToLevel = { navigator.navigateToLevel() },
                     modifier = Modifier
                         .weight(4f)
                         .fillMaxHeight()
                 )
 
-                Column(
+                SpecialEntireCard(
                     modifier = Modifier
                         .weight(2f)
-                        .fillMaxHeight(),
-                    verticalArrangement = Arrangement.spacedBy(appDimensions.dp_8)
-                ) {
-                    LevelEntireCard(
-                        modifier = Modifier
-                            .weight(1f)
-                            .fillMaxWidth()
-                    )
-                    SpecialEntireCard(
-                        modifier = Modifier
-                            .weight(1f)
-                            .fillMaxWidth()
-                    )
-                }
+                        .fillMaxHeight()
+                )
 
                 StatEntireCard(
                     statCard = entireUiState.statCard,
@@ -118,29 +106,18 @@ fun EntireScreen(
             ) {
                 GameEntireCard(
                     gameCard = entireUiState.gameCard,
+                    navigateToGame = { navigator.navigateToGame() },
                     navigateToLevel = { navigator.navigateToLevel() },
                     modifier = Modifier
                         .weight(4f)
                         .fillMaxWidth()
                 )
 
-                Row(
+                SpecialEntireCard(
                     modifier = Modifier
                         .weight(2f)
-                        .fillMaxWidth(),
-                    horizontalArrangement = Arrangement.spacedBy(appDimensions.dp_8)
-                ) {
-                    LevelEntireCard(
-                        modifier = Modifier
-                            .weight(1f)
-                            .fillMaxHeight()
-                    )
-                    SpecialEntireCard(
-                        modifier = Modifier
-                            .weight(1f)
-                            .fillMaxHeight()
-                    )
-                }
+                        .fillMaxWidth()
+                )
 
                 StatEntireCard(
                     statCard = entireUiState.statCard,

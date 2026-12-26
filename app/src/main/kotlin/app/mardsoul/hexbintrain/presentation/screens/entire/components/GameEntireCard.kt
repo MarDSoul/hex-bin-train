@@ -7,6 +7,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.material3.Button
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -14,13 +15,14 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import app.mardsoul.hexbintrain.R
+import app.mardsoul.hexbintrain.presentation.components.ProgressIndicatorWithText
 import app.mardsoul.hexbintrain.presentation.screens.entire.EntireUiState
 import app.mardsoul.hexbintrain.presentation.theme.appDimensions
-import app.mardsoul.hexbintrain.presentation.theme.isLandscape
 
 @Composable
 fun GameEntireCard(
     gameCard: EntireUiState.GameCard,
+    navigateToGame: () -> Unit,
     navigateToLevel: () -> Unit,
     modifier: Modifier = Modifier
 ) {
@@ -37,7 +39,7 @@ fun GameEntireCard(
                 modifier = Modifier
                     .weight(1f)
                     .fillMaxWidth(),
-                verticalArrangement = Arrangement.spacedBy(appDimensions.dp_8)
+                verticalArrangement = Arrangement.SpaceAround
             ) {
                 Text(
                     text = stringResource(gameCard.levelName),
@@ -77,11 +79,22 @@ fun GameEntireCard(
                     style = MaterialTheme.typography.bodySmall
                 )
             }
-            Button(
-                onClick = navigateToLevel,
-                modifier = Modifier.fillMaxWidth(if (isLandscape) 0.8f else 0.4f),
-                shape = MaterialTheme.shapes.small
-            ) { Text(stringResource(R.string.btn_start)) }
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(appDimensions.dp_8)
+            ) {
+                OutlinedButton(
+                    onClick = navigateToLevel,
+                    modifier = Modifier.weight(1f),
+                    shape = MaterialTheme.shapes.small
+                ) { Text(stringResource(R.string.btn_level)) }
+
+                Button(
+                    onClick = navigateToGame,
+                    modifier = Modifier.weight(1f),
+                    shape = MaterialTheme.shapes.small
+                ) { Text(stringResource(R.string.btn_start)) }
+            }
         }
     }
 }

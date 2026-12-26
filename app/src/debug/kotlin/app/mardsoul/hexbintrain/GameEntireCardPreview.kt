@@ -31,6 +31,7 @@ private fun DarkGameEntireCardPreview() {
     PreviewTheme(true) {
         GameEntireCard(
             gameCard = gameLowScore,
+            navigateToGame = {},
             navigateToLevel = {},
             modifier = cardModifier
         )
@@ -43,6 +44,7 @@ private fun LightGameEntireCardPreview() {
     PreviewTheme(false) {
         GameEntireCard(
             gameCard = gameHighScore,
+            navigateToGame = {},
             navigateToLevel = {},
             modifier = cardModifier
         )

@@ -9,3 +9,10 @@ fun GameLevel.getNameRes(): Int {
         GameLevel.LEVEL_2 -> R.string.ln_level_2
     }
 }
+
+fun GameLevel.getDescRes(): Int {
+    return when (this) {
+        GameLevel.LEVEL_1 -> R.string.ld_level_1
+        GameLevel.LEVEL_2 -> R.string.ld_level_2
+    }
+}

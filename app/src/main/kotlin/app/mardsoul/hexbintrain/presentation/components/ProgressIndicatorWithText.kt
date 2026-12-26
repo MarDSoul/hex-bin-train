@@ -1,4 +1,4 @@
-package app.mardsoul.hexbintrain.presentation.screens.entire.components
+package app.mardsoul.hexbintrain.presentation.components
 
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.MaterialTheme

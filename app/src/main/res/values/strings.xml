@@ -10,6 +10,7 @@
     <string name="txt_score_next">Score to next: %d</string>
     <string name="txt_seconds_on_task">Seconds on task: %d</string>
     <string name="btn_statistic">Statistic</string>
+    <string name="btn_level">Level</string>
     <string name="menu_dark_theme">Dark theme</string>
     <string name="menu_info">Info</string>
     <string name="menu_clear_data">Clear data</string>
@@ -49,4 +50,7 @@
     <!--    Level name-->
     <string name="ln_level_1">Level 1</string>
     <string name="ln_level_2">Level 2</string>
+    <!--    Level description-->
+    <string name="ld_level_1">Conversion HEX/BIN</string>
+    <string name="ld_level_2">Logical operations with BIN</string>
 </resources>

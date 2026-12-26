@@ -10,6 +10,9 @@ data object EntireRoute : NavKey
 data object GameRoute : NavKey
 
 @Serializable
+data object LevelRoute : NavKey
+
+@Serializable
 data object StatRoute : NavKey
 
 @Serializable
