@@ -1,8 +1,10 @@
 package app.mardsoul.hexbintrain.presentation.screens.level.components
 
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.imeNestedScroll
 import androidx.compose.foundation.layout.width
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.RadioButton
@@ -25,7 +27,10 @@ fun LevelItem(
     val textColor = MaterialTheme.colorScheme.onBackground.copy(textAlpha)
 
     Row(
-        modifier = modifier,
+        modifier = modifier
+            .run {
+                if (level.isAvailable) this.clickable(onClick = onClickItem) else this
+            },
         verticalAlignment = Alignment.CenterVertically
     ) {
         RadioButton(
@@ -48,7 +53,7 @@ fun LevelItem(
         }
 
         if (level.isAvailable) {
-            Spacer(Modifier.width(appDimensions.dp_48))
+            Spacer(Modifier.weight(1f))
             ProgressIndicatorWithText(
                 text = level.progressText,
                 progress = level.progress
