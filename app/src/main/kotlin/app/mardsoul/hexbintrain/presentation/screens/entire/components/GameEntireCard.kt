@@ -17,7 +17,9 @@ import androidx.compose.ui.text.style.TextAlign
 import app.mardsoul.hexbintrain.R
 import app.mardsoul.hexbintrain.presentation.components.ProgressIndicatorWithText
 import app.mardsoul.hexbintrain.presentation.screens.entire.EntireUiState
+import app.mardsoul.hexbintrain.presentation.theme.AppShapes
 import app.mardsoul.hexbintrain.presentation.theme.appDimensions
+import app.mardsoul.hexbintrain.presentation.theme.appShapes
 
 @Composable
 fun GameEntireCard(
@@ -86,13 +88,13 @@ fun GameEntireCard(
                 OutlinedButton(
                     onClick = navigateToLevel,
                     modifier = Modifier.weight(1f),
-                    shape = MaterialTheme.shapes.small
+                    shape = appShapes.btnLevel
                 ) { Text(stringResource(R.string.btn_level)) }
 
                 Button(
                     onClick = navigateToGame,
                     modifier = Modifier.weight(1f),
-                    shape = MaterialTheme.shapes.small
+                    shape = appShapes.btnStart
                 ) { Text(stringResource(R.string.btn_start)) }
             }
         }

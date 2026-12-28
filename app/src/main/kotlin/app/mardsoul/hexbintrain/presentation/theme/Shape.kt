@@ -20,4 +20,16 @@ val shapes = Shapes(
 data class AppShapes(
     val keyboardShapePortrait: Shape = CutCornerShape(topStart = 12.dp, topEnd = 12.dp),
     val keyboardShapeLandscape: Shape = CutCornerShape(topStart = 12.dp, bottomStart = 12.dp),
+    val btnLevel: Shape = CutCornerShape(
+        topStart = 4.dp,
+        topEnd = 4.dp,
+        bottomEnd = 4.dp,
+        bottomStart = 8.dp
+    ),
+    val btnStart: Shape = CutCornerShape(
+        topStart = 4.dp,
+        topEnd = 4.dp,
+        bottomEnd = 8.dp,
+        bottomStart = 4.dp
+    )
 )
