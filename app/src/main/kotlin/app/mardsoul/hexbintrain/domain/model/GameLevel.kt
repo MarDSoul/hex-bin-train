@@ -3,16 +3,22 @@ package app.mardsoul.hexbintrain.domain.model
 enum class GameLevel(
     val gamePace: GamePace
 ) {
-    LEVEL_1(GamePace.PACE_1),
-    LEVEL_2(GamePace.PACE_1)
+    LEVEL_1(GamePace.PACE_8_1024),
+    LEVEL_2(GamePace.PACE_16_2048),
+    LEVEL_3(GamePace.PACE_16_2048)
 }
 
 enum class GamePace(
     val secondsOnTask: Int,
     val scoreNextLevel: Int
 ) {
-    PACE_1(
+    PACE_8_1024(
         secondsOnTask = 8,
         scoreNextLevel = 10 //TODO: change to 1024 on release
+    ),
+
+    PACE_16_2048(
+        secondsOnTask = 16,
+        scoreNextLevel = 10 //TODO: change to 2048 on release
     )
 }
