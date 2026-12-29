@@ -51,8 +51,10 @@
     <string name="ln_level_1">Level 1</string>
     <string name="ln_level_2">Level 2</string>
     <string name="ln_level_3">Level 3</string>
+    <string name="ln_level_4">Level 4</string>
     <!--    Level description-->
     <string name="ld_level_1">Conversion HEX/BIN</string>
     <string name="ld_level_2">Logical operations with BIN</string>
     <string name="ld_level_3">Logical operations with HEX</string>
+    <string name="ld_level_4">Logical operations with HEX/BIN</string>
 </resources>

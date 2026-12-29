@@ -9,6 +9,7 @@ class TaskGeneratorFactory @Inject constructor() {
             GameLevel.LEVEL_1 -> Level1TaskGenerator()
             GameLevel.LEVEL_2 -> Level2TaskGenerator()
             GameLevel.LEVEL_3 -> Level3TaskGenerator()
+            GameLevel.LEVEL_4 -> Level4TaskGenerator()
         }
     }
 }
