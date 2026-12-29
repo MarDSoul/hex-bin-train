@@ -5,6 +5,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.layout.Layout
 import androidx.compose.ui.unit.Constraints
 
+@Suppress("SpellCheckingInspection")
 @Composable
 fun VerticalLevelGrid(
     modifier: Modifier = Modifier,

@@ -13,20 +13,20 @@ class LayoutSpec private constructor(
     val gapGroups: Dp,
     val gapRows: Dp
 ) {
-    context(measureScope: MeasureScope)
-    fun widthPx(): Int = with(measureScope) { widthItem.roundToPx() }
+    context(scope: MeasureScope)
+    fun widthPx(): Int = with(scope) { widthItem.roundToPx() }
 
-    context(measureScope: MeasureScope)
-    fun heightPx(): Int = with(measureScope) { heightItem.roundToPx() }
+    context(scope: MeasureScope)
+    fun heightPx(): Int = with(scope) { heightItem.roundToPx() }
 
-    context(measureScope: MeasureScope)
-    fun gapItemsPx(): Int = with(measureScope) { gapItems.roundToPx() }
+    context(scope: MeasureScope)
+    fun gapItemsPx(): Int = with(scope) { gapItems.roundToPx() }
 
-    context(measureScope: MeasureScope)
-    fun gapGroupsPx(): Int = with(measureScope) { gapGroups.roundToPx() }
+    context(scope: MeasureScope)
+    fun gapGroupsPx(): Int = with(scope) { gapGroups.roundToPx() }
 
-    context(measureScope: MeasureScope)
-    fun gapRowsPx(): Int = with(measureScope) { gapRows.roundToPx() }
+    context(scope: MeasureScope)
+    fun gapRowsPx(): Int = with(scope) { gapRows.roundToPx() }
 
     companion object {
         fun getLayoutSpec(amountOfItems: Int, dimensions: AppDimensions): LayoutSpec {

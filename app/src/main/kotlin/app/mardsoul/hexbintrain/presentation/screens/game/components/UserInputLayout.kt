@@ -62,9 +62,9 @@ fun UserInputLayout(
 private class Cursor(var x: Int, var y: Int)
 
 @Suppress("ReplaceWithOperatorAssignment")
-context(placementScope: Placeable.PlacementScope)
+context(scope: Placeable.PlacementScope)
 private fun placeGroup(itemList: List<Placeable>, gapItems: Int, cursor: Cursor) {
-    with(placementScope) {
+    with(scope) {
         itemList.forEach {
             it.place(cursor.x, cursor.y)
             cursor.x = cursor.x + it.width + gapItems
@@ -72,14 +72,14 @@ private fun placeGroup(itemList: List<Placeable>, gapItems: Int, cursor: Cursor)
     }
 }
 
-context(placementScope: Placeable.PlacementScope)
+context(scope: Placeable.PlacementScope)
 private fun placeRow(
     rowList: List<List<Placeable>>,
     gapItems: Int,
     gapGroups: Int,
     cursor: Cursor
 ) {
-    with(placementScope) {
+    with(scope) {
         rowList.forEach { group ->
             placeGroup(group, gapItems, cursor)
             cursor.x = cursor.x - gapItems + gapGroups

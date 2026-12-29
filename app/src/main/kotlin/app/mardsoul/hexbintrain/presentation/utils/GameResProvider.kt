@@ -17,6 +17,6 @@ fun GameLevel.getDescRes(): Int {
         GameLevel.LEVEL_1 -> R.string.ld_level_1
         GameLevel.LEVEL_2 -> R.string.ld_level_2
         GameLevel.LEVEL_3 -> R.string.ld_level_3
-        GameLevel.LEVEL_4 -> R.string.ln_level_4
+        GameLevel.LEVEL_4 -> R.string.ld_level_4
     }
 }

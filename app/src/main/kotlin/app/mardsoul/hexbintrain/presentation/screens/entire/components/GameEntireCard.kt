@@ -17,7 +17,6 @@ import androidx.compose.ui.text.style.TextAlign
 import app.mardsoul.hexbintrain.R
 import app.mardsoul.hexbintrain.presentation.components.ProgressIndicatorWithText
 import app.mardsoul.hexbintrain.presentation.screens.entire.EntireUiState
-import app.mardsoul.hexbintrain.presentation.theme.AppShapes
 import app.mardsoul.hexbintrain.presentation.theme.appDimensions
 import app.mardsoul.hexbintrain.presentation.theme.appShapes
 

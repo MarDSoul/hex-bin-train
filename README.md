@@ -3,6 +3,7 @@
 A lightweight, open-source app for training your intuition with binary and hexadecimal numbers.
 
 ## Screenshots
+<!--suppress HtmlDeprecatedAttribute -->
 <table>
   <tr>
     <td align="center">

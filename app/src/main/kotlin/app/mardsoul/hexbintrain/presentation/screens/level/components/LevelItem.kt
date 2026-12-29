@@ -4,8 +4,6 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.imeNestedScroll
-import androidx.compose.foundation.layout.width
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Text
@@ -15,7 +13,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import app.mardsoul.hexbintrain.presentation.components.ProgressIndicatorWithText
 import app.mardsoul.hexbintrain.presentation.screens.level.LevelUiState
-import app.mardsoul.hexbintrain.presentation.theme.appDimensions
 
 @Composable
 fun LevelItem(
@@ -38,8 +35,7 @@ fun LevelItem(
             onClick = onClickItem,
             enabled = level.isAvailable
         )
-        Column(
-        ) {
+        Column {
             Text(
                 text = stringResource(level.name),
                 color = textColor,

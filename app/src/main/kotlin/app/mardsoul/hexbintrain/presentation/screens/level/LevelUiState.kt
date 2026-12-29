@@ -8,7 +8,6 @@ import kotlin.math.roundToInt
 data class LevelUiState(
     val levelList: List<Level> = emptyList()
 ) {
-    //TODO: think about sharing code with EntireUiState
     data class Level(
         @StringRes val name: Int,
         @StringRes val desc: Int,
@@ -17,11 +16,12 @@ data class LevelUiState(
         val curScore: Int = 0,
         val scoreNextLevel: Int = 1024,
     ) {
+        // Same logic as in EntireUiState.GameCard.
+        // Kept separate because these are different entities representing different UI scenarios.
         val progress: Float
             get() = curScore / scoreNextLevel.toFloat()
 
         val progressText: String
             get() = "${(100 * progress).roundToInt()}%"
-
     }
 }

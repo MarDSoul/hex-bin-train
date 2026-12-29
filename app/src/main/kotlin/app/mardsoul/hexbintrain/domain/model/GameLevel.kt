@@ -15,14 +15,14 @@ enum class GamePace(
 ) {
     PACE_8_1024(
         secondsOnTask = 8,
-        scoreNextLevel = 10 //TODO: change to 1024 on release
+        scoreNextLevel = 1024
     ),
     PACE_16_2048(
         secondsOnTask = 16,
-        scoreNextLevel = 10 //TODO: change to 2048 on release
+        scoreNextLevel = 2048
     ),
     PACE_32_4096(
         secondsOnTask = 32,
-        scoreNextLevel = 10 //TODO: change to 4096 on release
+        scoreNextLevel = 4096
     )
 }

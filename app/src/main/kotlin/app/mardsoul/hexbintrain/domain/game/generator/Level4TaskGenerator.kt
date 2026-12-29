@@ -32,12 +32,8 @@ class Level4TaskGenerator : TaskGenerator() {
                 TaskType.LogicalOp.XOR -> value1.xor(value2)
                 TaskType.LogicalOp.NOT -> value1.inv() and 0xFF
             }
-        val answerRadix = genRandomRadix()
-        val (answer, answerType) =
-            when (answerRadix) {
-                ValueType.BIN -> getStrByRadix(answerRaw, answerRadix) to ValueType.BIN
-                ValueType.HEX -> getStrByRadix(answerRaw, answerRadix) to ValueType.HEX
-            }
+        val answerType = genRandomRadix()
+        val answer = getStrByRadix(answerRaw, answerType)
 
         return Task(
             id = Uuid.random(),
